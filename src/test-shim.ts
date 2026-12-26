@@ -48,11 +48,36 @@ Object.assign(globalThis, {
 };
 
 (globalThis as Record<string, unknown>).navigator = { userAgent: "bun-test" };
+// Inert element stand-in: Vue's DOM runtime creates a <template> at import
+// time and a few modules touch documentElement. Nothing here renders; the
+// component tests render with Vue's server renderer instead.
+function inertElement(): Record<string, unknown> {
+  return {
+    content: {},
+    style: { setProperty() {} },
+    dataset: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    setAttribute() {},
+    removeAttribute() {},
+    appendChild() {},
+    addEventListener() {},
+    removeEventListener() {},
+  };
+}
 (globalThis as Record<string, unknown>).document = {
   addEventListener() {},
   removeEventListener() {},
   hidden: false,
   title: "",
+  visibilityState: "visible",
+  documentElement: inertElement(),
+  body: inertElement(),
+  createElement: inertElement,
+  createElementNS: inertElement,
+  createTextNode: () => ({}),
+  createComment: () => ({}),
+  querySelector: () => null,
+  getElementById: () => null,
 };
 (globalThis as Record<string, unknown>).__QXP_RUNTIME__ = undefined;
 

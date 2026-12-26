@@ -1,0 +1,85 @@
+/*
+ * Shared by the Kêr screenshot mocks (development only): their banners, where
+ * only the fade colour, --card-in, changes with the surface below.
+ */
+@layer components {
+  /* The lower 60 % melts into the surface: an eased gradient, with no band. */
+  .ker-banner::after {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 60%;
+    background: linear-gradient(transparent, 55%, var(--card-in) 92%);
+    content: "";
+  }
+
+  .ker-banner > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* The profile banner's look at about 3:1, never under 120 px (140 px on a pointer window). */
+  .ker-banner {
+    position: relative;
+    background-color: color-mix(in srgb, var(--_bg) 50%, var(--card-in));
+    block-size: auto;
+    min-block-size: 120px;
+    padding: 0;
+    aspect-ratio: 3;
+    --card-in: var(--c-surface);
+  }
+
+  .ker-banner--sheet {
+    margin-inline: calc(-1 * var(--dialog-pad));
+    --card-in: var(--c-surface-container-high);
+  }
+
+  .m3-sheet .ker-banner--sheet {
+    --card-in: var(--c-surface-container-low);
+  }
+
+  /* The list pane is narrower than 3 x 140 px: keep its width, take the minimum height. */
+  .ker-banner--list {
+    aspect-ratio: auto;
+    overflow: hidden;
+    border-start-start-radius: var(--r-extra-large);
+    border-start-end-radius: var(--r-extra-large);
+  }
+
+  @media (width >= 840px) {
+    .ker-banner {
+      min-block-size: 140px;
+    }
+  }
+
+  @media (width >= 600px) {
+    .ker-banner--list {
+      --card-in: var(--c-surface-container);
+    }
+  }
+
+  .ker-mock {
+    display: flex;
+    flex-direction: column;
+    block-size: 100vh;
+  }
+
+  /* A phone screen longer than the window: the page grows, so the screenshot shows all of it. */
+  @media (width < 600px) {
+    .ker-mock--tall {
+      block-size: auto;
+      min-block-size: 100vh;
+    }
+  }
+
+  /* A role's name colour: tone 80 on dark surfaces, tone 40 on light ones (kerFixtures.ts). */
+  .ker-role {
+    color: var(--ker-role-dark, var(--c-on-surface));
+  }
+
+  :root[data-theme="light"] .ker-role {
+    color: var(--ker-role-light, var(--c-on-surface));
+  }
+}

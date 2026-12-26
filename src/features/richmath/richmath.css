@@ -1,0 +1,97 @@
+/* Math formulas and diagrams in messages. KaTeX's own sheet, with
+   its fonts, comes with the lazy math chunk; this one is the frame. */
+@layer components {
+  .richmath--block {
+    display: block;
+    max-width: 100%;
+    margin: var(--s-4) 0;
+  }
+
+  .richmath__out--diagram,
+  .richmath--block > .richmath__out {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .richmath--block .katex-display {
+    margin: var(--s-4) 0;
+  }
+
+  /* The Source toggle hides one of the two; display: block above must not win. */
+  .richmath__out[hidden],
+  .richmath__src[hidden] {
+    display: none;
+  }
+
+  .richmath__src--block {
+    display: block;
+    padding: var(--s-8) var(--s-12);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* The look is the code block's copy button (.codeblock__copy); only the place differs. */
+  .richmath__toggle {
+    margin-inline-start: var(--s-4);
+    vertical-align: middle;
+  }
+
+  .richmath__toggle[aria-pressed="true"] {
+    color: var(--c-on-surface);
+    background: var(--c-surface-container-highest);
+  }
+
+  .richmath__note {
+    margin-inline-start: var(--s-4);
+    color: var(--c-on-surface-variant);
+    font: var(--t-label-small);
+  }
+
+  .richmath--block > .richmath__note {
+    margin: var(--s-2) 0 0;
+  }
+
+  .richmath-diagram__svg {
+    display: block;
+    max-width: none;
+    font: var(--t-body-medium);
+  }
+
+  .richmath-diagram__node {
+    fill: var(--c-surface-container-high);
+    stroke: var(--c-outline);
+    stroke-width: 1.2;
+  }
+
+  .richmath-diagram__label,
+  .richmath-diagram__edge-label {
+    fill: currentColor;
+  }
+
+  .richmath-diagram__edge-label {
+    font: var(--t-body-small);
+  }
+
+  .richmath-diagram__edge-label-bg {
+    fill: var(--c-surface-container-highest);
+  }
+
+  .richmath-diagram__edge {
+    stroke: var(--c-on-surface-variant);
+    stroke-width: 1.4;
+  }
+
+  .richmath-diagram__edge--dotted {
+    stroke-dasharray: 3 3;
+  }
+
+  .richmath-diagram__edge--thick {
+    stroke-width: 3;
+  }
+
+  .richmath-diagram__head {
+    fill: var(--c-on-surface-variant);
+  }
+}

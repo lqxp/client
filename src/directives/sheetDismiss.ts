@@ -13,11 +13,12 @@
  * Usage: <div class="sheet" v-sheet-dismiss="close">
  */
 import type { Directive } from "vue";
+import { clearSpring, jumpTo, springTo } from "@/ui/motion/spring";
 
 const HANDLE_ZONE = 56;
 const DISMISS_SHARE = 0.28;
 const DISMISS_SPEED = 0.55;
-const SHEET_MEDIA = "(max-width: 700px), (hover: none) and (pointer: coarse)";
+const SHEET_MEDIA = "(width < 600px), (hover: none) and (pointer: coarse)";
 
 interface SheetBinding {
   close: () => void;
@@ -48,25 +49,12 @@ function attach(sheet: HTMLElement, initialClose: () => void): SheetBinding {
   let tracking = false;
   let dragging = false;
   let fromHandle = false;
-
-  function settle(transition: string, transform: string, then?: () => void) {
-    sheet.style.transition = transition;
-    sheet.style.transform = transform;
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      sheet.removeEventListener("transitionend", finish);
-      then?.();
-    };
-    sheet.addEventListener("transitionend", finish);
-    // transitionend does not fire when nothing moves, or under reduced motion.
-    window.setTimeout(finish, 420);
-  }
+  // Where a spring still running had the sheet when the finger caught it.
+  let caughtAt = 0;
 
   function onStart(event: TouchEvent) {
-    if (event.touches.length !== 1 || !window.matchMedia(SHEET_MEDIA).matches) return;
     const touch = event.touches[0];
+    if (event.touches.length !== 1 || !touch || !window.matchMedia(SHEET_MEDIA).matches) return;
     startX = touch.clientX;
     startY = lastY = touch.clientY;
     lastT = event.timeStamp;
@@ -77,8 +65,8 @@ function attach(sheet: HTMLElement, initialClose: () => void): SheetBinding {
   }
 
   function onMove(event: TouchEvent) {
-    if (!tracking) return;
     const touch = event.touches[0];
+    if (!tracking || !touch) return;
     const dy = touch.clientY - startY;
     const dx = touch.clientX - startX;
     if (!dragging) {
@@ -89,14 +77,14 @@ function attach(sheet: HTMLElement, initialClose: () => void): SheetBinding {
         return;
       }
       dragging = true;
-      sheet.style.transition = "none";
+      caughtAt = Number.parseFloat(getComputedStyle(sheet).translate.split(" ")[1] ?? "0") || 0;
     }
     event.preventDefault();
     const elapsed = event.timeStamp - lastT;
     if (elapsed > 0) speed = (touch.clientY - lastY) / elapsed;
     lastY = touch.clientY;
     lastT = event.timeStamp;
-    sheet.style.transform = `translate3d(0, ${Math.max(0, dy)}px, 0)`;
+    jumpTo(sheet, "translateY", Math.max(0, caughtAt + dy));
   }
 
   function onEnd() {
@@ -104,22 +92,20 @@ function attach(sheet: HTMLElement, initialClose: () => void): SheetBinding {
     tracking = false;
     if (!dragging) return;
     dragging = false;
-    const pulled = lastY - startY;
+    const pulled = Math.max(0, caughtAt + lastY - startY);
     const height = sheet.getBoundingClientRect().height || 1;
+    // px per ms from the touch events, px per s for the spring.
+    const velocity = speed * 1000;
     if (pulled > height * DISMISS_SHARE || speed > DISMISS_SPEED) {
-      settle("transform var(--dur-base) var(--ease-in)", "translate3d(0, 100%, 0)", () => {
+      springTo(sheet, { property: "translateY", to: height, spring: "default-spatial" }, pulled, velocity).addEventListener("finish", () => {
         binding.close();
-        // A sheet kept in the DOM must not reopen still pushed off screen.
-        window.setTimeout(() => {
-          sheet.style.transition = "";
-          sheet.style.transform = "";
-        }, 400);
+        // A sheet kept in the DOM must not reopen pushed off screen; one
+        // that closing unmounted is gone by then.
+        window.setTimeout(() => clearSpring(sheet, "translateY"), 0);
       });
       return;
     }
-    settle("transform var(--dur-slow) var(--ease-spring)", "", () => {
-      sheet.style.transition = "";
-    });
+    springTo(sheet, { property: "translateY", to: 0, spring: "default-spatial" }, pulled, velocity);
   }
 
   sheet.addEventListener("touchstart", onStart, { passive: true });

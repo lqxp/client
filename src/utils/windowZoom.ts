@@ -7,12 +7,12 @@
 // assigning positions so context menus open exactly under the cursor at any
 // window scale.
 
-const STORAGE_KEY = "lqxp:window-zoom";
+const STORAGE_KEY = "qxchat2:window-zoom";
 
 /**
  * Window event fired by `applyWindowZoom()` (see main.ts) every time the
  * app-level zoom changes. CSS `zoom` reflows layout without firing `resize`,
- * so overlays positioned in CSS pixels (SelectMenu, context menus, …) listen
+ * so overlays positioned in CSS pixels listen
  * to this to recompute their placement instead of going stale.
  */
 export const WINDOW_ZOOM_EVENT = "lqxp:window-zoom";

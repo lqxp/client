@@ -2,6 +2,17 @@
 
 <img src=".github/assets/picture.png" alt="A group chat in the web app" width="100%">
 
+Work in progress, not reviewed yet: do not use it for anything that matters.
+
 QxChat in your browser, with nothing to install.
 
-QxChat 2.0 will be published here, under AGPL-3.0. Until then, the code here is version 1. [Follow it](https://getqxchat.com) · [Discord](https://discord.wf/qxchat)
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run dev
+```
+
+The emoji pictures have to be fetched first: [CONTRIBUTING.md](./CONTRIBUTING.md) says how. The core in `src/qxp2/wasm/` is built from [lqxp](https://github.com/lqxp/lqxp).
+
+`alpha` is this branch: every change arrives here, one commit at a time. `main` is the stable version.
+
+[AGPL-3.0](./LICENSE), Copyright (C) 2026 QxChat. [Contribute](./CONTRIBUTING.md).

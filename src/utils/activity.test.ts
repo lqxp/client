@@ -10,10 +10,6 @@ describe("normalizeActivity", () => {
     ).toEqual({ kind: "game", name: "Baldur's Gate 3", details: "Acte II", state: "En groupe", startedAt: 1000 });
   });
 
-  test("accepts the server snake_case timestamp", () => {
-    expect(normalizeActivity({ kind: "app", name: "Code", started_at: 2000 })?.startedAt).toBe(2000);
-  });
-
   test("rejects unknown kinds, empty names and garbage", () => {
     expect(normalizeActivity({ kind: "hacking", name: "x" })).toBeNull();
     expect(normalizeActivity({ kind: "game", name: "   " })).toBeNull();

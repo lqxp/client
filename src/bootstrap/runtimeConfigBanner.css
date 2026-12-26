@@ -1,0 +1,38 @@
+/* Shown before Vue starts: plain classes on the Material tokens. */
+@layer components {
+  .runtime-config-error {
+    position: fixed;
+    inset-inline: var(--s-12);
+    inset-block-end: var(--s-12);
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-8);
+    padding: var(--s-12) var(--s-16);
+    border-radius: var(--r-medium);
+    background-color: var(--c-error-container);
+    color: var(--c-on-error-container);
+    font-family: var(--font);
+    font-size: var(--t-body-medium-size);
+    line-height: var(--t-body-medium-line-height);
+  }
+
+  .runtime-config-error span {
+    flex: 1 1 auto;
+  }
+
+  .runtime-config-error__close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    margin: calc(var(--s-8) * -1);
+    border: 0;
+    border-radius: var(--r-full);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--t-title-large-size);
+    cursor: pointer;
+  }
+}

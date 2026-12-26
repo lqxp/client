@@ -1,0 +1,17 @@
+QxChat web client
+Copyright (C) 2026 QxChat
+Licensed under the GNU Affero General Public License, version 3 only
+(SPDX: AGPL-3.0-only). The full text is in LICENSE.
+
+This product includes third-party material, each under its own licence.
+The full texts ship in public/licenses/ and are served at /app/licenses/.
+
+- SN Pro font: SIL Open Font License 1.1 (public/licenses/sn-pro-OFL.txt).
+- Noto Color Emoji font (COLRv1), by Google: SIL Open Font License 1.1
+  (public/licenses/noto-color-emoji-OFL.txt), emoji code points only, WOFF2 conversion.
+- Noto Emoji Animation, by Google: CC BY 4.0, repackaged
+  (public/licenses/noto-emoji-animation.txt lists the changes).
+  https://googlefonts.github.io/noto-emoji-animation/
+- lottie-web light player, by Airbnb: MIT (public/licenses/lottie-web-MIT.txt).
+- Unicode CLDR emoji annotations 49 (src/emoji/names/): Unicode License v3
+  (public/licenses/unicode-cldr.txt).

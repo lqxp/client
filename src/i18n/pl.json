@@ -1,0 +1,3190 @@
+{
+  "activity": {
+    "playing": "W grze",
+    "listening": "Słucha",
+    "inCall": "W rozmowie głosowej",
+    "using": "Używa aplikacji"
+  },
+  "members": {
+    "you": "Ty",
+    "openProfile": "Otwórz profil użytkownika {username}"
+  },
+  "profile": {
+    "message": "Wiadomość",
+    "call": "Zadzwoń",
+    "compare": "Porównaj",
+    "verify": "Zweryfikuj"
+  },
+  "composer": {
+    "emoji": "Emoji",
+    "emojiSearch": "Szukaj emoji…",
+    "emojiRecent": "Ostatnio używane",
+    "emojiSuggestions": "Podpowiedzi emoji",
+    "skinTone": "Odcień skóry",
+    "skinToneDefault": "Domyślny odcień",
+    "emojiNoResult": "Nie znaleziono emoji",
+    "record": "Nagraj wiadomość głosową",
+    "tray": {
+      "open": "Więcej do wysłania",
+      "title": "Wyślij",
+      "media": "Multimedia",
+      "files": "Pliki",
+      "interactive": "Interaktywne",
+      "voice": "Głos",
+      "photo": "Zdjęcie lub film",
+      "camera": "Aparat",
+      "file": "Plik",
+      "poll": "Ankieta"
+    }
+  },
+  "message": {
+    "edited": "edytowano",
+    "reply": "Odpowiedz",
+    "edit": "Edytuj",
+    "copy": "Kopiuj",
+    "replyTo": "Odpowiedź dla użytkownika {user}",
+    "reactions": "Reakcje",
+    "spoilerHidden": "Ukryty tekst, kliknij, aby odsłonić",
+    "moreReactions": "Więcej reakcji",
+    "react": "Zareaguj",
+    "copyCode": "Kopiuj kod",
+    "codeBlock": "Blok kodu",
+    "copied": "Skopiowano",
+    "copyFailed": "Nie udało się skopiować",
+    "actions": "Działania wiadomości",
+    "more": "Więcej",
+    "info": "Informacje o wiadomości",
+    "history": "Historia edycji",
+    "seenBy": "Wyświetlono: {count}",
+    "sentAt": "Wysłano",
+    "state": "Stan",
+    "readBy": "Przeczytali",
+    "play": "Odtwórz",
+    "pause": "Pauza",
+    "tick": {
+      "sending": "Wysyłanie",
+      "sent": "Wysłano",
+      "delivered": "Dostarczono",
+      "read": "Przeczytano"
+    }
+  },
+  "call": {
+    "voice": "Połączenie głosowe",
+    "video": "Połączenie wideo",
+    "panel": "Połączenie",
+    "ipNotice": {
+      "title": "Twój adres IP podczas połączeń",
+      "body": "Podczas połączenia serwer QxChat widzi Twój adres IP. Twoje kontakty nigdy go nie widzą. To, co mówisz i pokazujesz, pozostaje zaszyfrowane end-to-end.",
+      "confirm": "Zadzwoń",
+      "dontShow": "Nie pokazuj ponownie na tym urządzeniu"
+    },
+    "ipBadge": "Serwer widzi Twój IP",
+    "unsupported": {
+      "title": "Połączenia są niedostępne",
+      "noWebrtc": "Ta przeglądarka ma wyłączony WebRTC (tak robi Tor Browser), więc nie może prowadzić połączeń. Użyj aplikacji.",
+      "noTransform": "Ta przeglądarka nie potrafi szyfrować end-to-end dźwięku i obrazu połączeń. Zaktualizuj ją albo użyj aktualnego Chrome, Firefoksa, Safari lub aplikacji."
+    },
+    "incoming": {
+      "voice": "{name} dzwoni",
+      "video": "{name} dzwoni z wideo",
+      "acceptVideo": "Odbierz z wideo",
+      "acceptVoice": "Odbierz bez wideo",
+      "withoutVideo": "Bez wideo"
+    },
+    "accept": "Odbierz",
+    "decline": "Odrzuć",
+    "outgoing": "Dzwoni…",
+    "connecting": "Łączenie…",
+    "active": "Rozmowa z: {name}",
+    "verified": "Dźwięk i obraz są zaszyfrowane end-to-end.",
+    "forged": "Strumień od: {name} nie przeszedł weryfikacji i został zatrzymany.",
+    "mute": "Wycisz mikrofon",
+    "unmute": "Włącz mikrofon",
+    "cameraOff": "Wyłącz kamerę",
+    "cameraOn": "Włącz kamerę",
+    "hangUp": "Rozłącz",
+    "remoteVideo": "Obraz od: {name}",
+    "localVideo": "Twoja kamera",
+    "devices": "Nie udało się otworzyć mikrofonu lub kamery. Zezwól na nie dla tej strony i spróbuj ponownie.",
+    "ended": {
+      "hungUp": "Połączenie zakończone.",
+      "remoteHungUp": "{name} się rozłączył(a).",
+      "declined": "{name} odrzucił(a) połączenie.",
+      "cancelled": "Połączenie anulowane.",
+      "missed": "Nieodebrane połączenie od: {name}.",
+      "noAnswer": "{name} nie odebrał(a).",
+      "answeredElsewhere": "Odebrano na innym Twoim urządzeniu.",
+      "connectionLost": "Połączenie przerwane: utracono łączność z serwerem.",
+      "unreachable": "{name} odebrał(a), ale nie udało się połączyć. Spróbuj za chwilę."
+    },
+    "refusal": {
+      "capacityFull": "Serwer osiągnął limit połączeń. Spróbuj ponownie za kilka minut.",
+      "tokenInvalid": "Serwer odrzucił token połączenia. Spróbuj ponownie.",
+      "sessionFull": "To połączenie jest pełne.",
+      "expired": "Połączenie wygasło. Rozpocznij je ponownie."
+    },
+    "missed": {
+      "voice": "Nieodebrane połączenie głosowe o {time}",
+      "video": "Nieodebrane połączenie wideo o {time}"
+    },
+    "prejoin": {
+      "title": "Połączenie z: {name}",
+      "preview": "Podgląd kamery",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "join": "Zadzwoń"
+    },
+    "encrypted": "Szyfrowanie postkwantowe",
+    "network": {
+      "reconnecting": "Ponowne łączenie…",
+      "poor": "Słabe połączenie: obniżona jakość wideo"
+    },
+    "controls": "Sterowanie połączeniem",
+    "dtxNotice": "Gdy mikrofon jest włączony, przekaźnik i obserwatorzy sieci widzą, kiedy to połączenie przenosi mowę, nigdy to, co mówisz. Bez Tora przekaźnik widzi też twój adres IP. Twoja własna sieć może widzieć ten rytm nawet przy użyciu Tora. Wyłączony mikrofon nie wysyła dźwięku.",
+    "chat": {
+      "show": "Pokaż rozmowę",
+      "hide": "Wróć do pełnego widoku"
+    },
+    "more": "Więcej opcji",
+    "selfView": {
+      "hide": "Ukryj swój podgląd",
+      "show": "Pokaż swój podgląd",
+      "move": "Twój widok. Strzałki przenoszą go do innego rogu."
+    },
+    "peer": {
+      "muted": "{name} ma wyłączony mikrofon"
+    },
+    "you": "Ty",
+    "keyChanged": "Klucz zmieniony · sprawdź",
+    "trust": {
+      "verified": "Zweryfikowany",
+      "auto": "Sprawdzony automatycznie",
+      "changed": "Klucz zmieniony · sprawdź"
+    },
+    "people": {
+      "title": "Osoby",
+      "inCall": "W rozmowie · {count}"
+    },
+    "host": {
+      "waiting": "Czekają · {count}",
+      "admitAll": "Wpuść wszystkich",
+      "admit": "Wpuść: {name}",
+      "deny": "Odrzuć: {name}",
+      "remove": "Usuń z rozmowy: {name}",
+      "muteAll": "Wycisz wszystkich",
+      "waitingRoom": "Poczekalnia",
+      "waitingToJoin": "Oczekiwanie na gospodarza"
+    },
+    "screen": {
+      "start": "Udostępnij ekran",
+      "stop": "Zatrzymaj udostępnianie",
+      "unsupported": "Ta przeglądarka nie może udostępniać ekranu",
+      "title": {
+        "setup": "Udostępnij ekran",
+        "preview": "Gotowe do udostępnienia?",
+        "live": "Udostępniasz ekran"
+      },
+      "picker": "Przeglądarka pokazuje własne okno wyboru. Żadna strona go nie zastąpi, więc aplikacja nie może wybrać za Ciebie.",
+      "source": {
+        "label": "Najpierw pokaż",
+        "monitor": "Cały ekran",
+        "window": "Okno",
+        "browser": "Karta przeglądarki"
+      },
+      "preset": {
+        "label": "Jakość",
+        "name": {
+          "720p30": "720p · 30 fps",
+          "1080p30": "1080p · 30 fps",
+          "1080p60": "1080p · 60 fps",
+          "1440p60": "1440p · 60 fps",
+          "native": "Natywna"
+        },
+        "note": {
+          "720p30": "Oszczędza łącze",
+          "1080p30": "Dobra dla większości ekranów",
+          "1080p60": "Płynniejszy ruch",
+          "1440p60": "Ostra i płynna, wymaga szybkiego łącza",
+          "native": "Własny rozmiar źródła"
+        }
+      },
+      "hint": {
+        "label": "Optymalizuj pod",
+        "text": "Tekst",
+        "motion": "Ruch",
+        "textNote": "Tekst pozostaje ostry. Przy wolnym łączu najpierw spada liczba klatek.",
+        "motionNote": "Ruch pozostaje płynny. Przy wolnym łączu najpierw traci ostrość obraz."
+      },
+      "audio": "Udostępnij też dźwięk",
+      "audioHint": "Zależy od przeglądarki: Chrome i Edge mogą udostępnić dźwięk karty, Firefox i Safari nie udostępniają żadnego.",
+      "choose": "Wybierz, co udostępnić",
+      "another": "Wybierz inne",
+      "startSharing": "Zacznij udostępniać",
+      "apply": "Przełącz na to",
+      "switch": "Zmień źródło",
+      "done": "Gotowe",
+      "settings": "Ustawienia",
+      "preview": {
+        "label": "Podgląd wybranego ekranu",
+        "private": "Tylko Ty widzisz ten podgląd. Nic nie jest wysyłane, dopóki nie zaczniesz udostępniać."
+      },
+      "sharing": "Udostępniasz swój ekran",
+      "lowered": "Obniżona z powodu Twojego łącza",
+      "of": "Ekran: {name}",
+      "noAudio": "Ta przeglądarka udostępnia ekran bez dźwięku.",
+      "ended": {
+        "named": "{name} przestał(a) udostępniać",
+        "anon": "Udostępnianie się zakończyło"
+      },
+      "problem": {
+        "refused": "Serwer nie ma teraz miejsca na udostępniony ekran. Spróbuj za chwilę.",
+        "failed": "Nie udało się udostępnić ekranu.",
+        "denied": "System nie zezwolił na przechwytywanie ekranu. Zezwól na to dla tej przeglądarki w ustawieniach prywatności systemu (macOS: Nagrywanie ekranu; Linux: portal udostępniania ekranu) i spróbuj ponownie.",
+        "lost": "Wybrane okno lub ekran zniknęło. Wybierz ponownie, co udostępnić."
+      },
+      "view": {
+        "tools": "Widok ekranu",
+        "fit": "Wypełnij kafelek",
+        "fill": "Pokaż cały ekran",
+        "zoomIn": "Powiększ",
+        "zoomOut": "Pomniejsz",
+        "reset": "Zresetuj powiększenie",
+        "fullscreen": "Pełny ekran",
+        "exitFullscreen": "Wyjdź z pełnego ekranu",
+        "popOut": "Odłącz",
+        "popIn": "Przywróć"
+      }
+    },
+    "pin": {
+      "on": "Trzymaj {name} na dużym kafelku",
+      "off": "Nie trzymaj {name} na dużym kafelku"
+    },
+    "here": "{name} już jest",
+    "alone": "Nikogo więcej",
+    "keyLine": "{name}: klucz zmieniony · sprawdź",
+    "others": "Jeszcze {count} w rozmowie",
+    "back": "Wróć do czatu",
+    "toChat": "Otwórz czat"
+  },
+  "badges": {
+    "admin": "Zespół",
+    "staff": "Zespół",
+    "mod": "Moderator",
+    "vip": "VIP",
+    "contributor": "Współtwórca",
+    "artist": "Artysta",
+    "early": "Wczesny użytkownik QxChat",
+    "bug_hunter": "Łowca błędów",
+    "bug_hunter_lvl_2": "Złoty łowca błędów",
+    "system": "System QxChat",
+    "seniority": "Członek od ponad tygodnia",
+    "bot": "Bot",
+    "bot_certified": "Certyfikowany bot"
+  },
+  "imageViewer": {
+    "close": "Zamknij podgląd",
+    "download": "Pobierz obraz",
+    "resetZoom": "Przywróć powiększenie",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz",
+    "controls": "Sterowanie podglądem obrazu",
+    "dialogLabel": "Podgląd obrazu: {name}"
+  },
+  "poll": {
+    "label": "Ankieta",
+    "question": "Pytanie",
+    "options": "Odpowiedzi"
+  },
+  "qxp2": {
+    "title": "qxp.2 (wersja testowa)",
+    "webLevel": "Poziom webowy",
+    "webLevelHint": "W przeglądarce ochrona jest słabsza niż w aplikacjach natywnych (kod dostarcza serwer).",
+    "back": "Wstecz",
+    "disabled": "Ten serwer nie oferuje jeszcze qxp.2.",
+    "loading": "Uruchamianie bezpiecznego rdzenia…",
+    "feed": {
+      "offline": "offline",
+      "connecting": "łączenie…",
+      "connected": "połączono",
+      "reconnecting": "ponowne łączenie…"
+    },
+    "alarm": {
+      "title": "Alert bezpieczeństwa",
+      "dismiss": "Zamknij",
+      "kinds": {
+        "transparency-log-rollback": "Rejestr przejrzystości kluczy cofnął się: serwer może pokazywać ci zmieniony widok.",
+        "transparency-log-fork": "Rejestr przejrzystości kluczy rozwidlił się: serwer może pokazywać ci inny widok niż pozostałym.",
+        "deposit-omitted": "Serwer potwierdził przyjęcie wysłanej przez ciebie wiadomości, ale z dowodu wynika, że brakuje jej w podpisanym strumieniu. Kontakt mógł jej nie dostać: jeśli to ważne, wyślij ją ponownie.",
+        "invite-reused": "Link z zaproszeniem został użyty więcej niż raz.",
+        "invite-bad-welcome": "Odpowiedź na zaproszenie była nieprawidłowa i została pominięta.",
+        "invite-duplicate-contact": "Odpowiedź na zaproszenie przyszła od osoby, która już jest twoim kontaktem.",
+        "label-sender-mismatch": "Wiadomość użyła kanału innego członka i została pominięta.",
+        "removed-from-conversation": "Usunięto cię z rozmowy.",
+        "feed-split-view": "Serwer pokazał temu urządzeniu strumień sprzeczny z tym, który wcześniej podpisał. Wiadomości są wstrzymane, dopóki ich nie wznowisz.",
+        "feed-equivocation": "Serwer podpisał stan strumienia, który nie zgadza się z tym, co ci wysłał.",
+        "feed-bad-signature": "Punkt kontrolny strumienia miał nieprawidłowy podpis.",
+        "retry-overflow": "Zbyt wiele wiadomości czeka na przetworzenie; część z nich została odrzucona.",
+        "transparency-log-split-view": "Inne urządzenie lub kontakt widzi inny rejestr przejrzystości kluczy: serwer może pokazywać różnym osobom różne widoki.",
+        "transparency-log-proof-refused": "Serwer odmówił udowodnienia, że jego rejestr przejrzystości kluczy tylko przyrastał.",
+        "transparency-log-stale": "Ostatni stan rejestru przejrzystości kluczy podpisany przez świadków ma ponad godzinę: serwer może wstrzymywać nowsze albo zegar tego urządzenia jest przestawiony.",
+        "token-key-duplicate": "Serwer opublikował dwa razy ten sam klucz anonimowych tokenów: może próbować cię śledzić.",
+        "token-key-generation": "Klucz anonimowych tokenów serwera nie należy do oczekiwanej generacji.",
+        "feed-proof-refused": "Serwer nie chciał udowodnić, że wysłana przez ciebie wiadomość jest w podpisanym strumieniu. Mogła nie dotrzeć: zapytaj kontakt albo wyślij ją ponownie.",
+        "vault-unreadable": "Nieczytelna kopia lokalna została odłożona na bok; być może trzeba będzie przywrócić rozmowy na tym urządzeniu z innego urządzenia.",
+        "state-corrupted": "Nie udało się otworzyć kopii konta na tym urządzeniu, więc została odłożona na bok. Przywróć ją z kopii zapasowej konta za pomocą 24 słów odzyskiwania.",
+        "unknown": "Bezpieczny rdzeń zgłosił problem z bezpieczeństwem.",
+        "config-invalid": "Konfiguracja serwera nie ma prawidłowego podpisu. Nie korzystaj z tego serwera, dopóki to się nie wyjaśni.",
+        "config-rollback": "Serwer przysłał starszą konfigurację niż ta, którą już przyjęto (wycofanie).",
+        "config-key-changed": "Konfiguracja serwera jest podpisana innym kluczem niż przypięty.",
+        "config-expired": "Podpisana konfiguracja serwera wygasła.",
+        "config-split-view": "Serwer pokazuje różnym osobom różne konfiguracje (rozdzielony widok).",
+        "config-not-logged": "Konfiguracji serwera nie ma w publicznym rejestrze przejrzystości.",
+        "release-not-logged": "Tej wersji aplikacji nie ma w publicznym rejestrze przejrzystości.",
+        "release-below-minimum": "Ta wersja aplikacji jest starsza niż minimalna wersja dopuszczona przez podpisaną konfigurację serwera.",
+        "release-split-view": "Publiczny rejestr pokazuje różnym osobom różne wydania webowe (rozdzielony widok).",
+        "app-release-split-view": "Publiczny rejestr zawiera dwa różne pakiety aplikacji dla tej samej platformy i wersji (rozdzielony widok).",
+        "backup-rollback": "Wcześniej widziano nowszą kopię zapasową tego konta, a serwer podał starszą. Niczego nie przywrócono.",
+        "message-withheld": "Serwer mógł zatrzymać wiadomość od kontaktu {name}. Zapytaj ten kontakt, czy coś wysyłał.",
+        "channel-split-view": "Serwer pokazał kanał publiczny różnym osobom inaczej. Jego wpisy są wstrzymane; otwórz kanał, aby przeczytać go ponownie.",
+        "channel-withheld": "Wpisów kanału publicznego dwukrotnie zabrakło. Późniejsze czekają, aż dotrą.",
+        "channel-entry-rejected": "Serwer wysłał wpis kanału publicznego łamiący jego zasady. Nie został pokazany.",
+        "channel-not-witnessed": "Świadkowie nie potwierdzili najnowszej wersji kanału publicznego. Jego nowsze wpisy pozostają ukryte.",
+        "attachment-corrupt": "Załącznik nie zgadzał się z tym, co zaszyfrował nadawca, i nie został otwarty.",
+        "conversation-foreign-member": "Rozmowa otrzymała zmianę z urządzenia, które nie należy do kontaktu. Została odrzucona. Porównaj numery bezpieczeństwa z tym kontaktem.",
+        "backup-log-mismatch": "Kopia zapasowa konta podana przez serwer nie zgadza się z tą z publicznego dziennika. Niczego nie przywrócono.",
+        "badge-key-duplicate": "Serwer opublikował w tym miesiącu dwa klucze dla tej samej odznaki: jeden z nich mógłby oznaczać tych, którzy go dostają. Odznaki pod tymi kluczami nie są pokazywane.",
+        "contact-key-mismatch": "Klucz kontaktu w publicznym dzienniku kluczy różni się od klucza używanego w waszej rozmowie. Porównaj numery bezpieczeństwa z tym kontaktem.",
+        "contact-key-conflict": "W jednej z twoich rozmów zapisano inny klucz w twoim imieniu. Porównaj numery bezpieczeństwa z tym kontaktem.",
+        "kt-map-split-view": "Publiczny dziennik kluczy serwera pominął lub powtórzył krok: może pokazywać różnym osobom różne klucze. Sprawdzanie kluczy czeka, aż będzie spójny.",
+        "contact-key-withheld": "Twojego klucza dla jednej rozmowy wciąż brak w publicznym dzienniku kluczy, kilka godzin po tym, jak serwer go przyjął. Porównaj numery bezpieczeństwa z tym kontaktem.",
+        "contact-key-changed": "Klucz kontaktu się zmienił. Porównaj numery bezpieczeństwa z tym kontaktem.",
+        "device-cert-unknown": "W jednej z twoich rozmów certyfikowano urządzenie, którego nie dodałeś. Sprawdź swoje urządzenia i porównaj numery bezpieczeństwa z tym kontaktem.",
+        "token-key-rotated": "Serwer zaczął używać nowego klucza anonimowych tokenów poza harmonogramem. To rzadkie; jeśli się powtarza, serwer może próbować cię śledzić.",
+        "feed-epoch-gap": "Może brakować wiadomości z końca poprzedniego dnia: serwer zaczął nowy dzień wiadomości bez ostatnich z nich.",
+        "channel-revocation-withheld": "Moderator kanału publicznego został usunięty godzinę temu, ale zmiana nadal nie jest opublikowana. Jego wpisy mogą być nadal widoczne.",
+        "contact-key-revoked": "Kontakt stracił urządzenie z kluczem do waszej rozmowy. Rozmowa została zatrzymana: poproś go, by zaprosił cię ponownie.",
+        "peer-device-unlogged": "Urządzenie jednego z twoich kontaktów dołączyło do rozmowy, ale nigdy nie pojawiło się na liście jego urządzeń. Porównaj numery bezpieczeństwa z tym kontaktem."
+      },
+      "withheldUnnamed": "Serwer mógł zatrzymać wiadomość do ciebie. Zapytaj swoje kontakty, czy coś wysyłały.",
+      "splitView": {
+        "title": "Wiadomości wstrzymane",
+        "body": "Serwer pokazał temu urządzeniu strumień sprzeczny z tym, który wcześniej podpisał. Może to oznaczać, że różnym osobom pokazuje różne wiadomości. Porównaj numery bezpieczeństwa z kontaktami, a potem wznów. Jeśli to się powtórzy, znów zobaczysz ten komunikat.",
+        "resume": "Wznów wiadomości"
+      },
+      "named": {
+        "conversation-foreign-member": "Rozmowa z {name} otrzymała zmianę z urządzenia, które nie należy do {name}. Została odrzucona. Porównaj numery bezpieczeństwa z {name}.",
+        "contact-key-mismatch": "Klucz, który {name} zapisał publicznie, nie jest kluczem waszej rozmowy. Porównaj numery bezpieczeństwa z {name}.",
+        "contact-key-conflict": "W rozmowie z {name} zapisano inny klucz w twoim imieniu. Porównaj numery bezpieczeństwa z {name}.",
+        "contact-key-withheld": "Twojego klucza dla rozmowy z {name} wciąż brak w publicznym dzienniku kluczy. Porównaj numery bezpieczeństwa z {name}."
+      }
+    },
+    "lost": "Niektórych wiadomości nie można już pobrać z serwera.",
+    "errors": {
+      "unauthorized": "Odmowa: błędne dane logowania lub wygasła sesja.",
+      "notLoggedIn": "Sesja tego urządzenia nie jest już ważna: wygasła lub została odnowiona na innym urządzeniu. Zaloguj się hasłem, aby kontynuować. Zachowujesz swoje urządzenia, rozmowy i wiadomości.",
+      "quota": "Zbyt wiele prób; spróbuj ponownie później.",
+      "conflict": "Ta nazwa jest już zajęta.",
+      "unavailable": "Usługa jest niedostępna; spróbuj ponownie później.",
+      "notFound": "Nie znaleziono (wygasło lub zostało już użyte).",
+      "network": "Błąd sieci; sprawdź połączenie.",
+      "credentials": "Błędny login lub hasło.",
+      "generic": "Operacja się nie powiodła.",
+      "start": "Bezpieczny rdzeń nie mógł się uruchomić w tej przeglądarce.",
+      "busy": "To konto jest już otwarte w innej karcie lub oknie tej przeglądarki. Zamknij je, a potem odśwież tę stronę.",
+      "untrusted": "Serwer lub kontakt przysłał dane, które nie przeszły weryfikacji; operacja została przerwana.",
+      "oldStore": "Ta przeglądarka przechowuje dane wersji rozwojowej QxChat, których ta wersja nie może otworzyć. Usuń dane tej witryny w ustawieniach przeglądarki, a potem odśwież tę stronę.",
+      "storage": "Przeglądarka odmówiła odczytu lub zapisu w swojej pamięci. Dysk może być pełny: zwolnij miejsce i spróbuj ponownie. Nic nie usunięto.",
+      "notKept": "Konto zostało utworzone, ale przeglądarka nie mogła go zachować: jej pamięć odmówiła zapisu, a dysk może być pełny. Zwolnij miejsce, a potem zaloguj się tą samą nazwą i hasłem.",
+      "tooManyAccounts": "Ta przeglądarka przechowuje już maksymalną liczbę kont. Wyloguj się tutaj z jednego z nich, zanim dodasz kolejne.",
+      "otherLogin": "Ten ekran należy do konta, które jest już tu zapisane i ma inną nazwę. Aby użyć innego, wybierz „Dodaj kolejne konto”."
+    },
+    "auth": {
+      "login": "Login",
+      "register": "Utwórz konto",
+      "password": "Hasło",
+      "displayName": "Wyświetlana nazwa",
+      "loginHint": "Twoje hasło nigdy nie opuszcza tego urządzenia (OPAQUE).",
+      "registerHint": "Twoje hasło nigdy nie opuszcza tego urządzenia (OPAQUE).",
+      "loginSubmit": "Zaloguj się",
+      "registerSubmit": "Utwórz konto",
+      "migrateSubmit": "Przenieś konto"
+    },
+    "logout": "Wyloguj się na tym urządzeniu",
+    "fingerprint": "Twój odcisk klucza:",
+    "invite": {
+      "create": "Nowy link z zaproszeniem",
+      "copy": "Kopiuj",
+      "copied": "Link skopiowany.",
+      "copyFailed": "Nie udało się skopiować; zaznacz link ręcznie.",
+      "hint": "Wyślij ten link kanałem, któremu ufasz. Działa jeden raz.",
+      "paste": "Wklej link z zaproszeniem",
+      "accept": "Przyjmij"
+    },
+    "unnamed": "(bez nazwy)",
+    "verified": "zweryfikowano",
+    "awaiting": "oczekuje",
+    "noContacts": "Nie masz jeszcze rozmów.",
+    "pick": "Wybierz rozmowę.",
+    "composer": {
+      "placeholder": "Wiadomość",
+      "send": "Wyślij",
+      "sendSilently": "Wyślij bez dźwięku"
+    },
+    "status": {
+      "pending": "wysyłanie",
+      "acked": "przyjęta przez serwer",
+      "included": "w podpisanym strumieniu",
+      "received": "odebrana"
+    },
+    "safety": {
+      "show": "Numer bezpieczeństwa",
+      "title": "Numer bezpieczeństwa",
+      "explain": "Porównaj te cyfry z kontaktem osobiście lub podczas rozmowy. Jeśli się zgadzają, nikt nie przechwytuje waszej rozmowy.",
+      "confirm": "Zgadzają się",
+      "unverify": "Oznacz jako niezweryfikowany",
+      "close": "Zamknij"
+    }
+  },
+  "qr": {
+    "cameraView": "Podgląd z kamery",
+    "choosePicture": "Wybierz zdjęcie",
+    "stopCamera": "Wyłącz kamerę",
+    "useCamera": "Skanuj kamerą",
+    "problem": {
+      "camera": "Kamera jest niedostępna. Zamiast tego wybierz zdjęcie kodu.",
+      "noCode": "Na tym zdjęciu nie znaleziono kodu QR."
+    }
+  },
+  "shell": {
+    "back": "Wstecz",
+    "cancel": "Anuluj",
+    "conversations": "Rozmowy",
+    "conversation": {
+      "composer": "Napisz do: {name}",
+      "older": "Pokaż starsze wiadomości",
+      "latest": "Najnowsze wiadomości",
+      "newMessages": {
+        "one": "{count} nowa wiadomość",
+        "few": "{count} nowe wiadomości",
+        "many": "{count} nowych wiadomości",
+        "other": "{count} nowej wiadomości"
+      },
+      "none": "Zaproś kogoś, aby zacząć rozmowę.",
+      "with": "Rozmowa z: {name}",
+      "unread": {
+        "one": "{count} nieprzeczytana",
+        "few": "{count} nieprzeczytane",
+        "many": "{count} nieprzeczytanych",
+        "other": "{count} nieprzeczytanej"
+      },
+      "timerLine": "Znikające wiadomości: {timer}"
+    },
+    "invite": {
+      "open": "Zaproś kogoś",
+      "link": "Link z zaproszeniem",
+      "qr": "Kod QR linku z zaproszeniem",
+      "scan": "Zeskanuj kod QR zaproszenia",
+      "notALink": "To nie jest link z zaproszeniem do QxChat.",
+      "safetyCode": "To kod numeru bezpieczeństwa, a nie zaproszenie. Zeskanuj go w widoku numeru bezpieczeństwa w rozmowie."
+    },
+    "message": {
+      "deleted": "Wiadomość usunięta",
+      "unsupported": "Ta wiadomość wymaga nowszej wersji QxChat.",
+      "unsupportedLearnMore": "Więcej informacji",
+      "unsupportedHelp": "Zawiera treść, której ta wersja nie potrafi jeszcze wyświetlić. Odśwież stronę lub zaktualizuj aplikację, aby ją przeczytać; wiadomość jest zachowana na tym urządzeniu.",
+      "from": "Wiadomość od: {name}, {time}",
+      "reactWith": "Zareaguj: {emoji}",
+      "reactionCount": "{emoji}: {count}",
+      "replies": {
+        "one": "{count} odpowiedź",
+        "few": "{count} odpowiedzi",
+        "many": "{count} odpowiedzi",
+        "other": "{count} odpowiedzi"
+      },
+      "replyMissing": "Pierwotna wiadomość jest niedostępna",
+      "jumpToOriginal": "Pokaż oryginalną wiadomość od {name}",
+      "edited": "edytowano"
+    },
+    "thread": {
+      "title": "Wątek"
+    },
+    "poll": {
+      "signedVotes": "Głosy są podpisane: każdy członek widzi, kto głosował."
+    },
+    "onboarding": {
+      "submit": {
+        "register": "Utwórz konto",
+        "login": "Zaloguj się",
+        "recover": "Odzyskaj konto"
+      },
+      "confirm": "Powtórz hasło",
+      "mismatch": "Hasła się różnią",
+      "passwordRule": {
+        "one": "Co najmniej {count} znak. Najlepsza jest długa fraza.",
+        "few": "Co najmniej {count} znaki. Najlepsza jest długa fraza.",
+        "many": "Co najmniej {count} znaków. Najlepsza jest długa fraza.",
+        "other": "Co najmniej {count} znaku. Najlepsza jest długa fraza."
+      },
+      "checking": "Sprawdzanie hasła na tym urządzeniu (nigdy nie jest wysyłane)…",
+      "err": {
+        "login": {
+          "one": "Co najmniej {count} znak",
+          "few": "Co najmniej {count} znaki",
+          "many": "Co najmniej {count} znaków",
+          "other": "Co najmniej {count} znaku"
+        },
+        "words": {
+          "one": "Wpisz wszystkie {count} słów",
+          "few": "Wpisz wszystkie {count} słowa",
+          "many": "Wpisz wszystkie {count} słów",
+          "other": "Wpisz wszystkie {count} słów"
+        },
+        "password": {
+          "one": "Co najmniej {count} znak",
+          "few": "Co najmniej {count} znaki",
+          "many": "Co najmniej {count} znaków",
+          "other": "Co najmniej {count} znaku"
+        },
+        "enterPassword": "Wpisz hasło",
+        "loginSpace": "Bez spacji"
+      },
+      "rules": {
+        "title": "Zasady hasła",
+        "length": {
+          "one": "Co najmniej {count} znak",
+          "few": "Co najmniej {count} znaki",
+          "many": "Co najmniej {count} znaków",
+          "other": "Co najmniej {count} znaku"
+        },
+        "match": "Hasła są takie same",
+        "words": {
+          "one": "{count} słowo",
+          "few": "{count} słowa",
+          "many": "{count} słów",
+          "other": "{count} słowa"
+        },
+        "done": "spełnione",
+        "todo": "jeszcze niespełnione"
+      }
+    },
+    "safety": {
+      "explain": "Porównaj te cyfry z kontaktem {name} osobiście lub podczas rozmowy albo zeskanujcie nawzajem swoje kody. Jeśli się zgadzają, nikt nie przechwytuje waszej rozmowy.",
+      "isVerified": "Zweryfikowano: {name}.",
+      "digitsLabel": "Numer bezpieczeństwa",
+      "qr": "Kod QR numeru bezpieczeństwa",
+      "scan": "Zeskanuj kod rozmówcy",
+      "match": "Kody się zgadzają: {name} – zweryfikowano.",
+      "mismatch": "Kody się nie zgadzają. Nie oznaczaj tego kontaktu jako zweryfikowanego; sprawdź, czy zeskanowano kod właściwej osoby, i uważaj, czym się dzielisz.",
+      "notSafetyCode": "Ten kod QR nie jest numerem bezpieczeństwa QxChat.",
+      "signed": "Wiadomości są podpisane: odbiorca może udowodnić, że pochodzą od ciebie.",
+      "unsupported": "Ten kod pochodzi z nowszej wersji QxChat. Zaktualizuj aplikację, aby go porównać.",
+      "title": "Zweryfikuj: {name}",
+      "explainWords": "Zeskanujcie nawzajem swoje kody osobiście. Albo przeczytajcie na głos te 8 słów z {name} podczas rozmowy: jeśli są takie same na obu ekranach, nikt nie przechwytuje waszej rozmowy.",
+      "letScan": "Pozwól {name} zeskanować ten kod, a potem zeskanuj kod tej osoby.",
+      "wordsLabel": "Słowa bezpieczeństwa",
+      "showNumbers": "Pokaż jako liczby",
+      "showWords": "Pokaż jako słowa",
+      "deny": "Nie zgadzają się",
+      "denied": "Nie oznaczaj {name} jako zweryfikowanego. Sprawdź, czy porównujesz z właściwą osobą, i uważaj, co udostępniasz, dopóki nie porównacie osobiście.",
+      "changedAgainTitle": "Klucz znowu się zmienił",
+      "changedAgain": "Klucz {name} zmienił się podczas porównywania. Porównany numer jest już nieważny i nic nie zostało zatwierdzone.",
+      "showNew": "Pokaż nowy numer"
+    },
+    "settings": {
+      "title": "Ustawienia",
+      "vault": "Dane na tym urządzeniu",
+      "vaultDeviceKey": "Twoje klucze i rozmowy są przechowywane w postaci zaszyfrowanej (AES-256-GCM) kluczem, którego ta przeglądarka nie może wyeksportować.",
+      "vaultLimit": "Chroni to kopie plików przeglądarki, ale nie przed kimś, kto używa tego profilu przeglądarki. Blokuj urządzenie i korzystaj z własnego konta systemowego.",
+      "theme": {
+        "system": "Systemowy",
+        "light": "Jasny",
+        "dark": "Ciemny"
+      },
+      "logoutHint": "Wylogowanie usuwa klucze i rozmowy z tego urządzenia. Konto zostaje; zaloguj się ponownie, aby kontynuować, ale rozmów z tego urządzenia już nie będzie.",
+      "logoutConfirm": "Usunąć rozmowy z tego urządzenia i wylogować się?",
+      "logoutYes": "Usuń i wyloguj",
+      "householdKey": "Klucz tożsamości twoich urządzeń",
+      "safetyTitle": "Numery bezpieczeństwa",
+      "safetyHint": "Każda rozmowa ma własny klucz i własny numer bezpieczeństwa. Porównaj go z kontaktem (na głos albo skanując jego kod w rozmowie)."
+    },
+    "errors": {
+      "upgrade": "Ta wersja QxChat jest za stara dla serwera; odśwież stronę.",
+      "tooLarge": "Wiadomość jest za długa.",
+      "notEditable": "Tej wiadomości nie można już edytować: tylko własne teksty, przez 24 godziny, najwyżej 10 razy."
+    },
+    "vault": {
+      "protected": "Twoje klucze i rozmowy na tym urządzeniu są zaszyfrowane kluczem, który otwiera tylko fraza hasła lub klucz bezpieczeństwa.",
+      "protectedLimit": "Gdy sejf jest otwarty, kod dostarczony przez serwer może z niego korzystać (poziom webowy). Zablokuj go, gdy odchodzisz od urządzenia.",
+      "passphrase": "Fraza hasła",
+      "passphraseOn": "Do otwarcia tego konta na tym urządzeniu potrzebna jest fraza hasła.",
+      "passphraseOff": "Bez frazy hasła: to konto otwiera się w tej przeglądarce samo.",
+      "setPassphrase": "Ustaw frazę hasła",
+      "changePassphrase": "Zmień frazę hasła",
+      "removePassphrase": "Usuń frazę hasła",
+      "newPassphrase": "Nowa fraza hasła",
+      "repeat": "Powtórz frazę hasła",
+      "rule": {
+        "one": "Co najmniej {count} znak, trudna do odgadnięcia; najlepiej kilka niepowiązanych słów. Nigdy nie jest wysyłana i nie da się jej odzyskać, jeśli ją zapomnisz (wtedy zaloguj się ponownie).",
+        "few": "Co najmniej {count} znaki, trudna do odgadnięcia; najlepiej kilka niepowiązanych słów. Nigdy nie jest wysyłana i nie da się jej odzyskać, jeśli ją zapomnisz (wtedy zaloguj się ponownie).",
+        "many": "Co najmniej {count} znaków, trudna do odgadnięcia; najlepiej kilka niepowiązanych słów. Nigdy nie jest wysyłana i nie da się jej odzyskać, jeśli ją zapomnisz (wtedy zaloguj się ponownie).",
+        "other": "Co najmniej {count} znaku, trudna do odgadnięcia; najlepiej kilka niepowiązanych słów. Nigdy nie jest wysyłana i nie da się jej odzyskać, jeśli ją zapomnisz (wtedy zaloguj się ponownie)."
+      },
+      "savePassphrase": "Zapisz frazę hasła",
+      "deriving": "Wyprowadzanie klucza (Argon2id, 64 MiB); to chwilę potrwa…",
+      "passphraseSet": "Fraza hasła zapisana.",
+      "passphraseRemoved": "Fraza hasła usunięta.",
+      "weak": "Ta fraza hasła jest za krótka albo zbyt łatwa do odgadnięcia.",
+      "securityKey": "Klucz dostępu",
+      "securityKeyOn": "Klucz dostępu otwiera tu to konto. Tajna fraza też.",
+      "securityKeyOff": "Otwieraj to konto kluczem dostępu.",
+      "addSecurityKey": "Dodaj klucz dostępu",
+      "removeSecurityKey": "Usuń klucz dostępu",
+      "securityKeyAdded": "Dodano.",
+      "securityKeyRemoved": "Usunięto.",
+      "webauthn": {
+        "unsupported": "Ta przeglądarka nie obsługuje tu kluczy dostępu.",
+        "noPrf": "Ten klucz dostępu nie otworzy QxChat. Wybierz inny.",
+        "cancelled": "Żądanie klucza bezpieczeństwa zostało anulowane lub się nie powiodło."
+      },
+      "autoLock": "Blokuj automatycznie",
+      "autoLockOff": "Nigdy",
+      "minutes": "Po {count} min bezczynności",
+      "erase": "Usuń dane po błędnych próbach",
+      "eraseNever": "Nigdy",
+      "eraseAfter": {
+        "one": "Po {count} błędnej próbie",
+        "few": "Po {count} błędnych próbach",
+        "many": "Po {count} błędnych próbach",
+        "other": "Po {count} błędnej próby"
+      },
+      "eraseHint": "Ten limit egzekwuje tylko aplikacja: ktoś, kto skopiuje pliki przeglądarki, może próbować dalej. Chroni cię długa fraza hasła.",
+      "saved": "Zapisano.",
+      "lockNow": "Zablokuj teraz",
+      "currentPassphrase": "Obecna fraza hasła",
+      "passphraseFirst": "Najpierw ustaw frazę hasła: pozwoli wrócić, jeśli klucz dostępu zostanie utracony.",
+      "lastTry": "Jeszcze jeden błąd usunąłby dane z tego urządzenia, więc tutaj nie jest to możliwe. Najpierw zablokuj QxChat."
+    },
+    "lock": {
+      "title": "Twoja fraza hasła",
+      "wrong": "Zła fraza",
+      "wrongKey": "Zła fraza lub klucz",
+      "open": "Otwórz",
+      "opening": "Otwieranie",
+      "method": "Odcisk, twarz lub klucz",
+      "prompt": "Potwierdź, że to ty",
+      "lastTry": "Ostatnia próba przed wymazaniem",
+      "wiped": "Za dużo prób: twoje wiadomości wymazano z tego urządzenia",
+      "triesLeft": {
+        "one": "Jeszcze {count} próba do wymazania",
+        "few": "Jeszcze {count} próby do wymazania",
+        "many": "Jeszcze {count} prób do wymazania",
+        "other": "Jeszcze {count} próby do wymazania"
+      },
+      "locked": "To konto jest zablokowane; najpierw je odblokuj.",
+      "securityKey": "Otwórz kluczem dostępu"
+    },
+    "accounts": {
+      "title": "Konta na tym urządzeniu",
+      "others": "Inne konta",
+      "add": "Dodaj kolejne konto",
+      "protected": "zablokowane",
+      "lockedName": "Zablokowane konto {n}",
+      "isolated": "Każde konto ma własny zaszyfrowany sejf; naraz otwarte jest tylko jedno.",
+      "inCall": "Trwa połączenie. Zmiana konta je zakończy.",
+      "inCallYes": "Rozłącz i zmień",
+      "inCallNo": "Zostań w połączeniu"
+    },
+    "release": {
+      "unsignedTitle": "To nie jest podpisane wydanie",
+      "unsigned": "Ta kopia QxChat nie jest podpisanym, opublikowanym wydaniem (wersja testowa lub deweloperska). Nie używaj jej do prawdziwych rozmów.",
+      "unloggedTitle": "Tej wersji nie ma w publicznym rejestrze",
+      "unlogged": "Wersja {version} jest podpisana, ale brakuje jej w publicznym rejestrze przejrzystości: mogła zostać przygotowana tylko dla ciebie. Nie używaj jej; zgłoś to.",
+      "newer": "Dostępna jest wersja {version}.",
+      "reload": "Odśwież",
+      "refusedTitle": "Ta wersja nie jest już dopuszczona",
+      "refused": "Ta strona działa w wersji {running}, niższej niż minimalna wersja {minimum} dopuszczona przez serwer. Nie zostanie uruchomiona.",
+      "refusedHint": "Odśwież stronę. Jeśli ten komunikat nie zniknie, serwowana jest stara kopia (pamięć podręczna, serwer proxy albo wycofanie wersji przez serwer).",
+      "version": "Wersja",
+      "source": "Wydanie",
+      "signed": "podpisane wydanie",
+      "notSigned": "niepodpisane wydanie",
+      "manifest": "Manifest (SHA-256)",
+      "refusedByConfig": "Ta strona działa w wersji {running}, niższej niż minimalna ustalona w podpisanej konfiguracji serwera. Nie zostanie uruchomiona.",
+      "emoji": "Animowane emoji",
+      "emojiCredit": "Noto Emoji Animation od Google, CC BY 4.0, przepakowane przez QxChat · Noto Color Emoji, OFL 1.1",
+      "licence": "Licencja i zmiany"
+    },
+    "network": {
+      "offline": "Jesteś offline. Napisane wiadomości zostaną zachowane i wysłane, gdy połączenie wróci.",
+      "reconnecting": "Ponowne łączenie z serwerem… Napisane wiadomości zostaną zachowane i wysłane po połączeniu.",
+      "pending": {
+        "one": "{count} wiadomość czeka na wysłanie.",
+        "few": "{count} wiadomości czekają na wysłanie.",
+        "many": "{count} wiadomości czeka na wysłanie.",
+        "other": "{count} wiadomości czeka na wysłanie."
+      }
+    },
+    "recovery": {
+      "wordsLabel": "Słowa odzyskiwania, po kolei",
+      "next": "Dalej",
+      "wordNumber": "Słowo {number}",
+      "wrongWord": "Jedno ze słów jest niewłaściwe",
+      "wordsHint": "24 słowa oddzielone spacjami (na razie {count}).",
+      "badPhrase": "To nie są 24 prawidłowe słowa odzyskiwania. Sprawdź każde słowo."
+    },
+    "password": {
+      "title": "Hasło",
+      "hint": "Zmiana hasła wylogowuje pozostałe urządzenia. To urządzenie pozostaje zalogowane.",
+      "current": "Obecne hasło",
+      "new": "Nowe hasło",
+      "submit": "Zmień hasło",
+      "done": "Hasło zmienione. Pozostałe urządzenia zostały wylogowane."
+    },
+    "deleteAccount": {
+      "title": "Usuń konto",
+      "hint": "Usuwa twoje konto z serwera oraz klucze i rozmowy z tego urządzenia. Kontakty nie będą mogły się z tobą skontaktować. Tego nie można cofnąć.",
+      "confirm": "Rozumiem, że tego nie można cofnąć",
+      "submit": "Usuń moje konto"
+    },
+    "contact": {
+      "block": "Zablokuj",
+      "unblock": "Odblokuj",
+      "remove": "Usuń",
+      "removeConfirm": "Usunąć kontakt {name} i tę rozmowę z tego urządzenia?",
+      "removeYes": "Usuń kontakt",
+      "blockedBadge": "zablokowany",
+      "blockedNotice": "Zablokowano kontakt {name}. Jego wiadomości są odrzucane bez czytania i nic do niego nie jest wysyłane; nie dostaje o tym informacji.",
+      "blockedError": "Ten kontakt jest zablokowany."
+    },
+    "config": {
+      "invalid": "Konfiguracja serwera nie ma prawidłowego podpisu: aplikacja się nie łączy.",
+      "rollback": "Serwer przysłał starszą konfigurację niż ta, którą już przyjęto: aplikacja się nie łączy.",
+      "keyChanged": "Konfiguracja serwera jest podpisana innym kluczem niż przypięty: aplikacja się nie łączy.",
+      "expired": "Podpisana konfiguracja serwera wygasła: aplikacja się nie łączy.",
+      "splitView": "Serwer pokazuje różnym osobom różne konfiguracje: aplikacja się nie łączy.",
+      "notLogged": "Konfiguracji serwera nie ma w publicznym rejestrze: aplikacja się nie łączy.",
+      "outdated": "Serwer ogłosił nową konfigurację. Odśwież, aby jej użyć.",
+      "seq": "Numer konfiguracji"
+    },
+    "unreadable": {
+      "damaged": "Twoje dane na tym urządzeniu są uszkodzone",
+      "newer": "Konto wymaga nowszej wersji QxChat",
+      "storage": "QxChat nie mógł użyć pamięci tej przeglądarki",
+      "damagedBody": "Nic nie wymazano.",
+      "newerBody": "To konto zapisała nowsza wersja QxChat. Nic nie usunięto: odśwież stronę, aby pobrać nową wersję, i otwórz je ponownie.",
+      "storageBody": "Konto nie zostało otwarte i nic nie usunięto. Dysk może być pełny: zwolnij miejsce i spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "export": "Eksportuj to, co da się odczytać",
+      "exportHint": "Wyeksportowany plik nie jest zaszyfrowany.",
+      "leftOut": "W tym pliku nie ma: plików, ankiet, wiadomości jednorazowych, wiadomości, które zniknęły, ani tego, czego nie udało się odczytać.",
+      "exported": "Zapisane wiadomości: {count}.",
+      "nothing": "Nie da się odczytać żadnej wiadomości.",
+      "restore": "Odzyskaj z moimi 24 słowami",
+      "erase": "Wymaż z tego urządzenia",
+      "eraseConfirm": "Wymazać? Klucz i wiadomości na tym urządzeniu znikną na zawsze.",
+      "eraseYes": "Wymaż na zawsze",
+      "cancel": "Anuluj",
+      "me": "Ja",
+      "contact": "Kontakt",
+      "conversation": "Rozmowa {id}"
+    },
+    "repairs": {
+      "title": "Niektóre wiadomości na tym urządzeniu były uszkodzone",
+      "repaired": "Naprawione: {count}.",
+      "lost": "Wiadomości, których nie udało się zachować: {count}. Znikają z tego urządzenia na zawsze.",
+      "pages": "Części rozmów, których nie da się odczytać: {count}. Pozostają na tym urządzeniu."
+    },
+    "stateCorrupted": {
+      "title": "Kopia twojego konta na tym urządzeniu jest uszkodzona",
+      "body": "Została odłożona na bok, nie usunięta. Wpisz poniżej 24 słowa odzyskiwania, aby odzyskać konto i przywrócić jego kopię zapasową. Jeśli zamiast tego zalogujesz się hasłem, to urządzenie zacznie od nowa, bez twoich kontaktów.",
+      "error": "Kopia twojego konta na tym urządzeniu jest uszkodzona. Przywróć ją z kopii zapasowej konta (Ustawienia, Kopia zapasowa konta) za pomocą 24 słów odzyskiwania."
+    },
+    "backup": {
+      "title": "Kopia zapasowa konta",
+      "on": "Kopie zapasowe są włączone: twoja nazwa, kontakty i blokady są zapisywane, zaszyfrowane słowami odzyskiwania.",
+      "off": "Kopie zapasowe są wyłączone. Włączą się, gdy słowa odzyskiwania zostaną zapisane lub użyte na tym urządzeniu.",
+      "hint": "Tworzone automatycznie po zmianie (w ciągu 6 godzin) i co miesiąc. Otworzyć je można tylko twoimi 24 słowami.",
+      "now": "Utwórz kopię teraz",
+      "writing": "Zapisywanie kopii zapasowej…",
+      "written": "Zapisano kopię zapasową w wersji {version}.",
+      "restoreWords": "Przywracanie z kopii zapasowej: twoje 24 słowa odzyskiwania",
+      "restore": "Przywróć kopię zapasową",
+      "restoring": "Odczytywanie kopii zapasowej…",
+      "restored": "Przywrócono z kopii zapasowej z dnia {day}.",
+      "unverifiable": "Przywrócono z kopii zapasowej z dnia {day}. Jeśli brakuje kontaktów dodanych po tym dniu, serwer mógł podać starszą kopię.",
+      "identity": "Twoje numery bezpieczeństwa są takie same jak wcześniej.",
+      "reconnect": "Kontakty do ponownego połączenia (poproś każdy z nich o nowe zaproszenie):",
+      "noName": "(bez nazwy)",
+      "verified": "zweryfikowano",
+      "none": "Nie znaleziono kopii zapasowej tego konta. Kopie zapasowe będą tworzone od teraz.",
+      "rollback": "To urządzenie widziało już nowszą kopię zapasową, więc niczego nie przywrócono. Serwer może podawać starą kopię; dane na tym urządzeniu się nie zmieniły.",
+      "failed": "Nie udało się przywrócić kopii zapasowej ({reason}). Możesz spróbować ponownie w Ustawieniach.",
+      "noticeTitle": "Kopia zapasowa konta",
+      "ok": "OK",
+      "logged": "Przywrócono z kopii z {day}, najnowszej w publicznym dzienniku kluczy. Serwer wciąż może ukryć przed tym urządzeniem nowszą: jeśli brakuje kontaktów dodanych później, zaproś je ponownie."
+    },
+    "inviteCode": {
+      "title": "Krótki kod",
+      "create": "Nowy krótki kod",
+      "hint": "Przeczytaj ten kod osobie, której ufasz. Działa jeden raz, przez 10 minut.",
+      "label": "Kod zaproszenia",
+      "validFor": "Ważny jeszcze {time}",
+      "expired": "Ten kod wygasł.",
+      "again": "Nowy kod",
+      "type": "Wpisz kod",
+      "use": "Użyj kodu",
+      "checking": "Sprawdzanie kodu…",
+      "invalid": "To nie jest prawidłowy kod: 8 liter i cyfr, np. ABCD-1234.",
+      "notFound": "Ten kod jest nieznany, został już użyty albo wygasł. Poproś o nowy."
+    },
+    "reactions": {
+      "picker": "Wybierz reakcję",
+      "groups": {
+        "smileys": "Buźki i emocje",
+        "people": "Ludzie i ciało",
+        "animals": "Zwierzęta i przyroda",
+        "food": "Jedzenie i napoje",
+        "travel": "Podróże i miejsca",
+        "activities": "Aktywności",
+        "objects": "Przedmioty",
+        "symbols": "Symbole",
+        "flags": "Flagi"
+      }
+    },
+    "composer": {
+      "replyingTo": "Odpowiedź dla {name}",
+      "editing": "Edycja Twojej wiadomości",
+      "cancelReply": "Anuluj odpowiedź",
+      "cancelEdit": "Anuluj edycję",
+      "saveEdit": "Zapisz"
+    },
+    "privacy": {
+      "title": "Prywatność",
+      "profile": "Profil prywatności",
+      "profiles": {
+        "standard": "Standardowy",
+        "maximum": "Maksymalny"
+      },
+      "profileHint": {
+        "standard": "Wiadomości wychodzą w ciągu 0,5–3 sekund. Wybór profilu przywraca poniższe przełączniki.",
+        "maximum": "Wiadomości wychodzą w ciągu 2–20 sekund, każda operacja przez osobne połączenie. Wybór profilu przywraca poniższe przełączniki."
+      },
+      "maximumTitle": "Profil maksymalny zmienia te ustawienia:",
+      "maximumChanges": {
+        "typing": "Wskaźnik pisania wyłączony",
+        "receipts": "Potwierdzenia odczytu wyłączone",
+        "timer": "Nowe rozmowy: wiadomości znikają po jednym dniu",
+        "download": "Nic nie jest pobierane automatycznie",
+        "notify": "Brak powiadomień",
+        "delay": "Wiadomości wychodzą w ciągu 2–20 sekund zamiast 0,5–3",
+        "connections": "Każda operacja używa osobnego połączenia z serwerem"
+      },
+      "applyMaximum": "Zastosuj maksymalny",
+      "typing": "Pokazuj, gdy piszę",
+      "readReceipts": "Wysyłaj potwierdzenia odczytu",
+      "timerLabel": "Znikające wiadomości w nowych rozmowach",
+      "timer": {
+        "off": "Wyłączone",
+        "min1": "1 minuta",
+        "min5": "5 minut",
+        "hour1": "1 godzina",
+        "hour8": "8 godzin",
+        "day1": "1 dzień",
+        "week1": "1 tydzień",
+        "week4": "4 tygodnie"
+      },
+      "downloadLabel": "Pobieraj multimedia automatycznie",
+      "download": {
+        "wifiOnly": "Tylko przez Wi-Fi",
+        "always": "Zawsze",
+        "never": "Nigdy"
+      },
+      "notifyLabel": "Powiadomienia pokazują",
+      "notify": {
+        "newMessageOnly": "Tylko „Nowa wiadomość”",
+        "off": "Nic"
+      },
+      "bitrateLabel": "Jakość głosu",
+      "bitrate": {
+        "kbps16": "16 kbit/s",
+        "kbps24": "24 kbit/s"
+      },
+      "deviceTitle": "To urządzenie",
+      "deviceHint": "Te ustawienia zostają na tym urządzeniu i nigdy nie są wysyłane.",
+      "notifications": "Powiadomienia na tym urządzeniu",
+      "mediaCache": "Pamięć podręczna multimediów (MB)",
+      "mediaCacheRange": "Od {min} do {max} MB.",
+      "save": "Zapisz",
+      "downloadMaximum": "W profilu Maksymalny nic nie jest pobierane, zanim tego nie dotkniesz.",
+      "downloadHint": "Podglądy zdjęć i filmów pobierają się zawsze. Przeglądarka, która nie odróżnia Wi-Fi od danych komórkowych, jest traktowana jak Wi-Fi, chyba że włączono oszczędzanie danych.",
+      "mediaUsage": "Multimedia zapisane na tym urządzeniu: {size}",
+      "wipe": "Wyczyść",
+      "wipeTitle": "Usunąć multimedia zapisane na tym urządzeniu?",
+      "wipeBody": "Pliki, które są jeszcze na serwerze, będzie można pobrać ponownie.",
+      "wipeYes": "Usuń multimedia"
+    },
+    "conversationSettings": {
+      "title": "Rozmowa z {name}",
+      "open": "Ustawienia rozmowy",
+      "typing": "Pokazuj tutaj, gdy piszę",
+      "typingHint": "Wysyłane tylko wtedy, gdy przełącznik w ustawieniach prywatności też jest włączony.",
+      "muteLabel": "Wycisz powiadomienia",
+      "mute": {
+        "off": "Bez wyciszenia",
+        "hour1": "Na 1 godzinę",
+        "hour8": "Na 8 godzin",
+        "week1": "Na 1 tydzień"
+      },
+      "mutedUntil": "Wyciszone do {time}.",
+      "notMuted": "Powiadomienia dla tej rozmowy są włączone.",
+      "detailLabel": "Treść powiadomień",
+      "detail": {
+        "hidden": "Ukryte",
+        "sender": "Tylko nazwa",
+        "senderAndText": "Nazwa i wiadomość"
+      },
+      "detailHint": "Pokazuje „Nowa wiadomość”, albo nazwę, albo też wiadomość.",
+      "detailMaximum": "Profil Maksymalny: tylko „Nowa wiadomość”.",
+      "rotate": {
+        "label": "Klucz kontaktu",
+        "hint": "Twoje urządzenia używają osobnego klucza w każdej rozmowie. Zmień go, jeśli uważasz, że ten został ujawniony.",
+        "open": "Zmień mój klucz kontaktu",
+        "confirmTitle": "Zmienić klucz kontaktu?",
+        "confirmBody": "Twoje urządzenia dostaną nowy klucz tylko dla tej rozmowy. Odebrane już wiadomości pozostaną czytelne.",
+        "confirmPeer": "{name} zobaczy, że twój klucz się zmienił, a numer bezpieczeństwa będzie nowy. Porównajcie go ponownie, aby rozmowa pozostała zweryfikowana.",
+        "confirmYes": "Zmień klucz",
+        "sent": "Nowy klucz wysłany. Zacznie działać, gdy aplikacja {name} go odbierze.",
+        "unavailable": "Ta wersja nie umie jeszcze zmienić klucza kontaktu. Przyniesie to aktualizacja."
+      }
+    },
+    "editHistory": {
+      "title": "Historia edycji",
+      "hint": "Przechowywane na tym urządzeniu. Godziny według zegara nadawcy.",
+      "original": "Oryginał",
+      "current": "Bieżąca",
+      "edit": "Edycja {n}"
+    },
+    "channel": {
+      "defaultName": "Ogłoszenia",
+      "public": "Publiczny",
+      "publicNotice": "Kanał publiczny. Każdy może go czytać, także operator serwera.",
+      "anonymousRead": "To urządzenie czyta go przez osobne połączenie, niepowiązane z Twoim kontem.",
+      "learnMore": "Więcej informacji",
+      "readAgain": "Przeczytaj kanał ponownie",
+      "posts": "Wpisy w {name}",
+      "older": "Starsze wpisy",
+      "empty": "Na razie brak wpisów.",
+      "postFrom": "Wpis od {name}, {day}",
+      "moderator": "Moderator",
+      "verified": "zweryfikowano",
+      "readOnly": "Tylko moderatorzy publikują tutaj.",
+      "removedByModerator": "Usunięte przez moderatora",
+      "removedByOwner": "Usunięte przez właściciela kanału",
+      "inReply": "W odpowiedzi na wcześniejszy wpis",
+      "health": {
+        "ok": {
+          "chip": "Zweryfikowany"
+        },
+        "awaitingWitnesses": {
+          "chip": "Sprawdzanie",
+          "title": "Czekamy, aż świadkowie potwierdzą najnowsze wpisy.",
+          "help": "Niezależni świadkowie współpodpisują każdą wersję kanału, aby serwer nie mógł pokazywać różnym osobom różnych wersji. Dopóki nie potwierdzi jej wystarczająco wielu z nich, nowe wpisy pozostają ukryte. To urządzenie samo pyta ponownie."
+        },
+        "withheld": {
+          "chip": "Niekompletny",
+          "title": "Część wpisów podpisanych przez serwer jeszcze nie dotarła. Późniejsze czekają, aż dotrą.",
+          "help": "Serwer podpisał wersję kanału zawierającą wpisy, których nie wysłał do tego urządzenia. Nic nie jest pokazywane poza kolejnością; o brakujące wpisy urządzenie prosi ponownie."
+        },
+        "notWitnessed": {
+          "chip": "Niepotwierdzony",
+          "title": "Świadkowie nie potwierdzili najnowszych wpisów. Pozostają ukryte.",
+          "help": "Przez dwie minuty to urządzenie prosiło o współpodpisy świadków dla najnowszej wersji kanału i nie otrzymało ich wystarczająco wielu. Serwer może je wstrzymywać. Wpisy już pokazane pozostają zweryfikowane; nowsze pojawią się, gdy dotrze potwierdzona wersja."
+        },
+        "splitView": {
+          "chip": "Wstrzymany",
+          "title": "Serwer pokazał ten kanał różnym osobom inaczej. Wpisy są wstrzymane.",
+          "help": "Jego podpisana historia przeczy tej, którą to urządzenie wcześniej sprawdziło, więc nowe wpisy nie są pokazywane. Ponowne czytanie zaczyna od pierwszego wpisu i sprawdza każdy."
+        },
+        "stale": {
+          "chip": "Nieaktualne",
+          "title": "Świadkowie potwierdzili ten kanał ponad godzinę temu. Nowsze wpisy mogą być wstrzymywane.",
+          "help": "Wyświetlone wpisy pozostają zweryfikowane, ale mogą nie być najnowsze, a wycofany wpis może być nadal widoczny. To urządzenie dalej prosi o nowszą potwierdzoną wersję."
+        }
+      },
+      "new": "Nowy kanał",
+      "owner": "Właściciel",
+      "readOnlyUser": "Publikują tu tylko właściciel i moderatorzy.",
+      "newTitle": "Nowy kanał",
+      "newFollow": "Obserwuj przez link",
+      "newFollowHint": "Wklej link, który ktoś ci przysłał.",
+      "newCreate": "Utwórz kanał",
+      "newCreateHint": "Możesz utworzyć dwa dziennie.",
+      "followTitle": "Obserwuj kanał",
+      "link": "Link do kanału",
+      "linkHint": "Wygląda tak: https://serwer/ch/#channel=…",
+      "followSubmit": "Obserwuj",
+      "following": "Dołączanie do kanału…",
+      "notALink": "To nie jest link do kanału.",
+      "linkNotFound": "Nie znaleziono kanału pod tym linkiem.",
+      "linkFailed": "Ten link nie działa.",
+      "followed": "Obserwujesz teraz kanał {name}.",
+      "createTitle": "Utwórz kanał",
+      "name": "Nazwa",
+      "nameHint": "Widzą ją wszyscy obserwujący.",
+      "description": "Opis",
+      "listed": "Pokaż na liście serwera",
+      "listedHint": "Kanały z listy widać w publicznym spisie serwera. Pozostałe znajdziesz tylko przez link.",
+      "createSubmit": "Utwórz",
+      "creating": "Tworzenie kanału…",
+      "created": "Kanał {name} jest gotowy. Skopiuj jego link, żeby go udostępnić.",
+      "nameRequired": "Nadaj kanałowi nazwę.",
+      "nameTooLong": "Nazwa jest za długa.",
+      "descriptionTooLong": "Opis jest za długi.",
+      "noToken": "Możesz utworzyć dwa kanały dziennie. Spróbuj jutro.",
+      "tooMany": "Obserwujesz tyle kanałów, ile to urządzenie może przechować. Najpierw przestań obserwować jeden.",
+      "more": "Opcje kanału",
+      "copyLink": "Kopiuj link",
+      "linkCopied": "Skopiowano link.",
+      "copyFailed": "Nie udało się skopiować; zaznacz link ręcznie.",
+      "moderators": "Moderatorzy",
+      "myKey": "Mój klucz moderatora",
+      "saveKey": "Zapisz klucz główny",
+      "unfollow": "Przestań obserwować",
+      "unfollowConfirm": "Przestać obserwować kanał {name}? Jego wpisy znikną z tego urządzenia.",
+      "unfollowOwner": "To twój kanał. Jego klucze zostają na tym urządzeniu, ale kanał znika z listy.",
+      "unfollowYes": "Przestań obserwować",
+      "unfollowed": "Nie obserwujesz już kanału {name}.",
+      "modsTitle": "Moderatorzy",
+      "modsEmpty": "Nie ma jeszcze moderatorów.",
+      "revoked": "Odwołany",
+      "revoke": "Odwołaj",
+      "revokeConfirm": "Odwołać {name}? Ta osoba nie będzie już mogła tu publikować. To, co napisano, zostaje.",
+      "revokeYes": "Odwołaj",
+      "addTitle": "Dodaj moderatora",
+      "addKey": "Klucz moderatora",
+      "addName": "Nazwa pod wpisami",
+      "addNameHint": "Czytelnicy zobaczą tę nazwę.",
+      "addSubmit": "Dodaj",
+      "added": "{name} może teraz publikować.",
+      "badKey": "To nie jest prawidłowy klucz moderatora.",
+      "keyTitle": "Mój klucz moderatora",
+      "keyBody": "Wyślij ten klucz właścicielowi kanału. Gdy go doda, będziesz mógł publikować tutaj.",
+      "keyCopy": "Kopiuj klucz",
+      "keyCopied": "Skopiowano klucz.",
+      "keyPending": "Właściciel jeszcze go nie dodał.",
+      "rootTitle": "Zapisz klucz główny",
+      "rootBody": "Klucz główny dowodzi, że kanał należy do ciebie. Kto ma plik i hasło do niego, może publikować jako właściciel i usuwać wpisy. Przechowuj oba bezpiecznie.",
+      "rootPassphrase": "Hasło",
+      "rootHint": "Co najmniej 12 znaków.",
+      "rootSave": "Zapisz plik klucza",
+      "rootSaved": "Zapisano plik klucza.",
+      "rootWeak": "Użyj co najmniej 12 znaków.",
+      "composer": "Publikuj w kanale {name}",
+      "composerPlaceholder": "Napisz wpis",
+      "postMore": "Opcje wpisu",
+      "retract": "Usuń wpis",
+      "retractConfirm": "Usunąć ten wpis dla wszystkich czytelników? Będzie widoczny jako usunięty.",
+      "retractYes": "Usuń",
+      "retracted": "Wpis usunięty.",
+      "postFailed": "Wpis nie został wysłany.",
+      "listEmpty": "Nie ma jeszcze kanałów",
+      "listEmptyBody": "Obserwuj kanał przez link albo utwórz własny.",
+      "sheetBack": "Wstecz",
+      "unnamed": "Kanał"
+    },
+    "attachment": {
+      "kind": {
+        "image": "Zdjęcie",
+        "video": "Wideo",
+        "audio": "Dźwięk",
+        "voice": "Wiadomość głosowa",
+        "file": "Plik"
+      },
+      "preview": {
+        "image": "Podgląd zdjęcia",
+        "video": "Podgląd wideo"
+      },
+      "openImage": "Otwórz zdjęcie",
+      "loading": "Wczytywanie",
+      "uploading": "Wysyłanie, {percent}%",
+      "downloading": "Pobieranie, {percent}%",
+      "scheduled": "Pobierze się za chwilę",
+      "expired": "Nie ma go już na serwerze",
+      "failed": {
+        "corrupt": "Plik dotarł uszkodzony.",
+        "missing": "Serwer nie ma już tego pliku.",
+        "refused": "Ten plik odrzucono: nie jest tym, za co się podaje.",
+        "cancelled": "Przesyłanie anulowane.",
+        "serverRefused": "Serwer odrzucił przesyłanie.",
+        "groupRefused": "Grupa odrzuciła plik.",
+        "interrupted": "Wysyłanie się zatrzymało. Spróbuj ponownie.",
+        "notSent": "Nie wysłano. Wyślij plik ponownie."
+      },
+      "download": "Pobierz",
+      "retry": "Ponów",
+      "save": "Zapisz",
+      "tooLarge": "Plik może mieć najwyżej 100 MB.",
+      "uncleanTitle": "QxChat nie może usunąć ukrytych danych (takich jak lokalizacja) z tych plików:",
+      "sendAnyway": "Wyślij mimo to",
+      "unsentTitle": "Nie wysłano",
+      "discard": "Odrzuć"
+    },
+    "notifications": {
+      "title": "QxChat",
+      "newMessage": "Nowa wiadomość",
+      "from": "Wiadomość od {name}",
+      "prompt": "Pokazywać powiadomienie, gdy przyjdzie wiadomość, a QxChat działa w tle?",
+      "turnOn": "Włącz",
+      "notNow": "Nie teraz",
+      "blocked": "Przeglądarka blokuje powiadomienia tej witryny. Zezwól na nie w ustawieniach witryny i spróbuj ponownie.",
+      "otherAccount": "To powiadomienie dotyczy innego konta w tej przeglądarce. Przełącz się na nie, aby je przeczytać.",
+      "switch": "Zmień konto"
+    },
+    "keyCheck": {
+      "title": "Sprawdź tę rozmowę",
+      "compare": "Porównaj numery bezpieczeństwa",
+      "contact-key-mismatch": "Publiczny dziennik kluczy ma dla {name} inny klucz niż ten używany w tej rozmowie. Ktoś mógł przechwycić twoje zaproszenie. Porównajcie numery bezpieczeństwa osobiście lub podczas rozmowy telefonicznej; do tego czasu {name} nie jest zweryfikowany.",
+      "contact-key-conflict": "Ktoś zapisał inny klucz w twoim imieniu dla tej rozmowy. Porównaj numery bezpieczeństwa z {name} osobiście lub podczas rozmowy telefonicznej; do tego czasu {name} nie jest zweryfikowany.",
+      "contact-key-withheld": "Serwer nie dodał twojego klucza dla tej rozmowy do publicznego dziennika kluczy. Porównaj numery bezpieczeństwa z {name} osobiście lub podczas rozmowy telefonicznej; do tego czasu {name} nie jest zweryfikowany.",
+      "conversation-foreign-member": "Urządzenie, które nie należy do {name}, próbowało dołączyć do tej rozmowy i zostało odrzucone. Porównaj numery bezpieczeństwa z {name} osobiście lub podczas rozmowy telefonicznej."
+    },
+    "badgeChoice": {
+      "title": "Odznaki pokazywane tutaj",
+      "hint": "{name} widzi wybrane odznaki z dowodem ważnym tylko w tej rozmowie.",
+      "count": "Pokazano {count} z {max}",
+      "rare": "Odznaka, którą ma niewiele osób, może cię zidentyfikować, nawet bez imienia."
+    },
+    "devices": {
+      "title": "Moje urządzenia",
+      "hint": "Urządzenia, które korzystają z twojego konta. W każdej rozmowie twój klucz kontaktu certyfikuje każde urządzenie na najwyżej 90 dni. Urządzenie wyłączone przez kilka tygodni może poprosić o hasło, aby ponownie się połączyć. Nadal jest jednym z twoich urządzeń: zachowane są jego miejsce, twoje pozostałe urządzenia i twoje rozmowy.",
+      "thisDevice": "Ta przeglądarka",
+      "role": {
+        "authority": "Przechowuje twoje klucze",
+        "ordinary": "Połączone urządzenie"
+      },
+      "status": {
+        "valid": "Certyfikowane",
+        "expiring": "Wkrótce odnowione",
+        "expired": "Certyfikat wygasł",
+        "unknown": "Nie wydany przez ciebie"
+      },
+      "conversations": {
+        "one": "{count} rozmowa",
+        "few": "{count} rozmowy",
+        "many": "{count} rozmów",
+        "other": "{count} rozmowy"
+      },
+      "until": "do {date}",
+      "unavailable": "Ta wersja nie potrafi jeszcze pokazać twoich pozostałych urządzeń. Każda rozmowa nadal sprawdza certyfikaty urządzeń, a certyfikat, którego nie wydałeś, wywołuje alarm."
+    },
+    "kt": {
+      "title": "Przejrzystość kluczy",
+      "hint": "Dla zaawansowanych i dla pomocy technicznej: co zrobiły kontrole publicznego dziennika kluczy od uruchomienia aplikacji. Bez kluczy i bez treści wiadomości.",
+      "show": "Pokaż liczniki",
+      "refresh": "Odśwież",
+      "unavailable": "Brak liczników: jesteś wylogowany albo ta wersja jeszcze ich nie liczy.",
+      "counts": {
+        "logged": "Zapisane własne klucze",
+        "logFailures": "Nieudane zapisy",
+        "proven": "Kontakty potwierdzone w dzienniku",
+        "peerAbsent": "Wyszukiwania jeszcze bez wpisu",
+        "mismatches": "Klucze kontaktów niezgodne z dziennikiem",
+        "conflicts": "Inne klucze zapisane w moim imieniu",
+        "staleEpochs": "Odpowiedzi ze starszego stanu dziennika",
+        "withheld": "Moje wpisy wciąż nieobecne",
+        "peerAhead": "Klucze kontaktów zapisane z wyprzedzeniem",
+        "rotations": "Moje zmiany klucza",
+        "rotationsLost": "Moje zmiany klucza wyprzedzone",
+        "peerRotations": "Zmiany klucza kontaktów",
+        "devicesLogged": "Zapisane certyfikaty urządzeń",
+        "devicesUnknown": "Certyfikaty urządzeń nie wydane przeze mnie"
+      }
+    },
+    "avatar": {
+      "choose": "Wybierz zdjęcie",
+      "change": "Zmień zdjęcie",
+      "remove": "Usuń zdjęcie",
+      "working": "Przygotowywanie zdjęcia…",
+      "error": {
+        "unreadable": "Nie udało się odczytać tego pliku jako obrazu. Spróbuj obrazu JPEG, PNG lub WebP.",
+        "unsupported": "Ta przeglądarka nie potrafi utworzyć obrazu WebP. Spróbuj innej przeglądarki.",
+        "tooLarge": "Po zmniejszeniu obraz nadal jest za duży. Spróbuj prostszego.",
+        "unavailable": "Ta wersja nie umie jeszcze udostępniać zdjęcia profilowego. Przyniesie to aktualizacja."
+      }
+    },
+    "deleteForEveryone": {
+      "action": "Usuń u wszystkich",
+      "title": "Usunąć u wszystkich?",
+      "body": "Urządzenia twojego kontaktu zostaną poproszone o zastąpienie jej napisem „Wiadomość usunięta” — do 24 godzin od wysłania. To najlepsze, co można zrobić: mogła już zostać przeczytana, skopiowana lub uchwycona, urządzenie offline dostanie prośbę później, a zmodyfikowana aplikacja może ją zignorować.",
+      "groupBody": "Urządzenia każdego członka dostaną prośbę o zastąpienie jej napisem „Wiadomość usunięta”, w ciągu 24 godzin od wysłania. To najlepsze, co się da: członkowie mogli ją już przeczytać, skopiować lub zapisać, urządzenie offline dostanie prośbę później, a zmodyfikowana aplikacja może ją zignorować.",
+      "confirm": "Usuń",
+      "notAllowed": "Tej wiadomości nie można już usunąć u wszystkich: tylko własne wiadomości, w ciągu 24 godzin."
+    },
+    "nav": {
+      "main": "Główne",
+      "chats": "Czaty",
+      "channels": "Kêr",
+      "calls": "Połączenia",
+      "people": "Osoby",
+      "newChat": "Nowy czat",
+      "detail": "Szczegóły",
+      "callsEmpty": "Nie masz jeszcze połączeń",
+      "callsBody": "Rozpocznij połączenie z nagłówka czatu.",
+      "startCall": "Rozpocznij połączenie",
+      "peopleEmpty": "Nie masz jeszcze kontaktów"
+    },
+    "add": {
+      "title": "Dodaj kogoś",
+      "show": "Pokaż mój kod",
+      "showHint": "Kod QR do zeskanowania lub link do wysłania, dla jednej osoby. Działa raz.",
+      "use": "Zeskanuj lub wklej jego kod",
+      "useHint": "Jego kod QR lub link, który ci wysłał.",
+      "code": "Użyj krótkiego kodu"
+    },
+    "ok": "OK",
+    "arrival": {
+      "create": "Załóż konto",
+      "haveAccount": "Mam już konto",
+      "show": "Pokaż",
+      "hide": "Ukryj",
+      "who": "Kim jesteś?",
+      "login": "Twój login",
+      "loginHint": "Służy do logowania. Nikt go nie widzi.",
+      "friendName": "Nazwa, którą widzą znajomi",
+      "nameMissing": "Podaj nazwę dla znajomych",
+      "taken": "Zajęte",
+      "password": "Twoje hasło",
+      "again": "Jeszcze raz",
+      "photo": "Twoje zdjęcie",
+      "skipPhoto": "Bez zdjęcia",
+      "changePhoto": "Zmień",
+      "creating": "Tworzymy konto",
+      "entering": "Logowanie",
+      "signIn": "Logowanie",
+      "forgot": "Nie pamiętam hasła",
+      "badLogin": "Zły login lub hasło",
+      "recovery": "Odzyskiwanie",
+      "words": "24 słowa",
+      "wordCount": "{count} z 24",
+      "badWord": "Jedno ze słów jest błędne",
+      "badPair": "Ten login i te słowa do siebie nie pasują",
+      "newPassword": "Twoje nowe hasło",
+      "myWords": "Twoje 24 słowa",
+      "wordsWarn": "Bez nich i bez hasła stracisz konto.",
+      "download": "Pobierz",
+      "downloaded": "Pobrano",
+      "saveFailed": "Plik nie został zapisany",
+      "written": "Mam je zapisane",
+      "three": "Trzy z twoich słów",
+      "fresh": "To nowe słowa. Starszy plik już nie działa.",
+      "savingWords": "Zapisujemy słowa",
+      "wrongPassword": "Złe hasło",
+      "later": "Później",
+      "photoFailed": "Zdjęcie się nie zapisało. Dodaj je ponownie w ustawieniach.",
+      "otherAccount": "Inne konto",
+      "atTitle": "Twój @",
+      "free": "Wolne",
+      "atRule": "Litery, cyfry, _ i ., co najmniej 3 znaki",
+      "reserved": "Zarezerwowane",
+      "invTitle": "Twoje zaproszenie",
+      "invField": "Wklej link",
+      "invNone": "Nie mam zaproszenia",
+      "invBad": "Ten link nie jest pełnym zaproszeniem",
+      "invDead": "To zaproszenie już nie działa. Poproś o nowe.",
+      "invNeeded": "Aby założyć konto, potrzebujesz zaproszenia",
+      "invReady": "Zaproszenie jest gotowe",
+      "invClosed": "Rejestracja jest zamknięta",
+      "invHere": "Masz już tutaj konto. Zaproszenie nie zostało użyte."
+    },
+    "leaving": {
+      "title": "Nie wszystko zostało wysłane",
+      "body": "Niektóre wiadomości, zdjęcia, pliki lub notatki głosowe jeszcze nie wyszły. Jeśli opuścisz teraz to konto, mogą nie zostać wysłane.",
+      "go": "Wyjdź bez wysyłania",
+      "stay": "Zostań",
+      "locked": "QxChat zablokował się, zanim wyszły niektóre wiadomości, zdjęcia, pliki lub notatki głosowe. Nie zostały wysłane ani zachowane: wyślij je ponownie.",
+      "read": "OK"
+    },
+    "me": "Ty, {status}",
+    "status": {
+      "online": "Mam czas",
+      "idle": "Zaraz wracam",
+      "doNotDisturb": "Nie przeszkadzać",
+      "invisible": "Niewidoczny",
+      "busy": "Zajęty",
+      "away": "Nieobecny"
+    }
+  },
+  "m3": {
+    "close": "Zamknij",
+    "badgeNew": "Nowe",
+    "badgeCount": {
+      "one": "{count} nowa",
+      "few": "{count} nowe",
+      "many": "{count} nowych",
+      "other": "{count} nowej"
+    },
+    "sheetExpand": "Rozwiń panel",
+    "sheetCollapse": "Zwiń panel"
+  },
+  "chatList": {
+    "addByQr": "Dodaj kodem QR",
+    "search": "Szukaj czatów i wiadomości",
+    "searchShort": "Szukaj",
+    "searchKey": "Ctrl K",
+    "filter": "Filtruj czaty",
+    "filters": {
+      "all": "Wszystkie",
+      "unread": "Nieprzeczytane",
+      "groups": "Grupy"
+    },
+    "network": {
+      "waiting": "Czekam na sieć",
+      "reconnecting": "Ponowne łączenie…"
+    },
+    "loading": "Wczytywanie czatów",
+    "noMatch": "Żaden czat nie pasuje.",
+    "keyChanged": "klucz się zmienił",
+    "draft": "Szkic:",
+    "mention": "Wspomina o tobie",
+    "actions": "Działania czatu",
+    "menu": {
+      "mute": "Wycisz",
+      "mute1h": "Na 1 godzinę",
+      "mute8h": "Na 8 godzin",
+      "mute1w": "Na 1 tydzień",
+      "delete": "Usuń czat",
+      "pin": "Przypnij",
+      "unpin": "Odepnij",
+      "unread": "Oznacz jako nieprzeczytany",
+      "archive": "Archiwizuj",
+      "unarchive": "Przywróć z archiwum",
+      "read": "Oznacz jako przeczytane",
+      "rename": "Własna nazwa",
+      "clear": "Wyczyść historię",
+      "leave": "Opuść grupę"
+    },
+    "pinned": "Przypięty",
+    "archived": "Zarchiwizowane · {count}",
+    "back": "Wróć do czatów",
+    "ask": {
+      "clear": {
+        "title": "Wyczyścić historię z {name}?",
+        "body": "Wiadomości są usuwane tylko na tym urządzeniu. {name} zachowuje swoją kopię, a czat zostaje na liście.",
+        "yes": "Wyczyść historię"
+      },
+      "delete": {
+        "title": "Usunąć czat z {name}?",
+        "body": "Kontakt i wiadomości są usuwane z tego urządzenia. {name} zachowuje swoją kopię. Aby znów pisać, trzeba dodać się ponownie.",
+        "yes": "Usuń czat"
+      },
+      "leave": {
+        "title": "Opuścić {name}?",
+        "body": "Przestaniesz otrzymywać wiadomości grupy. Członkowie zachowują wiadomości, które wysłano. Aby wrócić, ktoś musi cię zaprosić.",
+        "yes": "Opuść grupę"
+      },
+      "rename": {
+        "title": "Własna nazwa dla {name}",
+        "label": "Własna nazwa",
+        "body": "Widzisz ją tylko ty, na swoich urządzeniach. Zostaw puste, aby pokazywać nazwę wybraną przez kontakt.",
+        "tooLong": "Ta nazwa jest za długa.",
+        "yes": "Zapisz"
+      }
+    },
+    "closeSearch": "Zamknij wyszukiwanie"
+  },
+  "conversation": {
+    "keyChanged": "Klucz zmieniony",
+    "checkFailed": "Różne numery",
+    "check": "Sprawdź",
+    "search": "Szukaj w czacie",
+    "info": "Informacje o czacie",
+    "notVerified": "Jeszcze niezweryfikowany",
+    "settingsHint": "Znikające wiadomości, wyciszenie, pisanie",
+    "danger": "Zablokuj lub usuń",
+    "intro": "Tylko ty i {name} możecie czytać te wiadomości. Nawet serwer nie może.",
+    "introServer": "Serwer nie może odczytać tych wiadomości.",
+    "typing": "{name} pisze",
+    "disappear": "Wiadomości znikają po {timer}",
+    "keyChangedEvent": "Klucz bezpieczeństwa {name} się zmienił",
+    "myKeyChangedEvent": "Twój klucz bezpieczeństwa się zmienił",
+    "placeholderShort": "Wiadomość",
+    "keyGate": {
+      "title": "Klucz {name} się zmienił",
+      "failed": "Numery z {name} się nie zgadzają",
+      "recheck": "Sprawdź, czy to na pewno {name}, zanim przejdziesz dalej.",
+      "body": "Dopóki nie zweryfikujesz go ponownie lub nie wybierzesz kontynuacji, nic nie zostanie wysłane.",
+      "verify": "Zweryfikuj ponownie",
+      "send": "Kontynuuj mimo to",
+      "notSent": "Nie wysłano: klucz tego kontaktu nie został przez ciebie potwierdzony."
+    }
+  },
+  "markdown": {
+    "linkOpen": "Otwórz link",
+    "linkAddress": "Adres linku"
+  },
+  "msgSearch": {
+    "none": "Nie znaleziono wiadomości",
+    "failed": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
+    "more": "Pokaż więcej",
+    "section": "Wiadomości",
+    "you": "Ty",
+    "place": "{at} z {total}",
+    "remove": "Usuń: {name}",
+    "empty": "Wyczyść wyszukiwanie",
+    "kinds": "Pokaż tylko",
+    "last": "Ostatnie czaty",
+    "recent": "Ostatnie wyszukiwania",
+    "newer": "Nowsza wiadomość",
+    "older": "Starsza wiadomość",
+    "says": "{name}:",
+    "found": {
+      "one": "Znaleziono {count} wiadomość",
+      "few": "Znaleziono {count} wiadomości",
+      "many": "Znaleziono {count} wiadomości",
+      "other": "Znaleziono {count} wiadomości"
+    }
+  },
+  "badgeKind": {
+    "trust": "Odznaka zaufania",
+    "expression": "Odznaka ekspresji"
+  },
+  "badgeProof": {
+    "admin": "Prowadzi ten serwer QxChat.",
+    "staff": "Prowadzi ten serwer QxChat.",
+    "system": "Wiadomości samego serwera.",
+    "mod": "Moderuje grupy lub kanały na tym serwerze.",
+    "seniority": "Serwer sprawdził, że konto ma ponad tydzień.",
+    "vip": "Przyznana przez zespół serwera.",
+    "contributor": "Współtworzył QxChat.",
+    "artist": "Tworzył grafiki dla QxChat.",
+    "early": "Dołączył w pierwszych miesiącach QxChat.",
+    "bug_hunter": "Zgłosił błąd, który naprawiono.",
+    "bug_hunter_lvl_2": "Zgłosił kilka błędów, które naprawiono.",
+    "bot": "Konto sterowane przez program, nie przez człowieka.",
+    "bot_certified": "Admini tego serwera sprawdzili tego bota."
+  },
+  "prefs": {
+    "section": {
+      "profile": "Ty",
+      "badges": "Odznaki",
+      "appearance": "Wygląd",
+      "notifications": "Powiadomienia",
+      "privacy": "Prywatność i bezpieczeństwo",
+      "devices": "Urządzenia i kopie",
+      "backups": "Kopie zapasowe",
+      "calls": "Połączenia i dźwięk",
+      "chats": "Czaty i multimedia",
+      "contacts": "Kontakty, foldery i wyszukiwanie",
+      "ker": "Kêr, kanały i boty",
+      "network": "Sieć i dane",
+      "accessibility": "Ułatwienia dostępu",
+      "input": "Wprowadzanie i gesty",
+      "about": "Informacje",
+      "developer": "Dla programistów",
+      "admin": "Administracja serwera"
+    },
+    "row": {
+      "PR01": "Zdjęcie",
+      "PR02": "Baner",
+      "PR03": "Wyświetlana nazwa",
+      "PR04": "Zaimki",
+      "PR05": "O mnie",
+      "PR06": "Własny status",
+      "PR07": "Linki",
+      "PR08": "Publiczny @username",
+      "PR09": "Kto widzi mój profil",
+      "PR10": "Pokazuj odznaki w nowych czatach",
+      "PR11": "Odznaki",
+      "PR12": "Mój kod zaproszenia",
+      "PR15": "Usuń konto",
+      "AP01": "Motyw",
+      "AP02": "Harmonogram",
+      "AP03": "Kolor akcentu",
+      "AP05": "Kontrast",
+      "AP06": "Czysta czerń w ciemnym motywie",
+      "AP08": "Gotowe motywy",
+      "AP10": "Układ wiadomości",
+      "AP11": "Rogi dymków",
+      "AP13": "Gęstość",
+      "AP15": "Tapeta czatu",
+      "AP16": "Grupuj członków według roli",
+      "AP17": "Styl emoji",
+      "AP18": "Podgląd linków",
+      "AP20": "Rozmiar tekstu",
+      "AP22": "Animacje",
+      "AP23": "Animacje podczas połączeń",
+      "AP30": "Język",
+      "AP31": "Język przeglądarki",
+      "AP32": "Format daty i godziny",
+      "AP34": "Układ od prawej do lewej",
+      "AP35": "Wyszukiwanie ignoruje znaki diakrytyczne",
+      "NO01": "Treść powiadomień",
+      "NO02": "Powiadomienia w karcie w tle",
+      "NO03": "Uprawnienie do powiadomień",
+      "NO05": "Odpowiadaj z powiadomienia",
+      "NO06": "Zawsze powiadamiaj o wzmiankach",
+      "NO07": "Grupy",
+      "NO08": "Kanały",
+      "NO09": "Prośby o wiadomość",
+      "NO10": "Reakcje",
+      "NO11": "Połączenia i nieodebrane",
+      "NO13": "Godziny ciszy",
+      "NO15": "Tryb skupienia",
+      "NO16": "Wzmianki w wyciszonych czatach",
+      "NO20": "Dźwięk wiadomości",
+      "NO21": "Dźwięk dla zdarzenia",
+      "NO22": "Dźwięk dla kontaktu lub Kêr",
+      "NO23": "Dzwonek",
+      "NO24": "Głośność powiadomień",
+      "NO25": "Dźwięki przy otwartym czacie",
+      "NO26": "Ustawienia dla czatów",
+      "SE01": "Kontrola bezpieczeństwa",
+      "SE02": "Dlaczego to bezpieczne",
+      "SE03": "Strona stanu bezpieczeństwa",
+      "SE10": "Wiadomości od osób spoza kontaktów",
+      "SE11": "Linki i kody zaproszeń",
+      "SE12": "Znajdź mnie po @username",
+      "SE13": "Kto może dodawać mnie do grup",
+      "SE14": "Kto może do mnie dzwonić",
+      "SE15": "Wyciszaj połączenia od osób spoza kontaktów",
+      "SE16": "Zablokowane osoby",
+      "SE20": "Potwierdzenia odczytu",
+      "SE21": "Potwierdzenia dostarczenia",
+      "SE22": "Wskaźnik pisania",
+      "SE23": "Odczytane przez w grupach",
+      "SE24": "Status online",
+      "SE30": "Blokada QxChat",
+      "SE31": "Długość PIN",
+      "SE32": "Blokuj po",
+      "SE33": "Zablokuj teraz",
+      "SE35": "Zmień PIN",
+      "SE36": "Próby przed resetem",
+      "SE37": "Zablokowane czaty",
+      "SE38": "Czaty wymagające odblokowania",
+      "SE40": "Blokuj zrzuty ekranu",
+      "SE43": "Tryb streamera",
+      "SE44": "Tryb streamera ukrywa kody",
+      "SE46": "Ostrzegaj przed otwarciem linku",
+      "SE50": "PIN pod przymusem",
+      "SE51": "Działanie pod przymusem",
+      "SE52": "Profil przynęta",
+      "SE53": "Ukryj nazwę i zdjęcie na ekranie blokady",
+      "SE54": "Nie zapisuj niczego na dysku",
+      "SE58": "Usuwaj lokalne wiadomości po opuszczeniu grupy",
+      "SE59": "Połączenia przez przekaźnik",
+      "SE60": "Kontakty według stanu weryfikacji",
+      "SE61": "Zweryfikuj kontakt",
+      "SE62": "Pokazuj weryfikację na liście czatów",
+      "SE63": "Gdy zmieni się klucz kontaktu",
+      "SE64": "Alerty bezpieczeństwa",
+      "SE65": "Ostrzeżenie o tej samej nazwie",
+      "SE70": "Pokaż słowa odzyskiwania",
+      "SE71": "Sprawdź słowa odzyskiwania",
+      "SE72": "Przypomnienia o odzyskiwaniu",
+      "SE73": "Zmień hasło",
+      "SE74": "Wyloguj się",
+      "SE75": "Nazwa logowania",
+      "SE80": "Profil prywatności",
+      "SE81": "Kształtowanie wysyłki",
+      "SE82": "Poziom zaufania do wersji web",
+      "SE83": "Przejrzystość kluczy",
+      "SE84": "Nagłówki dziennika i świadków",
+      "SE85": "Poziom świadków",
+      "SE86": "Raport przejrzystości",
+      "SE88": "Alert o nowym urządzeniu",
+      "DV01": "Twoje urządzenia",
+      "DV02": "Zmień nazwę, zweryfikuj, wyloguj urządzenie",
+      "DV03": "Połącz nowe urządzenie",
+      "DV04": "Odłącz wszystkie urządzenia",
+      "DV05": "Synchronizuj z moimi urządzeniami",
+      "DV06": "Co synchronizować",
+      "DV07": "Synchronizowane ustawienia",
+      "DV08": "Synchronizuj teraz",
+      "DV09": "Konflikty synchronizacji",
+      "DV10": "Przenieś na inne urządzenie",
+      "DV11": "Wspólny schowek",
+      "DV12": "Konta na tym urządzeniu",
+      "DV13": "Historia na nowym urządzeniu",
+      "DV14": "Wyczyść usunięte urządzenie",
+      "BK01": "Ostatnia kopia",
+      "BK02": "Utwórz kopię teraz",
+      "BK03": "Automatyczna kopia",
+      "BK05": "Przywróć z 24 słów",
+      "BK06": "Starsze kopie",
+      "BK07": "Eksportuj zaszyfrowany plik",
+      "BK08": "Importuj zaszyfrowany plik",
+      "BK09": "Wyczyść to urządzenie",
+      "CL01": "Mikrofon",
+      "CL02": "Głośniki",
+      "CL03": "Kamera",
+      "CL04": "Podgląd kamery",
+      "CL05": "Testuj dźwięk i mikrofon",
+      "CL06": "Zezwól na dostęp do urządzeń",
+      "CL10": "Próg mikrofonu",
+      "CL11": "Redukcja szumów",
+      "CL12": "Usuwanie echa i automatyczne wzmocnienie",
+      "CL13": "Udostępniaj dźwięk systemu",
+      "CL15": "Głośność wejścia i wyjścia",
+      "CL16": "Głośność dla osoby",
+      "CL21": "Odbicie lustrzane mojego obrazu",
+      "CL22": "Mały podgląd siebie",
+      "CL23": "Jakość połączenia",
+      "CL24": "Jakość udostępniania ekranu",
+      "CL25": "Dołączaj z wyłączonym mikrofonem i kamerą",
+      "CL26": "Zawsze pokazuj ekran przed dołączeniem",
+      "CL30": "Połączenia przychodzące",
+      "CL31": "Dźwięki dzwonienia",
+      "CL34": "Łącz ponownie po zmianie sieci",
+      "CL50": "Przekaźnik",
+      "CL52": "Statystyki połączenia",
+      "CL53": "Informacja o wolnym połączeniu",
+      "CM01": "Znikające wiadomości w nowych czatach",
+      "CM02": "Enter wysyła",
+      "CM03": "Edytowanie",
+      "CM04": "Sprawdzanie pisowni",
+      "CM05": "Podpowiedzi emoji",
+      "CM06": "Zachowuj wersje robocze",
+      "CM07": "Zaplanowane wiadomości",
+      "CM08": "Otwieraj czaty na ostatniej przeczytanej wiadomości",
+      "CM09": "Separatory dni i znacznik nowych wiadomości",
+      "CM10": "Formatowanie i spoilery",
+      "CM11": "Zapisane notatki",
+      "CM12": "Przekazane wiadomości",
+      "CM13": "Usuń dla wszystkich",
+      "CM14": "Informacje o wiadomości",
+      "CM17": "Przypomnienia o wiadomościach",
+      "CM20": "Automatyczne pobieranie",
+      "CM22": "Pobieranie według typu",
+      "CM23": "Kompresja multimediów",
+      "CM24": "Wyślij jako plik",
+      "CM25": "Edytuj przed wysłaniem",
+      "CM26": "Rozmiar pamięci podręcznej",
+      "CM27": "Wyczyść pamięć podręczną",
+      "CM29": "Autoodtwarzanie GIF i filmów",
+      "CM30": "Szybkość wiadomości głosowych",
+      "CM40": "Usuwaj lokalizację i dane aparatu ze zdjęć",
+      "CM41": "Losowe nazwy plików",
+      "CM42": "Przesyłaj jako .zip",
+      "CT01": "Kontakty",
+      "CT02": "Prośby o wiadomość",
+      "CT03": "Oczekujące prośby",
+      "CT05": "Dodaj kogoś",
+      "CT06": "Foldery czatów",
+      "CT07": "Trzymaj wyciszone czaty w archiwum",
+      "CT09": "Znajdź swoich ludzi",
+      "CT10": "Katalog serwerów i Kêr",
+      "CT12": "Rozmowa powitalna",
+      "CT14": "Proponuj częste kontakty",
+      "KR01": "Kanał publiczny",
+      "KR02": "Kanały publiczne bez konta",
+      "KR03": "Role dla nowych grup",
+      "KR04": "Zasada dołączania do nowych grup",
+      "KR08": "Wprowadzenie do Kêr",
+      "KR11": "Twoje kanały publiczne",
+      "NW01": "Połączenie",
+      "NW07": "Łącz ponownie automatycznie",
+      "NW08": "Tryb offline",
+      "NW09": "Oszczędzanie danych",
+      "NW10": "Dane użyte w tym miesiącu",
+      "NW12": "Serwer",
+      "NW13": "Użyj innego serwera",
+      "NW19": "Aktualizacje",
+      "NW20": "Bez lokalizacji",
+      "AC01": "Ogranicz ruch",
+      "AC02": "Wysoki kontrast",
+      "AC04": "Pogrubiony tekst",
+      "AC05": "Komunikaty czytnika ekranu",
+      "AC06": "Zawsze pokazuj obramowanie fokusu",
+      "AC07": "Kształty, nie tylko kolor",
+      "AC08": "Rozmiar obszarów dotyku",
+      "AC13": "Znaczniki weryfikacji",
+      "AC14": "Bez limitów czasu",
+      "AC15": "Tryb jednej ręki",
+      "IN01": "Skróty klawiszowe",
+      "IN02": "Szybkie przełączanie",
+      "IN03": "Akcje przesunięcia na czatach",
+      "IN04": "Przesuń, aby odpowiedzieć",
+      "IN05": "Dotknij dwukrotnie, aby zareagować",
+      "IN06": "Długie naciśnięcie",
+      "IN07": "Gesty mają przyciski",
+      "IN09": "Inteligentne wzmianki",
+      "IN10": "Przycisk wysyłania lub mikrofonu zależnie od treści",
+      "IN11": "Wklejaj jako zwykły tekst",
+      "AB01": "Wersja",
+      "AB02": "Integralność",
+      "AB03": "Licencje",
+      "AB04": "Zespół i współtwórcy",
+      "AB05": "Wesprzyj",
+      "AB06": "Diagnostyka",
+      "AB07": "Pomoc",
+      "AB08": "Zaproponuj pomysł lub zgłoś błąd",
+      "AB09": "Odtwórz przewodnik",
+      "AB10": "Tryb programisty",
+      "AB11": "Raport przejrzystości",
+      "AB12": "Warunki i prywatność",
+      "AB13": "Informacje o wersji",
+      "AB14": "Stworzone w Bretanii",
+      "AB15": "Kod źródłowy",
+      "DE02": "Dzienniki debugowania",
+      "DE03": "Kategorie dziennika",
+      "DE04": "Inspektor protokołu",
+      "DE05": "Inspektor przejrzystości kluczy",
+      "DE06": "Inspektor świadków",
+      "DE07": "Inspektor sieci",
+      "DE09": "Eksportuj diagnostykę",
+      "DE13": "Kompilacja i konfiguracja",
+      "DE14": "Podpisana konfiguracja klienta",
+      "DE17": "Resetuj ustawienia programisty"
+    },
+    "hint": {
+      "AP23": "Połączenia zawsze używają spokojnych animacji.",
+      "SE21": "Zawsze włączone: informują nadawcę, że wiadomość dotarła na Twoje urządzenie, nigdy że ją przeczytano.",
+      "SE40": "Przeglądarka nie może blokować zrzutów ani nagrywania ekranu. Aplikacja na Androida może.",
+      "SE24": "QxChat nie ma statusu online. Nikt nie widzi, kiedy jesteś online.",
+      "SE59": "Połączenia z osobami spoza kontaktów zawsze idą przez przekaźnik, więc nigdy nie widzą Twojego adresu IP.",
+      "SE64": "Każdy alert bezpieczeństwa mówi, co się stało i co zrobić.",
+      "SE88": "Gdy urządzenie dołączy do konta, inne Twoje urządzenia dostają informację i mogą je usunąć. Nie można tego wyłączyć.",
+      "BK06": "Nowe urządzenie nie wie, czy serwer dał mu starą kopię.",
+      "CL50": "Przekaźnik połączeń widzi Twój adres IP, nigdy to, co mówisz lub pokazujesz.",
+      "CM03": "Wiadomość można edytować przez 24 godziny; wszyscy widzą, że była edytowana.",
+      "CM12": "Przekazana wiadomość jest oznaczona jako „Przekazane”.",
+      "CM13": "Wiadomość można usunąć dla wszystkich przez 24 godziny.",
+      "KR02": "Kanały publiczne można czytać bez konta.",
+      "NW07": "QxChat zawsze łączy się ponownie sam.",
+      "NW08": "Możesz czytać, szukać i pisać offline; wiadomości wyjdą, gdy wrócisz do sieci.",
+      "NW20": "QxChat nigdy nie pokazuje mapy ani lokalizacji.",
+      "AC07": "Każdy stan ma własny kształt lub tekst, nigdy sam kolor.",
+      "AC13": "Znaczniki weryfikacji różnią się kształtem, więc działają przy każdym widzeniu barw.",
+      "AC14": "Żadne okno nie zamyka się samo po czasie.",
+      "IN06": "Długie naciśnięcie otwiera akcje wiadomości lub czatu.",
+      "IN07": "Wszystko, co robi gest, ma też przycisk.",
+      "AB14": "QxChat powstaje w Bretanii."
+    },
+    "search": "Szukaj w ustawieniach",
+    "searchClose": "Zamknij wyszukiwanie",
+    "noResults": "Brak ustawień pasujących do „{query}”.",
+    "reset": "Resetuj",
+    "inviteQr": "Mój kod zaproszenia",
+    "connected": "Połączono",
+    "reconnecting": "Ponowne łączenie",
+    "moreBadges": "+{count}",
+    "logout": "Wyloguj się",
+    "checkup": {
+      "title": "Kontrola bezpieczeństwa",
+      "progress": "Zrobione: {done} z {total}",
+      "next": {
+        "lock": "Teraz włącz blokadę",
+        "backup": "Teraz utwórz kopię konta",
+        "verify": "Teraz zweryfikuj kontakt",
+        "notifications": "Teraz wybierz, co pokazują powiadomienia",
+        "devices": "Teraz sprawdź swoje urządzenia"
+      }
+    },
+    "ap": {
+      "layout": {
+        "bubbles": "Dymki",
+        "lines": "Linie",
+        "in": "Aktualne na 18?",
+        "out": "Tak, do zobaczenia",
+        "them": "Noah",
+        "you": "Ty"
+      },
+      "theme": {
+        "system": "Systemowy",
+        "light": "Jasny",
+        "dark": "Ciemny",
+        "time": "Według godziny"
+      },
+      "from": "Jasny od",
+      "to": "Ciemny od",
+      "accent": {
+        "blue": "Niebieski",
+        "graphite": "Grafitowy",
+        "emerald": "Szmaragdowy",
+        "rose": "Różowy",
+        "amber": "Bursztynowy",
+        "custom": "Własny kolor"
+      },
+      "customHint": "Wybierz dowolny kolor: QxChat zbuduje na nim cały motyw.",
+      "adjusted": "Niektóre odcienie dostosowano, aby tekst był czytelny.",
+      "contrast": {
+        "standard": "Standardowy",
+        "medium": "Średni",
+        "high": "Wysoki"
+      },
+      "black": "Używa czystej czerni pod ciemnymi elementami. Oszczędza energię na ekranach OLED.",
+      "presets": {
+        "classic": "Klasyczny",
+        "ink": "Atrament",
+        "moss": "Mech",
+        "dusk": "Zmierzch"
+      },
+      "corners": {
+        "square": "Kwadratowe",
+        "small": "Małe",
+        "medium": "Średnie",
+        "round": "Okrągłe"
+      },
+      "density": {
+        "compact": "Kompaktowa",
+        "normal": "Normalna",
+        "comfortable": "Wygodna"
+      },
+      "wallpaper": {
+        "none": "Brak",
+        "dots": "Kropki",
+        "grid": "Siatka",
+        "waves": "Fale",
+        "image": "Mój obraz",
+        "pick": "Wybierz obraz",
+        "dim": "Przyciemnienie",
+        "blur": "Rozmycie",
+        "hint": "Twój obraz zostaje na tym urządzeniu."
+      },
+      "byRole": "Pokazuje administratorów i moderatorów na początku list członków.",
+      "motion": {
+        "full": "Pełne",
+        "reduced": "Ograniczone",
+        "off": "Wyłączone",
+        "hint": "Pełne używają sprężystych kształtów i przejść. Ograniczone są krótkie i spokojne."
+      },
+      "textSizeValue": "{value}%"
+    },
+    "badges": {
+      "intro": "Odznaka potwierdza coś o Twoim koncie, nie zdradzając, które to konto. Ty wybierasz, gdzie się wyświetla, maksymalnie 2 w każdym czacie.",
+      "trust": "Zaufanie",
+      "trustNote": "Wydawana przez serwer. Nie można jej kupić.",
+      "expression": "Ekspresja",
+      "held": "Masz {held} z {total}",
+      "shown": {
+        "one": "Widoczna w {count} czacie",
+        "few": "Widoczna w {count} czatach",
+        "many": "Widoczna w {count} czatach",
+        "other": "Widoczna w {count} czatu"
+      },
+      "hidden": "Ukryta wszędzie",
+      "notHeld": "Nieposiadana",
+      "reserved": "Zarezerwowana",
+      "automatic": "Automatyczna · odnawiana co miesiąc",
+      "rareTitle": "Rzadkie odznaki mogą Cię zidentyfikować.",
+      "rareBody": "Odznaka, którą ma niewiele osób, zawęża krąg tego, kim jesteś. QxChat pyta przed wyświetleniem takiej w nowym czacie."
+    },
+    "x": {
+      "dark": "Ciemny",
+      "light": "Jasny",
+      "black": "Czysta czerń",
+      "contrast": "Kontrast",
+      "contrastStandard": "Zwykły",
+      "contrastMedium": "Średni",
+      "contrastHigh": "Wysoki",
+      "night": "Ciemny nocą",
+      "never": "Nigdy",
+      "always": "Zawsze",
+      "colour": "Kolor",
+      "ready": "Gotowe",
+      "classic": "Klasyczny",
+      "ink": "Atrament",
+      "moss": "Mech",
+      "dusk": "Zmierzch",
+      "wall": "Tło",
+      "wallNone": "Brak",
+      "wallDots": "Kropki",
+      "wallGrid": "Siatka",
+      "wallImage": "Twoje zdjęcie",
+      "dim": "Przyciemnij",
+      "blur": "Rozmyj",
+      "bubbles": "Dymki",
+      "lines": "Linie",
+      "corners": "Rogi",
+      "lists": "Listy",
+      "listsCompact": "Ciasne",
+      "listsNormal": "Zwykłe",
+      "text": "Tekst",
+      "language": "Język",
+      "motion": "Animacje",
+      "motionFull": "Pełne",
+      "motionOff": "Brak",
+      "voice": "Twoje głosówki",
+      "voiceLight": "Lekkie",
+      "voiceBetter": "Lepszy dźwięk",
+      "seesRead": "Znajomy widzi, że przeczytane",
+      "seesTyping": "Znajomy widzi, że piszesz",
+      "stay": "Nowe wiadomości zostają",
+      "locks": "QxChat się blokuje",
+      "lockNow": "Zablokuj teraz",
+      "passphrase": "Tajna fraza",
+      "isSet": "Ustawiona",
+      "noneF": "Brak",
+      "passkey": "Klucz dostępu",
+      "erase": "Po wielu próbach wszystko znika",
+      "blocked": "Zablokowane osoby",
+      "unblock": "Odblokuj",
+      "verify": "Zweryfikuj znajomego",
+      "silence": "Wyciszone",
+      "newMessage": "Nowa wiadomość",
+      "nothing": "Nic",
+      "allow": "Zezwól",
+      "thisComputer": "Ten komputer",
+      "thisPhone": "Ten telefon",
+      "remove": "Usuń",
+      "link": "Połącz urządzenie",
+      "joinComputer": "Połącz komputer z innym kontem",
+      "joinPhone": "Połącz telefon z innym kontem",
+      "removeBody": "Nie przeczyta już nic nowego.",
+      "onlyWords": "Kopię otworzą tylko twoje 24 słowa",
+      "backupNow": "Utwórz kopię",
+      "restore": "Przywróć",
+      "kept": "Zdjęcia i pliki tutaj",
+      "clear": "Wyczyść",
+      "keepMost": "Trzymaj najwyżej",
+      "clearAsk": "Wyczyścić zdjęcia i pliki?",
+      "clearBody": "Wiadomości zostają. Zdjęcie pobierze się znowu po dotknięciu, jeśli serwer jeszcze je ma.",
+      "arrive": "Pobierają się",
+      "wifi": "Przez Wi-Fi",
+      "tap": "Po dotknięciu",
+      "signed": "Podpisana wersja",
+      "brittany": "Zrobione w Bretanii",
+      "licences": "Licencje",
+      "dev": "Tryb programisty",
+      "shareCode": "Udostępnij kod",
+      "otherAccount": "Inne konto",
+      "password": "Zmień hasło",
+      "logout": "Wyloguj się",
+      "deleteAccount": "Usuń konto",
+      "deleteAsk": "Usunąć konto?",
+      "deleteBody": "Konto, klucze i wiadomości znikną. Znajomi już się z tobą nie skontaktują.",
+      "forever": "To na zawsze.",
+      "yourPassword": "Twoje hasło",
+      "logoutAsk": "Wylogować się?",
+      "logoutBody": "Wiadomości na tym urządzeniu znikną. 24 słowa ich nie przywrócą.",
+      "logoutYes": "Usuń i wyloguj",
+      "maxAsk": "Włączyć Maksimum?",
+      "maxYes": "Włącz Maksimum",
+      "cancel": "Anuluj",
+      "auto": "Automatycznie",
+      "sharp": "Ostro",
+      "more": "Więcej",
+      "std1": "Wiadomości wychodzą najpóźniej po 3 sekundach.",
+      "std2": "Dostajesz powiadomienia.",
+      "std3": "Wiadomości zostają.",
+      "maxTitle": "Trudniej zgadnąć, kiedy piszesz.",
+      "max1": "Wiadomości wychodzą w 2 do 20 sekund.",
+      "max2": "Bez powiadomień i pobierania. „Pisze” już się nie pokazuje.",
+      "max3": "W nowych czatach wszystko znika po dniu.",
+      "friendSees": "Przyjaciel widzi",
+      "min1": "1 min",
+      "min5": "5 min",
+      "min15": "15 min",
+      "min60": "1 godz.",
+      "check": "Sprawdź",
+      "showsPhone": "Ten telefon pokazuje",
+      "showsComputer": "Ten komputer pokazuje",
+      "yourDevices": "Twoje urządzenia",
+      "words": "Twoje 24 słowa",
+      "notYet": "Jeszcze nie zapisano",
+      "keyLog": "Dziennik kluczy",
+      "server": "Serwer",
+      "print": "Odcisk wersji",
+      "lockTitle": "QxChat jest zablokowany",
+      "lockField": "Twoja tajna fraza",
+      "lockForgot": "Nie pamiętasz?",
+      "lockWrong": "Zła fraza",
+      "lockWrongKey": "Zła fraza lub klucz",
+      "lockWait": "Chwileczkę",
+      "forgotTitle": "Zapomniana fraza",
+      "forgot1": "Twoje 24 słowa przywrócą konto.",
+      "forgot2": "Wiadomości na tym urządzeniu zostaną zamknięte.",
+      "forgot3": "Twoje inne urządzenia zostaną wylogowane.",
+      "forgot4": "Potrzebujesz loginu, nowego hasła i Internetu.",
+      "useWords": "Użyj moich 24 słów",
+      "hours": "Od {from} do {to}",
+      "darkFrom": "Ciemny od",
+      "darkTo": "Jasny od",
+      "listsRoomy": "Luźne",
+      "motionReduced": "Mniej",
+      "tries": "{count} prób",
+      "eraseAsk": "Usunąć wszystko po {count} próbach?",
+      "eraseBody": "Po {count} błędnych frazach wiadomości i klucze znikną z tego urządzenia.",
+      "eraseKeep": "Trzymaj swoje 24 słowa w bezpiecznym miejscu.",
+      "eraseYes": "Usuwaj po {count} próbach",
+      "removeAsk": "Usunąć {name}?",
+      "theirLook": "Wybierz kolor",
+      "siteBlocked": "Przeglądarka blokuje QxChat",
+      "maxWait": "Z Maksimum nic się nie pobiera, dopóki nie dotkniesz.",
+      "unsigned": "Niepodpisana wersja",
+      "noOne": "Nikt",
+      "backupOff": "Najpierw zapisz swoje 24 słowa.",
+      "saved": "Zapisano",
+      "picture": "Zdjęcie blokady",
+      "pictureShown": "To zdjęcie widać, gdy QxChat jest zablokowany: zobaczy je każdy, kto trzyma to urządzenie.",
+      "pictureWarn": "Wybrane zdjęcie widać, gdy QxChat jest zablokowany: zobaczy je każdy, kto trzyma to urządzenie.",
+      "picturePlain": "Bez zdjęcia: jeden kolor.",
+      "pictureChoose": "Wybierz zdjęcie",
+      "pictureChange": "Zmień zdjęcie",
+      "pictureChosen": "Wybrane",
+      "picturePreview": "Podgląd ekranu blokady",
+      "pictureBad": "To zdjęcie się nie otwiera",
+      "pictureHeavy": "To zdjęcie jest za duże",
+      "unmute": "Włącz dźwięk"
+    }
+  },
+  "admin": {
+    "title": "Administracja serwera",
+    "tab": {
+      "overview": "Przegląd",
+      "access": "Rejestracja i zaproszenia",
+      "badges": "Odznaki",
+      "reports": "Zgłoszenia",
+      "audit": "Dziennik audytu"
+    },
+    "unavailable": "Ten klient nie może jeszcze połączyć się z API administracji: potrzebny jest klucz operatora, na administracyjnym adresie serwera.",
+    "mode": {
+      "open": "Otwarta",
+      "invite": "Tylko z zaproszeniem",
+      "closed": "Zamknięta"
+    },
+    "stat": {
+      "accounts": "Konta",
+      "live": "Aktywne połączenia",
+      "liveDetail": "{feed} strumień · {requests} żądania · {calls} w rozmowach",
+      "deposits": "Wpisy na minutę",
+      "refused": "{n} odrzucono w ostatniej godzinie",
+      "storage": "Pamięć",
+      "objects": "Baza · {n} obiektów"
+    },
+    "chart": "Połączenia, ostatnie 24 godziny",
+    "chartText": "{now} połączeń teraz, {peak} w najbardziej ruchliwej godzinie",
+    "health": {
+      "title": "Stan",
+      "feedTitle": "Punkty kontrolne strumienia",
+      "feed": "Podpisane i spójne",
+      "witnessesTitle": "Świadkowie",
+      "witnesses": "{n} z {total} podpisało najnowszą głowę",
+      "authTitle": "Odmowy logowania admina",
+      "auth": "{n} odmów dzisiaj",
+      "maintenanceTitle": "Tryb konserwacji",
+      "maintenanceOn": "Włączony: nowe połączenia czekają",
+      "maintenanceOff": "Wyłączony"
+    },
+    "access": {
+      "mode": "Kto może założyć konto",
+      "invites": "Zaproszenia",
+      "outstanding": "{n} jeszcze niewykorzystanych",
+      "issue": "Utwórz zaproszenia: {n}",
+      "revoke": "Unieważnij wszystkie",
+      "inviteHint": "Każde zaproszenie działa raz. Serwer przechowuje tylko jego skrót, nigdy to, kto go użył."
+    },
+    "badges": {
+      "trust": "Odznaka zaufania",
+      "expression": "Odznaka ekspresji",
+      "paid": "płatna",
+      "reserved": "Wbudowana"
+    },
+    "reports": {
+      "hint": "Treść, którą ktoś postanowił przekazać, bez danych zgłaszającego. Usuwana po 30 dniach.",
+      "thisHour": "w tej godzinie",
+      "hoursAgo": "{n} godz. temu",
+      "category": {
+        "spam": "Spam",
+        "abuse": "Nadużycie",
+        "impersonation": "Podszywanie się",
+        "other": "Inne"
+      },
+      "state": {
+        "open": "Otwarte",
+        "assigned": "Przypisane",
+        "resolved": "Rozwiązane",
+        "mine": "Przypisane do ciebie"
+      },
+      "assign": "Przypisz do mnie",
+      "resolve": "Rozwiąż",
+      "reopen": "Otwórz ponownie"
+    },
+    "audit": {
+      "chained": "Podpisany i tylko dopisywany; zgadza się z głową opublikowaną w publicznym dzienniku.",
+      "broken": "Łańcuch nie zgadza się z opublikowaną głową. Sprawdź serwer.",
+      "you": "Ty",
+      "action": {
+        "registration": "{key}: rejestracja — {detail}",
+        "invites": "{key}: utworzono zaproszeń — {detail}",
+        "revokeInvites": "{key}: unieważniono otwarte zaproszenia",
+        "badgeAdd": "{key}: dodano odznakę {detail}",
+        "badgeRemove": "{key}: usunięto odznakę {detail}",
+        "report": "{key}: zmieniono zgłoszenie {detail}",
+        "maintenance": "{key}: konserwacja — {detail}"
+      }
+    },
+    "never": "Nigdy nie są tu pokazywane konta, loginy, adresy, etykiety ani treść wiadomości. Nie ma listy użytkowników: do konta dociera się tylko wpisując jego login, by przyznać lub odebrać odznakę, i żadnego konta nie można stąd zablokować.",
+    "connect": {
+      "hint": "Odznaki przyznaje się i odbiera tylko tutaj. Podaj adres nasłuchu administracyjnego (przez przekierowanie portu SSH) i klucz operatora; to urządzenie trzyma klucz tylko w pamięci.",
+      "url": "Nasłuch administracyjny",
+      "key": "Klucz operatora",
+      "keyHint": "Wynik base64 admin.key",
+      "submit": "Połącz"
+    },
+    "accountBadges": {
+      "title": "Odznaki kont",
+      "hint": "Przyznaj lub odbierz odznakę z katalogu. Każda zmiana jest podpisana i zapisana w dzienniku.",
+      "open": "Otwórz",
+      "login": "Login",
+      "loginHint": "Login konta. Nic tutaj nie wyświetla listy kont.",
+      "lookUp": "Wyszukaj",
+      "held": "Odznaki {login}",
+      "none": "Brak odznak.",
+      "revoke": "Odbierz",
+      "grant": "Przyznaj odznakę",
+      "grantButton": "Przyznaj",
+      "allHeld": "To konto ma już wszystkie odznaki z katalogu."
+    }
+  },
+  "groups": {
+    "page": {
+      "saved": "Zapisano",
+      "group": "Grupa",
+      "requests": "Prośby",
+      "invite": "Zaproś",
+      "rights": "Uprawnienia",
+      "messages": "Wiadomości",
+      "notifications": "Powiadomienia",
+      "media": "Multimedia",
+      "leave": "Opuść",
+      "waiting": "Czeka: {count}"
+    },
+    "someone": "Były członek",
+    "save": "Zapisz",
+    "kind": {
+      "classic": "Klasyczna",
+      "community": "Społeczność"
+    },
+    "role": {
+      "owner": "Właściciel",
+      "admin": "Admin",
+      "moderator": "Moderator",
+      "member": "Członek"
+    },
+    "create": {
+      "title": "Nowa grupa",
+      "name": "Nazwa grupy",
+      "kind": "Typ grupy",
+      "classicHint": "Każdy członek może zapraszać. Usuwać mogą właściciel i admini.",
+      "communityHint": "Zapraszają tylko właściciel i admini. Dołączenie przez link domyślnie wymaga ich zgody; można wyznaczać moderatorów.",
+      "empty": "Nadaj grupie nazwę.",
+      "tooLong": "Ta nazwa jest za długa. Skróć ją trochę.",
+      "submit": "Utwórz grupę",
+      "pending": "Tworzenie grupy…"
+    },
+    "join": {
+      "title": "Dołącz do grupy",
+      "link": "Link do grupy",
+      "name": "Twoja nazwa w tej grupie",
+      "nameHint": "Widzi ją tylko ta grupa. Nie jest powiązana z innymi twoimi czatami.",
+      "notALink": "To nie jest link do grupy. Wklej cały otrzymany link.",
+      "dead": "To zaproszenie już nie działa. Poproś o nowy link.",
+      "submit": "Poproś o dołączenie",
+      "sent": "Prośba wysłana do „{name}”. Grupa pojawi się tutaj, gdy zostaniesz przyjęty.",
+      "sending": "Wysyłanie prośby…",
+      "preview": "Grupa z tego linku",
+      "approvalNeeded": "Admin akceptuje każdą prośbę",
+      "direct": "Dołączasz od razu po prośbie",
+      "until": "Link działa do {date}"
+    },
+    "info": {
+      "title": "Informacje o grupie"
+    },
+    "members": {
+      "title": "Członkowie",
+      "you": "{name} (ty)",
+      "count": {
+        "one": "{count} członek",
+        "few": "{count} członkowie",
+        "many": "{count} członków",
+        "other": "{count} członka"
+      },
+      "search": "Szukaj członków",
+      "noMatch": "Brak członka o tej nazwie."
+    },
+    "notice": {
+      "refused": "Zmiana od {name} łamała zasady grupy, więc aplikacja każdego członka zostawiła grupę bez zmian. Nic więcej nie trzeba.",
+      "ok": "OK"
+    },
+    "invite": {
+      "title": "Zaproś osoby",
+      "uses": "Ile osób",
+      "usesAny": "Bez limitu",
+      "expiry": "Ważny przez",
+      "day1": "1 dzień",
+      "week1": "7 dni",
+      "approval": "Zatwierdzaj każdą osobę",
+      "approvalHint": "Admin akceptuje każdą prośbę przed dołączeniem osoby.",
+      "create": "Utwórz link",
+      "again": "Nowy link",
+      "qr": "Kod QR linku z zaproszeniem",
+      "requests": "Czekają na dołączenie",
+      "noRequests": "Nikt nie czeka.",
+      "links": "Otwarte linki",
+      "noLinks": "Brak otwartych linków.",
+      "linkUses": "Użyto: {used} z {uses}",
+      "linkUnlimited": "Użyto: {used}, bez limitu",
+      "linkUntil": "do {date}",
+      "linkApproval": "wymaga zatwierdzenia",
+      "revoke": "Unieważnij",
+      "revokeName": "Unieważnij link ważny do {date}",
+      "revoked": "Link unieważniony: nikt już nie dołączy przez niego.",
+      "wantsToJoin": "Chce dołączyć",
+      "approve": "Akceptuj",
+      "deny": "Odrzuć",
+      "approveName": "Akceptuj: {name}",
+      "denyName": "Odrzuć: {name}",
+      "link": "Link z zaproszeniem",
+      "approveAll": "Akceptuj wszystkich",
+      "denyAll": "Odrzuć wszystkich"
+    },
+    "settings": {
+      "title": "Ustawienia grupy",
+      "readOnly": "Te ustawienia mogą zmieniać tylko właściciel i admini.",
+      "joinLabel": "Kto może dołączyć",
+      "join": {
+        "inviteOnly": "Tylko zaproszeni",
+        "approval": "Link, za zgodą",
+        "open": "Każdy z linkiem"
+      },
+      "locked": "Zablokuj czat",
+      "lockedHint": "Pisać mogą tylko właściciel, admini i moderatorzy.",
+      "slowMode": "Tryb powolny",
+      "slowHint": "Ile członek czeka między wiadomościami.",
+      "slowOff": "Wyłączony",
+      "seconds": {
+        "one": "{count} sekunda",
+        "few": "{count} sekundy",
+        "many": "{count} sekund",
+        "other": "{count} sekundy"
+      },
+      "minutes": {
+        "one": "{count} minuta",
+        "few": "{count} minuty",
+        "many": "{count} minut",
+        "other": "{count} minuty"
+      },
+      "timer": "Znikające wiadomości",
+      "cap": "Limit członków",
+      "capHint": "Osoby, nie urządzenia. Do 1000.",
+      "capRange": "Wpisz liczbę od {min} do {max}.",
+      "bans": "Zbanowani",
+      "unban": "Odbanuj",
+      "calls": "Połączenia grupowe",
+      "callsHint": "Wyłączone: nikt nie może tu zacząć połączenia ani wejść do pokoju głosowego grupy.",
+      "callsAdminsOnly": "Połączenia zaczynają tylko admini",
+      "callsAdminsOnlyHint": "Włączone: tylko właściciel i admini mogą zacząć połączenie lub otworzyć pokój głosowy. Odebrać nadal może każdy."
+    },
+    "log": {
+      "title": "Dziennik administracji",
+      "hint": "Co zrobili tu admini i moderatorzy. Urządzenie każdego członka ma ten sam dziennik.",
+      "empty": "Na razie nic.",
+      "added": "{by} dodał(a) {name}",
+      "removed": "{by} usunął(-ęła) {name}",
+      "banned": "{by} zbanował(a) {name}",
+      "unbanned": "{by} odbanował(a) {name}",
+      "role": "{by} nadał(a) {name} rolę: {role}",
+      "muted": "{by} wyciszył(a) {name}",
+      "unmuted": "{by} odciszył(a) {name}",
+      "settingsChanged": "{by} zmienił(a) ustawienia grupy",
+      "deleted": {
+        "one": "{by} usunął(-ęła) {count} wiadomość",
+        "few": "{by} usunął(-ęła) {count} wiadomości",
+        "many": "{by} usunął(-ęła) {count} wiadomości",
+        "other": "{by} usunął(-ęła) {count} wiadomości"
+      }
+    },
+    "member": {
+      "role": "Rola",
+      "roleSaved": "Rola zmieniona. Zacznie obowiązywać, gdy grupa otrzyma zmianę.",
+      "mute": "Wycisz",
+      "notMuted": "Niewyciszony",
+      "mute1h": "Na 1 godzinę",
+      "mute8h": "Na 8 godzin",
+      "mute1d": "Na 1 dzień",
+      "muteUntil": "Do odwołania",
+      "mutedUntil": "Wyciszony do {time}",
+      "mutedOpen": "Wyciszony do odwołania",
+      "muted": "{name} jest wyciszony(-a).",
+      "unmuted": "{name} znów może pisać.",
+      "remove": "Usuń",
+      "ban": "Usuń i zbanuj",
+      "removeConfirm": "Usunąć {name}? Straci dostęp do nowych wiadomości. Te, które już ma, zostaną na jego urządzeniach.",
+      "banConfirm": "Usunąć i zbanować {name}? Straci dostęp do nowych wiadomości i nie wróci nawet z nowym linkiem. Te, które już ma, zostaną na jego urządzeniach.",
+      "self": "To ty."
+    },
+    "leave": {
+      "action": "Opuść grupę",
+      "confirm": "Opuścić grupę? Przestaniesz otrzymywać jej wiadomości. Aby wrócić, potrzebne jest nowe zaproszenie."
+    },
+    "mention": {
+      "label": "Wspomnij kogoś",
+      "everyoneWord": "wszyscy",
+      "everyoneHint": "powiadamia każdego",
+      "none": "Brak członka o tej nazwie.",
+      "full": {
+        "one": "Wiadomość może wspomnieć najwyżej {count} członka.",
+        "few": "Wiadomość może wspomnieć najwyżej {count} członków.",
+        "many": "Wiadomość może wspomnieć najwyżej {count} członków.",
+        "other": "Wiadomość może wspomnieć najwyżej {count} członka."
+      }
+    },
+    "composer": {
+      "locked": "Czat jest zablokowany: pisać mogą tylko właściciel, admini i moderatorzy.",
+      "removed": "Nie należysz już do tej grupy."
+    },
+    "poll": {
+      "new": "Nowa ankieta",
+      "question": "Pytanie",
+      "options": "Odpowiedzi",
+      "option": "Odpowiedź {n}",
+      "removeOption": "Usuń odpowiedź {n}",
+      "addOption": "Dodaj odpowiedź",
+      "multiple": "Pozwól na kilka odpowiedzi",
+      "send": "Wyślij ankietę",
+      "close": "Zamknij ankietę",
+      "problem": {
+        "question": "Napisz pytanie.",
+        "options": "Podaj od 2 do 10 odpowiedzi.",
+        "duplicate": "Dwie odpowiedzi są takie same.",
+        "tooLong": "Pytanie lub odpowiedź jest za długa."
+      },
+      "kindClosed": "Ankieta zamknięta",
+      "one": "Jedna odpowiedź",
+      "several": "Kilka odpowiedzi",
+      "public": "Głosy są jawne",
+      "votersCount": {
+        "one": "{count} głosujący",
+        "few": "{count} głosujących",
+        "many": "{count} głosujących",
+        "other": "{count} głosującego"
+      },
+      "hidden": "Zagłosuj, aby zobaczyć wyniki",
+      "final": "Wyniki końcowe",
+      "share": "{share}%"
+    },
+    "moderation": {
+      "delete": "Usuń dla grupy",
+      "deleteTitle": "Usunąć tę wiadomość dla grupy?",
+      "deleteBody": "Aplikacja każdego członka zostanie poproszona o zastąpienie jej napisem „Wiadomość usunięta”. To najlepsze, co można zrobić: ktoś mógł ją już przeczytać, skopiować lub zrobić zrzut, a zmodyfikowana aplikacja może zignorować prośbę. Dziennik administracji zachowa wpis."
+    },
+    "about": {
+      "edit": "Edytuj opis i obraz",
+      "title": "Opis i obraz",
+      "description": "Opis",
+      "none": "Brak opisu.",
+      "image": "Obraz grupy",
+      "hint": "Widzą je wszyscy członkowie, także osoby, które dołączą później. Obraz jest przycinany do kwadratu i zmniejszany na tym urządzeniu.",
+      "tooLong": "Maksymalnie {max} bajtów.",
+      "saving": "Zapisywanie…",
+      "imageLoading": "Obraz jest w drodze.",
+      "expiry": "Osoby, które dołączą ponad tydzień po ustawieniu obrazu (dwa dni w grupach powyżej 16 urządzeń), widzą tylko opis."
+    }
+  },
+  "profileEditor": {
+    "name": "Wyświetlana nazwa",
+    "pronouns": "Zaimki",
+    "bio": "O mnie",
+    "statusLabel": "Status",
+    "status": {
+      "none": "Brak statusu",
+      "online": "Dostępny",
+      "idle": "Zaraz wracam",
+      "doNotDisturb": "Nie przeszkadzać",
+      "invisible": "Niewidoczny (bez wysyłania statusu)",
+      "busy": "Zajęty",
+      "away": "Nieobecny"
+    },
+    "statusText": "Tekst statusu",
+    "clear": {
+      "label": "Wyczyść po",
+      "never": "Nigdy",
+      "hour1": "1 godzinie",
+      "hour8": "8 godzinach",
+      "day1": "1 dniu",
+      "week1": "1 tygodniu",
+      "kept": "Jak wcześniej"
+    },
+    "save": "Zapisz profil",
+    "saved": "Zapisano. Kontakty otrzymają to w ciągu 30 minut.",
+    "problem": {
+      "name": "Użyj od 1 do 64 znaków.",
+      "pronouns": "Zaimki są za długie.",
+      "bio": "To za długie. Skróć trochę.",
+      "status": "Tekst statusu jest za długi.",
+      "link": "Link zaczyna się od https://, nie zawiera nazwy użytkownika i ma najwyżej 128 znaków."
+    },
+    "sharing": {
+      "label": "Udostępniaj profil",
+      "hint": "Co {name} otrzymuje z twojego profilu.",
+      "full": "Wszystko",
+      "nameOnly": "Tylko nazwę"
+    },
+    "accent": "Kolor akcentu",
+    "accentClear": "Bez koloru akcentu",
+    "links": "Linki",
+    "link": "Link {n}",
+    "linkAdd": "Dodaj link",
+    "linkRemove": "Usuń link {n}",
+    "banner": {
+      "choose": "Wybierz baner",
+      "change": "Zmień baner",
+      "remove": "Usuń baner"
+    },
+    "accentSwatch": "Kolor {n}"
+  },
+  "oauth": {
+    "cancel": "Anuluj",
+    "hostHint": "QxChat odeśle Cię tylko pod ten adres.",
+    "signIn": {
+      "title": "Zaloguj się do {app}",
+      "lead": "{app} prosi o zalogowanie kontem QxChat.",
+      "account": "Konto",
+      "switch": "Zmień",
+      "continue": "Dalej",
+      "haveApp": "Masz QxChat na tym urządzeniu?",
+      "openApp": "Otwórz w aplikacji QxChat"
+    },
+    "consent": {
+      "title": "Udostępnić {app}?",
+      "lead": "Nic nie zostanie udostępnione, dopóki tego tu nie wybierzesz.",
+      "always": "Wysyłane zawsze",
+      "id": "Identyfikator dla tej aplikacji",
+      "idHint": "Identyfikator widoczny tylko dla tej aplikacji, więc aplikacje nie mogą Cię powiązać.",
+      "choose": "Twój wybór",
+      "yourPicture": "Twoje zdjęcie profilowe",
+      "initials": "Twoje inicjały, bez zdjęcia",
+      "notSet": "Nie ustawiono",
+      "share": "Udostępnij: {field}",
+      "never": "{app} nigdy nie dostanie Twoich kontaktów, wiadomości ani grup.",
+      "allowIdOnly": "„Zezwól” wyśle tylko identyfikator.",
+      "allowSome": {
+        "one": "„Zezwól” wyśle identyfikator i {count} pole profilu.",
+        "few": "„Zezwól” wyśle identyfikator i {count} pola profilu.",
+        "many": "„Zezwól” wyśle identyfikator i {count} pól profilu.",
+        "other": "„Zezwól” wyśle identyfikator i {count} pola profilu."
+      },
+      "allow": "Zezwól",
+      "deny": "Odmów"
+    },
+    "claim": {
+      "name": "Wyświetlana nazwa",
+      "picture": "Zdjęcie profilowe",
+      "pronouns": "Zaimki"
+    },
+    "has": {
+      "sub": "identyfikator",
+      "name": "nazwa",
+      "picture": "zdjęcie profilowe",
+      "pronouns": "zaimki"
+    },
+    "status": {
+      "returning": {
+        "title": "Powrót do {app}…",
+        "lead": "Logowanie udane. QxChat odsyła Cię do aplikacji.",
+        "hint": "Jeśli aplikacja się nie otworzy, możesz zamknąć tę kartę."
+      },
+      "unknown_client": {
+        "title": "Ta aplikacja nie jest zarejestrowana",
+        "lead": "QxChat nie zna aplikacji, która Cię tu przysłała."
+      },
+      "bad_redirect": {
+        "title": "Logowanie zatrzymane",
+        "lead": "Aplikacja poprosiła QxChat o przekierowanie pod adres, którego nigdy nie zarejestrowała. QxChat zatrzymał logowanie, więc nic tam nie trafiło."
+      },
+      "nothingShared": "Nic nie zostało udostępnione. Zamknij tę kartę i wróć do aplikacji albo otwórz QxChat.",
+      "home": "Otwórz QxChat",
+      "bad_request": {
+        "title": "Ten link logowania jest uszkodzony",
+        "lead": "Aplikacja wysłała niepełne lub uszkodzone żądanie."
+      },
+      "unlisted": {
+        "title": "Aplikacji nie ma w publicznym rejestrze",
+        "lead": "Tej aplikacji nie ma w publicznym rejestrze aplikacji. QxChat zatrzymał logowanie."
+      }
+    },
+    "apps": {
+      "title": "Połączone aplikacje",
+      "intro": "Aplikacje, do których logujesz się przez QxChat. Odłączona aplikacja nie będzie już mogła Cię zalogować.",
+      "when": "Połączono {day} · użyto {used}",
+      "revoke": "Odłącz",
+      "revokeNamed": "Odłącz {app}",
+      "empty": "Żadna aplikacja nie loguje Cię jeszcze przez QxChat.",
+      "confirmTitle": "Odłączyć {app}?",
+      "confirmBody": "{app} nie będzie już mogła logować Cię przez QxChat. Może zachować to, co już udostępniłeś; poproś aplikację o usunięcie, jeśli chcesz."
+    },
+    "backdrop": "Logowanie przez QxChat",
+    "registry": {
+      "listed": {
+        "one": "W publicznym rejestrze aplikacji od {since}, sprawdzone przez {count} świadka.",
+        "few": "W publicznym rejestrze aplikacji od {since}, sprawdzone przez {count} świadków.",
+        "many": "W publicznym rejestrze aplikacji od {since}, sprawdzone przez {count} świadków.",
+        "other": "W publicznym rejestrze aplikacji od {since}, sprawdzone przez {count} świadka."
+      },
+      "what": "Co to znaczy",
+      "means": "Każda aplikacja przyjęta przez QxChat trafia do publicznego rejestru, który kopiują i sprawdzają niezależni świadkowie. Serwer nie podstawi aplikacji udającej tę bez wiedzy świadków."
+    },
+    "anonymous": {
+      "title": "Zalogować się do {app} bez podawania, kim jesteś?",
+      "learns": "{app} dowie się tylko, że masz prawdziwe konto QxChat bez naruszeń. Nie rozpozna Cię następnym razem i nie powiąże Cię z innymi aplikacjami.",
+      "nothing": "Nie jest wysyłany żaden identyfikator, nazwa, zdjęcie ani zaimki."
+    },
+    "qr": {
+      "scanLabel": "Kod QR do logowania telefonem",
+      "scan": "Zeskanuj go w QxChat na telefonie.",
+      "noPassword": "Na tym komputerze nie wpisujesz hasła. Loguje go telefon, z szyfrowaniem end-to-end.",
+      "codeLabel": "Telefon pokaże ten kod",
+      "confirmTitle": "Zalogować się w {browser}?",
+      "asked": "Prośba o: {list}.",
+      "match": "Ten sam kod co na komputerze?",
+      "differs": "Jest inny",
+      "signIn": "Zaloguj"
+    },
+    "disclosure": {
+      "title": "Co {app} może poznać",
+      "lead": "{app} prosi o dowód, że należysz do {org}. Możesz go dać bez podawania nazwy.",
+      "proof": "Członek {org}",
+      "proofHint": "Podpisany przez serwer. Nic więcej.",
+      "who": "Twój identyfikator QxChat",
+      "others": "Twoje zdjęcie, zaimki i inne odznaki",
+      "leaves": "Wychodzi z QxChat",
+      "stays": "Zostaje ukryte",
+      "nothing": "Nic"
+    },
+    "receipts": {
+      "title": "Potwierdzenia zgody",
+      "intro": "Potwierdzenie każdej zgody, podpisane przez serwer i trzymane na tym urządzeniu. Pokazuje, co i kiedy dostała aplikacja.",
+      "signed": "Podpisane przez serwer",
+      "unsigned": "Podpis się nie zgadza",
+      "export": "Eksportuj",
+      "exportNamed": "Eksportuj potwierdzenie dla {app}, {day}"
+    }
+  },
+  "bots": {
+    "mine": {
+      "title": "Moje boty",
+      "create": "Utwórz bota",
+      "intro": "Bot to konto sterowane przez program. Czyta tylko rozmowy, do których doda go admin, i zawsze ma odznakę Bot.",
+      "places": {
+        "one": "W {count} rozmowie",
+        "few": "W {count} rozmowach",
+        "many": "W {count} rozmowach",
+        "other": "W {count} rozmowy"
+      },
+      "empty": "Nie masz jeszcze botów."
+    },
+    "form": {
+      "title": "Utwórz bota",
+      "intro": "Ten profil zobaczą ludzie, gdy trafią na Twojego bota.",
+      "banner": "Baner",
+      "avatar": "Zdjęcie",
+      "name": "Nazwa",
+      "badgeNote": "Każdy bot ma odznakę Bot obok nazwy. Nie da się jej ukryć.",
+      "description": "Opis",
+      "commands": "Polecenia",
+      "commandsHint": "Ludzie widzą je po wpisaniu / w rozmowie z botem.",
+      "command": "Polecenie",
+      "commandText": "Co robi",
+      "commandRule": "Tylko małe litery, cyfry i _",
+      "removeCommand": "Usuń /{command}",
+      "addCommand": "Dodaj polecenie",
+      "create": "Utwórz bota"
+    },
+    "credentials": {
+      "title": "{bot} jest gotowy",
+      "botId": "ID bota",
+      "token": "Token",
+      "tokenHint": "Każdy, kto ma token, może działać jako bot."
+    },
+    "profile": {
+      "commands": "Polecenia",
+      "add": "Dodaj do grupy"
+    },
+    "flow": {
+      "title": {
+        "bot": "Dodaj {bot}",
+        "where": "Gdzie dodać {bot}",
+        "rooms": "Pokoje w {place}",
+        "perms": "Co może {bot}",
+        "confirm": "Dodać {bot} do {place}?"
+      },
+      "asks": "Bot prosi o:",
+      "next": "Dalej",
+      "back": "Wstecz",
+      "add": "Dodaj bota",
+      "save": "Zapisz",
+      "search": "Szukaj",
+      "adminOnly": "Widać tylko miejsca, w których jesteś adminem, od najnowszych.",
+      "count": {
+        "one": "{count} miejsce.",
+        "few": "{count} miejsca.",
+        "many": "{count} miejsc.",
+        "other": "{count} miejsca."
+      },
+      "noMatch": "Nic nie pasuje do „{query}”.",
+      "none": {
+        "title": "Nigdzie nie jesteś adminem",
+        "body": "Bota może dodać tylko admin. Wyślij link do {bot} adminowi grupy, kanału lub Kêra, o który chodzi: doda go stamtąd.",
+        "copyLink": "Kopiuj link do bota"
+      },
+      "kind": {
+        "ker": "Kêr",
+        "group": "Grupa",
+        "channel": "Kanał"
+      },
+      "roomsHint": "Wybierz pokoje, do których dołączy bot. Żaden nie jest zaznaczony z góry, a bot widzi tylko zaznaczone.",
+      "roomsLabel": "Pokoje",
+      "preset": {
+        "readReply": {
+          "label": "Czytanie i odpowiedzi",
+          "hint": "Czyta nowe wiadomości w wybranych pokojach i tam odpowiada."
+        },
+        "moderation": {
+          "label": "Pomocnik moderacji",
+          "hint": "Może też usuwać wiadomości i wyciszać członków."
+        },
+        "custom": {
+          "label": "Własne",
+          "hint": "Włączaj i wyłączaj każde uprawnienie sam."
+        }
+      },
+      "requested": "{bot} prosi o: {list}.",
+      "onlyLess": "Możesz odebrać uprawnienia, ale nie dodać takich, o które nie prosił.",
+      "group": {
+        "messages": "Wiadomości",
+        "moderation": "Moderacja"
+      },
+      "perm": {
+        "read": "czytanie nowych wiadomości",
+        "send": "wysyłanie wiadomości i odpowiedzi",
+        "react": "dodawanie reakcji",
+        "delete": "usuwanie wiadomości",
+        "mute": "wyciszanie członków",
+        "pin": "przypinanie wiadomości"
+      },
+      "summary": {
+        "bot": "Bot",
+        "where": "Gdzie",
+        "can": "Uprawnienia"
+      },
+      "honest": "Czyta nowe wiadomości w wybranych pokojach. Nie widzi starszych wiadomości ani Twoich innych rozmów.",
+      "honestPlace": "Czyta nowe wiadomości w {place}. Nie widzi starszych wiadomości ani Twoich innych rozmów.",
+      "allowed": "Bot będzie mógł:"
+    },
+    "ker": {
+      "title": "Boty",
+      "intro": "Boty dodane do {ker}. Każdy widzi tylko swoje pokoje, od dnia dodania.",
+      "rooms": "Pokoje: {rooms}",
+      "can": "Może: {list}",
+      "edit": "Edytuj",
+      "editNamed": "Edytuj {bot}",
+      "remove": "Usuń",
+      "removeNamed": "Usuń {bot}",
+      "removeTitle": "Usunąć {bot} z {ker}?",
+      "removeBody": "{bot} od razu opuści wszystkie pokoje {ker} i nie będzie już czytać tam nowych wiadomości.",
+      "empty": "W tym Kêrze nie ma jeszcze botów."
+    },
+    "kind": "Rodzaj konta",
+    "directory": {
+      "title": "Boty na tym serwerze",
+      "intro": "Boty z katalogu serwera. Dodanie otwiera kroki: gdzie trafi bot i co może robić.",
+      "add": "Dodaj",
+      "addNamed": "Dodaj {bot}",
+      "invite": "Dodaj bota"
+    }
+  },
+  "secrets": {
+    "once": "Pokazywane tylko raz.",
+    "onceBody": "Skopiuj je teraz i przechowuj w bezpiecznym miejscu. QxChat nie pokaże ich ponownie; jeśli je zgubisz, utwórz nowe.",
+    "copy": "Kopiuj: {field}",
+    "copied": "Skopiowano.",
+    "copyFailed": "Kopiowanie nie powiodło się. Zaznacz tekst i skopiuj ręcznie.",
+    "done": "Zapisano, gotowe"
+  },
+  "dev": {
+    "brand": "QxChat dla deweloperów",
+    "nav": {
+      "label": "Portal deweloperów",
+      "home": "Start",
+      "apps": "Moje aplikacje",
+      "bots": "Moje boty",
+      "docs": "Dokumentacja"
+    },
+    "home": {
+      "title": "Twórz na QxChat",
+      "lead": "Pozwól ludziom logować się do Twojej aplikacji kontem QxChat albo uruchom bota w ich grupach i kanałach. Oba działają na każdym serwerze QxChat.",
+      "signInBody": "OpenID Connect z kodem autoryzacji, PKCE i DPoP. Aplikacja dostaje identyfikator widoczny tylko dla niej oraz pola profilu, które każda osoba zdecyduje się podać: nazwę, zdjęcie, zaimki.",
+      "guide": "Przeczytaj przewodnik",
+      "botsBody": "Bot to członek z własnymi kluczami. Czyta tylko rozmowy, do których doda go admin, i zawsze ma odznakę Bot. Admini serwera mogą certyfikować boty, które sprawdzili.",
+      "endpoints": "Adresy",
+      "discovery": "Wykrywanie",
+      "jwks": "Klucze podpisu (JWKS)",
+      "flows": "Tylko kod autoryzacji z PKCE (S256). Tokeny są powiązane z kluczem klienta przez DPoP. Bez przepływu niejawnego i bez hasła.",
+      "startTitle": "Zacznij od aplikacji lub bota",
+      "seeAll": "Wszystkie",
+      "startHere": "Na początek",
+      "changes": "Ostatnie zmiany"
+    },
+    "apps": {
+      "title": "Moje aplikacje",
+      "usersNote": "Aktywni użytkownicy są pokazani jako przedział. QxChat nigdy nie mówi, kim są.",
+      "new": "Nowa aplikacja",
+      "emptyTitle": "Nie ma jeszcze aplikacji",
+      "emptyBody": "Aplikacja pozwala logować się kontem QxChat albo uruchamia bota. Zacznij od nazwy; resztę ustawisz później.",
+      "emptyCreate": "Utwórz aplikację"
+    },
+    "type": {
+      "public": {
+        "label": "Klient publiczny",
+        "hint": "Działa na urządzeniach ludzi: aplikacja mobilna, desktopowa lub webowa. Nie może przechować sekretu i opiera się tylko na PKCE."
+      },
+      "confidential": {
+        "label": "Klient poufny",
+        "hint": "Działa na Twoim serwerze i może przechować sekret klienta, wysyłany razem z PKCE."
+      }
+    },
+    "alg": {
+      "rs256": "Weryfikuje go każda dzisiejsza biblioteka OpenID.",
+      "mldsa": "Podpis postkwantowy (FIPS 204). Wybierz, jeśli Twój klient umie go zweryfikować."
+    },
+    "users": {
+      "lt10": "Mniej niż 10 osób",
+      "lt100": "Od 10 do 99 osób",
+      "lt1000": "Od 100 do 999 osób",
+      "lt10000": "Od 1000 do 9999 osób",
+      "many": "10 000 osób lub więcej"
+    },
+    "register": {
+      "name": "Nazwa",
+      "nameHint": "Pokazywana ludziom przy logowaniu.",
+      "redirects": "Adresy przekierowania",
+      "ruleHttps": "https:// na hoście, którym zarządzasz, dla stron WWW.",
+      "ruleLoopback": "http://127.0.0.1 lub http://[::1] z dowolnym portem, dla aplikacji desktopowych.",
+      "ruleScheme": "Własny schemat aplikacji w odwróconym zapisie domeny, np. com.example.notes:/callback, dla aplikacji mobilnych.",
+      "ruleExact": "Adres musi się zgadzać dokładnie. Symbole wieloznaczne i #fragmenty są odrzucane.",
+      "redirect": "Adres przekierowania {n}",
+      "removeRedirect": "Usuń adres przekierowania {n}",
+      "addRedirect": "Dodaj adres przekierowania",
+      "problem": {
+        "invalid": "Niepełny adres",
+        "fragment": "Usuń część po #",
+        "wildcard": "Symbole wieloznaczne są niedozwolone",
+        "userinfo": "Usuń nazwę użytkownika i hasło",
+        "http": "Zwykły http tylko na 127.0.0.1 lub [::1]",
+        "scheme": "Użyj https lub schematu w rodzaju com.example.app"
+      },
+      "scopes": "Zakresy",
+      "openid": "zawsze: identyfikator tylko dla Twojej aplikacji",
+      "profile": "pola profilu, które każda osoba zdecyduje się udostępnić",
+      "scopesNote": "Innych zakresów nie ma. Kontakty, wiadomości i grupy nigdy nie są dostępne.",
+      "type": "Typ klienta",
+      "alg": "Podpis tokenu ID"
+    },
+    "secrets": {
+      "title": "Aplikacja {app} jest zarejestrowana",
+      "clientId": "ID klienta",
+      "clientSecret": "Sekret klienta",
+      "registrationToken": "Token dostępu do rejestracji",
+      "hint": "Sekret klienta i token rejestracji są pokazywane tylko raz. ID klienta nie jest tajny."
+    },
+    "detail": {
+      "alg": "Podpis tokenu ID",
+      "delete": "Usuń aplikację",
+      "deleteHint": "Wylogowuje wszystkich z {app} i usuwa rejestrację. Tego nie da się cofnąć.",
+      "deleteTitle": "Usunąć {app}?"
+    },
+    "docs": {
+      "title": "Logowanie przez QxChat",
+      "lead": "Cztery kroki, od rejestracji do sprawdzonego tokenu ID. Kod używa ID klienta i adresu przekierowania Twojej aplikacji.",
+      "copyCode": "Kopiuj kod: {label}",
+      "step1": "Zarejestruj aplikację",
+      "step1Body": "Zarejestruj aplikację tutaj i zapisz jej ID klienta. Aplikacja serwerowa dostaje też sekret klienta, pokazany tylko raz.",
+      "step2": "Wyślij osobę do QxChat",
+      "step2Body": "Utwórz weryfikator PKCE, zachowaj go i otwórz adres autoryzacji z wyzwaniem S256. QxChat pokaże ekran zgody i odeśle osobę na Twój adres przekierowania z kodem.",
+      "step3": "Wymień kod",
+      "step3Body": "Wyślij kod i weryfikator na adres tokenów z dowodem DPoP. Otrzymane tokeny działają tylko z tym samym kluczem.",
+      "step4": "Sprawdź token ID",
+      "step4Body": "Zweryfikuj podpis kluczami z adresu JWKS, potem wystawcę, odbiorcę (Twój ID klienta) i nonce. Pole sub to identyfikator osoby dla Twojej aplikacji; nie zmienia się między logowaniami.",
+      "contents": "Spis treści",
+      "onThisPage": "Na tej stronie",
+      "group": {
+        "start": "Pierwsze kroki",
+        "reference": "Dokumentacja"
+      },
+      "page": {
+        "overview": "Przegląd",
+        "signin": "Logowanie przez QxChat",
+        "botQuickstart": "Szybki start z botami",
+        "tokens": "Tokeny i DPoP",
+        "botApi": "API botów",
+        "errors": "Błędy"
+      }
+    },
+    "newApp": {
+      "hint": "Ludzie widzą ją przy logowaniu. Możesz ją później zmienić.",
+      "create": "Utwórz"
+    },
+    "tabs": {
+      "general": "Ogólne",
+      "signin": "Logowanie",
+      "bot": "Bot",
+      "keys": "Klucze",
+      "danger": "Strefa ryzyka"
+    },
+    "general": {
+      "profile": "Jak ją widzą ludzie",
+      "upload": "Wyślij ikonę",
+      "iconHint": "Kwadratowy PNG, JPEG lub WebP, co najmniej 256 px.",
+      "description": "Opis",
+      "descriptionHint": "Widoczny na ekranie zgody pod nazwą.",
+      "links": "Linki",
+      "privacy": "Adres polityki prywatności",
+      "terms": "Adres warunków korzystania",
+      "facts": "O aplikacji",
+      "clientId": "ID klienta",
+      "created": "Utworzono",
+      "unsaved": "Masz niezapisane zmiany.",
+      "discard": "Odrzuć",
+      "save": "Zapisz zmiany"
+    },
+    "signinTab": {
+      "title": "Logowanie przez QxChat",
+      "enabled": "Zezwól na logowanie",
+      "enabledHint": "Gdy wyłączone, aplikacja nie może zacząć logowania."
+    },
+    "botTab": {
+      "title": "Bot aplikacji",
+      "inviteLead": "Utwórz link, który admini otwierają, by dodać tego bota, z wybranymi miejscami i uprawnieniami.",
+      "invite": "Utwórz link z zaproszeniem",
+      "none": "Ta aplikacja nie ma bota",
+      "noneBody": "Bot to członek z własnymi kluczami. Czyta tylko rozmowy, do których doda go admin.",
+      "add": "Dodaj bota"
+    },
+    "keys": {
+      "title": "Sekrety",
+      "lead": "QxChat pokazuje sekret tylko raz, przy tworzeniu. Tutaj widać tylko ostatnie znaki.",
+      "kind": {
+        "clientSecret": "Sekret klienta",
+        "registration": "Token dostępu do rejestracji",
+        "botToken": "Token bota"
+      },
+      "created": "utworzono {day}",
+      "rotate": "Wymień",
+      "rotateNamed": "Wymień: {key}",
+      "rotateTitle": "Wymienić: {key}?",
+      "rotateBody": "Powstanie nowy, pokazany tylko raz. Wybierz, jak długo stary jeszcze działa, by serwer przeszedł bez błędów.",
+      "verify": "Sprawdzanie tokenów",
+      "grace": {
+        "label": "Stary działa jeszcze przez",
+        "now": "Przestaje od razu",
+        "h1": "1 godzinę",
+        "h24": "24 godziny",
+        "d7": "7 dni"
+      }
+    },
+    "danger": {
+      "signins": "Wszyscy zalogowani przez nią zostaną wylogowani ({users}).",
+      "bot": {
+        "one": "{bot} opuści {count} rozmowę.",
+        "few": "{bot} opuści {count} rozmowy.",
+        "many": "{bot} opuści {count} rozmów.",
+        "other": "{bot} opuści {count} rozmowy."
+      },
+      "keys": "Jej sekrety od razu przestaną działać.",
+      "type": "Wpisz {app}, aby potwierdzić"
+    },
+    "bots": {
+      "new": "Nowy bot",
+      "of": "Aplikacja: {app}",
+      "invite": "Link z zaproszeniem",
+      "inviteNamed": "Link z zaproszeniem do {bot}",
+      "emptyTitle": "Nie ma jeszcze botów",
+      "emptyBody": "Bot to konto sterowane przez Twój kod. Dołącza tylko do rozmów, do których doda go admin.",
+      "quickstart": "Szybki start z botami"
+    },
+    "invite": {
+      "title": "Link z zaproszeniem do {bot}",
+      "lead": "Admini otwierają ten link, by dodać bota. Wybierz, gdzie może trafić i co może robić; link zmienia się od razu.",
+      "places": "Gdzie można go dodać",
+      "scope": {
+        "group": "Grupy",
+        "channel": "Kanały",
+        "ker": "Kêry"
+      },
+      "perm": {
+        "read": "Czytanie nowych wiadomości",
+        "send": "Wysyłanie wiadomości i odpowiedzi",
+        "react": "Dodawanie reakcji",
+        "delete": "Usuwanie wiadomości",
+        "mute": "Wyciszanie członków",
+        "pin": "Przypinanie wiadomości"
+      },
+      "expires": "Link wygasa po",
+      "once": "Jednorazowy",
+      "summary": "{bot} będzie mógł",
+      "in": "Gdzie: {list}",
+      "link": "Link z zaproszeniem",
+      "fragment": "Wszystko po # zostaje w przeglądarce: klucz, miejsca i uprawnienia nie trafiają do żadnego serwera.",
+      "copy": "Kopiuj link"
+    }
+  },
+  "sharedMedia": {
+    "title": "Udostępnione multimedia",
+    "hint": "Zdjęcia, pliki, linki, wiadomości głosowe",
+    "tab": {
+      "media": "Zdjęcia i filmy",
+      "files": "Pliki",
+      "links": "Linki",
+      "voice": "Głosowe"
+    },
+    "empty": {
+      "media": "Nie ma tu jeszcze zdjęć ani filmów",
+      "files": "Nie ma tu jeszcze plików",
+      "links": "Nie ma tu jeszcze linków",
+      "voice": "Nie ma tu jeszcze wiadomości głosowych"
+    },
+    "linksNote": "Linki są pokazane jako tekst. QxChat nigdy ich nie wczytuje. Wybierz link, aby zobaczyć jego wiadomość.",
+    "older": "Pokaż starsze",
+    "showInChat": "Pokaż w czacie",
+    "you": "Ty",
+    "by": "{name}, {date}"
+  },
+  "forward": {
+    "action": "Przekaż dalej",
+    "title": "Przekaż do",
+    "send": "Przekaż ({count})",
+    "mark": "Przekazano",
+    "none": "Brak czatu, do którego można przekazać.",
+    "max": "Możesz wybrać najwyżej {count} czatów.",
+    "done": {
+      "one": "Przekazano do {count} czatu",
+      "few": "Przekazano do {count} czatów",
+      "many": "Przekazano do {count} czatów",
+      "other": "Przekazano do {count} czatu"
+    },
+    "refused": {
+      "source": "Tej wiadomości nie można przekazać: jest usunięta, wygasła albo otwiera się tylko raz.",
+      "fileToGroup": "Plików nie można jeszcze wysyłać do grup.",
+      "blocked": "Wybrany kontakt jest zablokowany.",
+      "tooMany": "Za dużo czatów lub plików naraz. Wybierz mniej.",
+      "locked": "Wybrana grupa jest zablokowana: piszą w niej tylko administratorzy.",
+      "download": "Najpierw pobierz plik, potem przekaż go dalej.",
+      "other": "Nie udało się przekazać. Spróbuj ponownie."
+    }
+  },
+  "pins": {
+    "pin": "Przypnij",
+    "unpin": "Odepnij",
+    "bar": "Przypięta wiadomość",
+    "barOf": "Przypięta wiadomość {position} z {total}",
+    "mark": "Przypięto",
+    "unsupported": "Wiadomość",
+    "gone": "Tej wiadomości nie ma już na tym urządzeniu.",
+    "full": "Przypięto {count} wiadomości, to maksimum. Najpierw odepnij jedną.",
+    "file": {
+      "image": "Zdjęcie",
+      "video": "Wideo",
+      "audio": "Dźwięk",
+      "voice": "Wiadomość głosowa",
+      "file": "Plik"
+    }
+  },
+  "saved": {
+    "title": "Zapisane wiadomości",
+    "save": "Zapisz",
+    "unsave": "Usuń z zapisanych",
+    "mark": "Zapisano",
+    "you": "Ty",
+    "open": "Otwórz wiadomość w czacie {name}",
+    "empty": "Brak zapisanych wiadomości. Oznacz wiadomość gwiazdką, aby ją tu znaleźć.",
+    "failed": "Nie udało się odczytać zapisanych wiadomości.",
+    "message": "Wiadomość",
+    "file": {
+      "image": "Zdjęcie",
+      "video": "Wideo",
+      "audio": "Dźwięk",
+      "voice": "Wiadomość głosowa",
+      "file": "Plik"
+    }
+  },
+  "receipts": {
+    "lost": {
+      "message": "Nie wysłano: potwierdzenie nowego klucza trwało zbyt długo.",
+      "edit": "Zmiany nie wysłano: druga osoba nadal widzi poprzedni tekst.",
+      "delete": "Nie usunięto u drugiej osoby, która nadal ma tę wiadomość.",
+      "maybeMessage": "Mogło nie dotrzeć: wysłano, ale nic tego nie potwierdziło.",
+      "unknown": "Coś z tej wiadomości nie dotarło do drugiej osoby. Zaktualizuj QxChat, aby sprawdzić co."
+    },
+    "sendAgain": "Wyślij ponownie",
+    "notSentYet": "Jeszcze nie wysłano",
+    "tryNow": "Spróbuj teraz",
+    "notYetDelivered": "Jeszcze nie dostarczono",
+    "notYetRead": "Jeszcze nie odczytano",
+    "timeUnknown": "Czas nieznany",
+    "timesNote": "To czasy, w których to urządzenie otrzymało każde potwierdzenie. Druga osoba miała wiadomość nieco wcześniej.",
+    "noReceipts": "Dla tej wiadomości nie wymienia się potwierdzeń."
+  },
+  "deleteLocal": {
+    "action": "Usuń u mnie",
+    "done": "Usunięto na tym urządzeniu",
+    "undo": "Cofnij"
+  },
+  "voice": {
+    "send": "Wyślij wiadomość głosową",
+    "slideHint": "Przesuń w lewo, aby anulować, w górę, aby zablokować",
+    "releaseToCancel": "Puść, aby anulować",
+    "recording": "Nagrywanie",
+    "cancel": "Usuń nagranie",
+    "confirm": "Usunąć to nagranie?",
+    "keep": "Zachowaj",
+    "discard": "Usuń",
+    "limit": "Osiągnięto limit 15 minut. Wyślij lub usuń nagranie.",
+    "denied": "Nie udało się otworzyć mikrofonu. Zezwól na niego dla tej witryny w ustawieniach przeglądarki albo zamknij aplikację, która go używa.",
+    "unsupported": "Wiadomości głosowe wymagają nowszej przeglądarki.",
+    "failed": "Wiadomość głosowa nie została wysłana.",
+    "retry": "Spróbuj ponownie",
+    "dismiss": "Zamknij",
+    "tooShort": "Przytrzymaj mikrofon, aby nagrywać, albo dotknij, aby zacząć, i dotknij ponownie, aby wysłać.",
+    "position": "Pozycja w wiadomości głosowej",
+    "speed": "Prędkość odtwarzania {speed}"
+  },
+  "richmath": {
+    "showSource": "Źródło",
+    "showDrawing": "Rysunek",
+    "diagram": "Diagram",
+    "refused": {
+      "tooLong": "Za długie do narysowania: pokazano źródło",
+      "tooComplex": "Zbyt złożone do narysowania: pokazano źródło",
+      "unsupported": "Nieobsługiwane tutaj: pokazano źródło",
+      "tooSlow": "Rysowanie trwało za długo: pokazano źródło",
+      "tooBig": "Za duże do narysowania: pokazano źródło",
+      "empty": "Nic do narysowania",
+      "tooMany": "Za dużo w jednej wiadomości: pokazano źródło"
+    }
+  },
+  "devices": {
+    "title": "Moje urządzenia",
+    "hint": "Urządzenia, które używają twojego konta. Odwołaj to, które zgubiłeś lub którego już nie używasz.",
+    "thisBrowser": "Ta przeglądarka",
+    "webName": "Przeglądarka",
+    "added": "Połączono {date}",
+    "revoke": "Odwołaj",
+    "link": "Połącz nowe urządzenie",
+    "join": "Użyj tej przeglądarki z moim kontem",
+    "note": "Połączone urządzenie dostaje nazwy kontaktów w ciągu dziesięciu minut, a potem każdy czat we własnym, losowym momencie w ciągu kilku godzin: dodania są rozłożone w czasie, aby twoje kontakty nie mogły ich powiązać. Czat jeden na jeden przynosi wiadomości z ostatnich siedmiu dni; grupa zaczyna się od połączenia.",
+    "codeLabel": "Kod pokazany na drugim urządzeniu",
+    "joinAction": "Dołącz",
+    "compare": "Sprawdź, czy drugie urządzenie pokazuje ten sam kod.",
+    "sameCode": "Ten sam kod",
+    "waiting": "Czekamy na drugie urządzenie…",
+    "joined": "Ta przeglądarka jest połączona z twoim kontem. Nazwy kontaktów pojawią się w ciągu dziesięciu minut, czaty po kolei w ciągu kilku godzin. Czat jeden na jeden przynosi wiadomości z ostatnich siedmiu dni; grupa zaczyna się od teraz.",
+    "imported": "Wiadomości powyżej skopiowane z urządzenia {device}",
+    "importedUnnamed": "Wiadomości powyżej skopiowane z twojego drugiego urządzenia",
+    "offer": {
+      "scan": "Na nowym urządzeniu otwórz Ustawienia, Urządzenia i kopie, „Połącz … z innym kontem”, i wpisz lub zeskanuj ten kod.",
+      "qr": "Kod QR kodu łączenia",
+      "pick": "Wybierz kod, który pokazuje nowe urządzenie.",
+      "adding": "Potwierdzono. Dodawanie nowego urządzenia do twoich urządzeń…",
+      "linked": "Nowe urządzenie jest połączone. Nazwy kontaktów dotrą do niego w ciągu dziesięciu minut, czaty po kolei w ciągu kilku godzin. Czat jeden na jeden przynosi wiadomości z ostatnich siedmiu dni; grupa zaczyna się od teraz."
+    },
+    "ask": {
+      "title": "Odwołać {name}?",
+      "body": "{name} opuszcza twoje urządzenia i twoje czaty. Od teraz nie może czytać niczego nowego. Aby znów go używać, połącz je ponownie."
+    },
+    "error": {
+      "wrongPick": "To nie był kod nowego urządzenia. Łączenie zakończone: zacznij od nowa.",
+      "expired": "Kod wygasł lub jest nieznany. Zacznij od nowa.",
+      "notAuthority": "Tylko urządzenie, które przechowuje klucze twojego konta, może odwołać urządzenie.",
+      "quota": "Za dużo łączeń w dziesięć minut. Spróbuj później.",
+      "network": "Brak połączenia z serwerem. Spróbuj ponownie.",
+      "failed": "Nie udało się. Spróbuj ponownie."
+    }
+  },
+  "people": {
+    "friends": "Znajomi",
+    "none": "Nikogo nie znaleziono",
+    "search": "Szukaj osoby"
+  },
+  "callLog": {
+    "missed": {
+      "voice": "Nieodebrane połączenie głosowe",
+      "video": "Nieodebrane połączenie wideo"
+    },
+    "incoming": {
+      "voice": "Przychodzące połączenie głosowe",
+      "video": "Przychodzące połączenie wideo"
+    },
+    "outgoing": {
+      "voice": "Wychodzące połączenie głosowe",
+      "video": "Wychodzące połączenie wideo"
+    },
+    "outcome": {
+      "declined": "Odrzucone",
+      "cancelled": "Anulowane",
+      "noAnswer": "Brak odpowiedzi",
+      "elsewhere": "Odebrane na innym urządzeniu",
+      "failed": "Nie połączono"
+    },
+    "unknown": "Nieznany kontakt",
+    "voiceBack": "Zadzwoń: {name}",
+    "videoBack": "Połączenie wideo: {name}",
+    "message": "Wiadomość",
+    "voiceCall": "Połączenie głosowe",
+    "videoCall": "Połączenie wideo",
+    "delete": "Usuń z historii",
+    "clear": "Wyczyść",
+    "clearTitle": "Wyczyścić historię połączeń?",
+    "clearBody": "Wszystkie połączenia znikną z historii tego urządzenia. Twoje kontakty zachowają swoją.",
+    "clearYes": "Wyczyść historię",
+    "localOnly": "Historia połączeń zostaje na tym urządzeniu. Nigdy nie trafia na serwer ani do Twoich kontaktów.",
+    "disappears": "Zniknie o {time}, jak wiadomości czatu."
+  },
+  "groupTrust": {
+    "verified": "Zweryfikowano",
+    "summary": "Zweryfikowano {count} z {total} członków.",
+    "nudge": " Zweryfikuj pozostałych, zanim udostępnisz coś poufnego.",
+    "badges": "Odznaki w tej grupie",
+    "verify": "Zweryfikuj słowa bezpieczeństwa",
+    "isVerified": "Zweryfikowano: {name} w tej grupie.",
+    "notVerified": "Jeszcze bez weryfikacji. Porównaj 8 słów z: {name}.",
+    "explain": "Przeczytajcie na głos te 8 słów z: {name}, osobiście lub podczas rozmowy. Jeśli na obu ekranach są te same słowa, nikt nie stoi między wami w tej grupie. {name} ma klucz tylko dla tej grupy: weryfikacja w kontaktach tu się nie liczy.",
+    "denied": "Słowa się nie zgadzają. Porównaj je jeszcze raz. Jeśli nadal się różnią, ktoś może stać między wami: poproś admina o usunięcie tego członka.",
+    "badgeHint": "Członkowie widzą wybrane przez ciebie odznaki z dowodem, który działa tylko w tej grupie.",
+    "listCheck": "Sprawdź listę członków",
+    "listCheckHint": "Porównaj 6 słów z innymi członkami.",
+    "listCheckExplain": "Przeczytajcie na głos te 6 słów z innymi członkami, osobiście lub podczas połączenia. Te same słowa znaczą, że wasze aplikacje widzą w tej grupie tych samych ludzi i te same urządzenia. Inne słowa znaczą, że ktoś widzi członka lub urządzenie, których ty nie widzisz: powiedz adminowi, zanim udostępnisz coś poufnego.",
+    "listCheckEpoch": "Wersja grupy {epoch}. Słowa zmieniają się, gdy ktoś dołącza lub odchodzi, więc porównujcie je przy tej samej wersji."
+  },
+  "pile": {
+    "mine": "Mój kod",
+    "show": "Daj znajomemu zeskanować ten ekran.",
+    "once": "Twój link działa jeden raz.",
+    "share": "Udostępnij link",
+    "copy": "Kopiuj link",
+    "copied": "Link skopiowany",
+    "scan": "Skanuj",
+    "code": "Krótki kod",
+    "offline": "Kod pojawi się razem z siecią.",
+    "waiting": "Czekam na sieć",
+    "open": "Otwórz"
+  },
+  "profileBlocks": {
+    "links": "Linki",
+    "voice": "Powitanie głosowe",
+    "badges": "Odznaki",
+    "localTime": "Czas lokalny",
+    "commands": "Polecenia",
+    "add": "Dodaj",
+    "up": "W górę",
+    "down": "W dół",
+    "remove": "Usuń",
+    "done": "Gotowe",
+    "linkName": "Nazwa",
+    "record": "Nagraj",
+    "stop": "Zatrzymaj",
+    "play": "Odsłuchaj",
+    "redo": "Nagraj ponownie",
+    "micRefused": "Brak dostępu do mikrofonu"
+  }
+}

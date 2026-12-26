@@ -90,6 +90,7 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-full
 
 # Gatsby files
 .cache/
@@ -134,8 +135,33 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
-bun.lock
 package-lock.json
+
+# Web release outputs (scripts/release.mjs) and Playwright artifacts
+release/
+test-results/
+playwright-report/
 
 files/qxp.sqlite
 .tscheck/
+
+# Local only (never committed): build output, test leftovers, downloads
+/target/
+**/target/
+/pkg/
+test-results/
+playwright-report/
+blob-report/
+/.e2e*/
+/e2e-out*/
+/screens-out*/
+*.trace.zip
+*.har
+*.orig
+*.rej
+*.bak
+/draft-*.txt
+/*.pdf
+# A WASM build is committed only in src/qxp2/wasm (pinned with SHA256SUMS)
+*.wasm
+!src/qxp2/wasm/*.wasm

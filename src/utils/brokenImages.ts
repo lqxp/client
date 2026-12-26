@@ -17,7 +17,7 @@ export function installBrokenImageWatch() {
     "error",
     (event) => {
       const target = event.target;
-      if (!(target instanceof HTMLImageElement) || target.classList.contains("twemoji")) return;
+      if (!(target instanceof HTMLImageElement)) return;
       const src = target.getAttribute("src");
       if (!src) return;
       target.dataset.broken = "";

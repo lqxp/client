@@ -1,17 +1,21 @@
+import "./styles/layers.css";
+import "./styles/tokens.css";
 import { createApp } from "vue";
-import type { Plugin } from "vue";
-import App from "./App.vue";
+import App from "@/App.vue";
 import { sheetDismiss } from "@/directives/sheetDismiss";
 import { installBrokenImageWatch } from "@/utils/brokenImages";
-import { installCustomTheme } from "@/composables/useCustomTheme";
+import { installTheme } from "@/shell/theme";
+import { revealField } from "@/ui/keyboard";
+import { vSafeHtml } from "@/ui/safeHtml";
 import router from "./router";
-import { initializeRuntimeConfig } from "./config/runtime";
+import { loadStartLocale } from "@/composables/useI18n";
+import { initializeRuntimeConfig, runtimeConfigStatus } from "./config/runtime";
+import { showRuntimeConfigError } from "./bootstrap/runtimeConfigBanner";
 import { WINDOW_ZOOM_EVENT, isWindowZoomEnabled } from "./utils/windowZoom";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
 import "./styles.css";
+import "./ui/motion/motion.css";
+import "./emoji/emoji.css";
+import { startEmojiAnimations } from "@/emoji/animate";
 
 function resetRootScroll() {
   if (window.scrollY !== 0 || window.scrollX !== 0) {
@@ -41,7 +45,15 @@ type VirtualKeyboardHandle = {
 
 function readVirtualKeyboard(): VirtualKeyboardHandle | undefined {
   try {
-    return (navigator as unknown as { virtualKeyboard?: VirtualKeyboardHandle }).virtualKeyboard;
+    const vk: unknown = Reflect.get(navigator, "virtualKeyboard");
+    return vk !== null && typeof vk === "object" ? {
+      overlaysContent: Reflect.get(vk, "overlaysContent") === true,
+      boundingRect: { height: Number(Reflect.get(Reflect.get(vk, "boundingRect") ?? {}, "height") ?? 0) },
+      addEventListener: (type: string, cb: () => void) => {
+        const add: unknown = Reflect.get(vk, "addEventListener");
+        if (typeof add === "function") Reflect.apply(add, vk, [type, cb]);
+      }
+    } : undefined;
   } catch {
     return undefined;
   }
@@ -49,32 +61,12 @@ function readVirtualKeyboard(): VirtualKeyboardHandle | undefined {
 
 /** Chrome/Edge/Samsung Internet: keyboard rect even when no viewport resizes. CSS px. */
 function readVirtualKeyboardHeight(): number {
-  try {
-    const h = Number(readVirtualKeyboard()?.boundingRect?.height ?? 0);
-    return Number.isFinite(h) ? Math.max(0, h) : 0;
-  } catch {
-    return 0;
-  }
+  const h = Number(readVirtualKeyboard()?.boundingRect?.height ?? 0);
+  return Number.isFinite(h) ? Math.max(0, h) : 0;
 }
 
-/**
- * Tauri Android edge-to-edge forwards the IME bottom inset (physical px) via
- * index.html's __lqxpSetKeyboardInset. Convert with the live DPR so it stays
- * correct across displays / foldables. 0 everywhere else (web, desktop, iOS).
- */
-function readNativeKeyboardHeight(): number {
-  try {
-    const raw = Number(
-      (window as unknown as { __lqxpNativeKeyboardPx?: unknown }).__lqxpNativeKeyboardPx ?? 0,
-    );
-    if (!Number.isFinite(raw) || raw <= 0) return 0;
-    const dpr = window.devicePixelRatio || 1;
-    return Math.max(0, raw / dpr);
-  } catch {
-    return 0;
-  }
-}
-
+/** The height the field in use was last brought into view for. */
+let revealedAt = 0;
 function syncViewportHeight() {
   const viewport = window.visualViewport;
   // While the WebView is natively pinch-zoomed (scale !== 1) the visual
@@ -88,30 +80,26 @@ function syncViewportHeight() {
   const layoutHeight = window.innerHeight;
   const layoutWidth = window.innerWidth;
   const visualHeight = nativePinch ? layoutHeight : Math.round(viewport?.height ?? layoutHeight);
-  const visualWidth = nativePinch ? layoutWidth : Math.round(viewport?.width ?? layoutWidth);
   const offsetTop = nativePinch ? 0 : Math.max(0, Math.round(viewport?.offsetTop ?? 0));
   // Overlay keyboard height: the bottom strip of the layout viewport hidden
   // behind the virtual keyboard. 0 when the layout already resized
   // (resizes-content / adjustResize) — the app shell shrank on its own and no
   // compensation is needed. >0 on iOS Safari / resizes-visual / overlaid
-  // VirtualKeyboard / Tauri Android edge-to-edge — the shell would otherwise
-  // stay tall with its bottom (composer included) buried under the keyboard.
-  // Four independent sources, take the max: visualViewport diff,
-  // VirtualKeyboard.boundingRect (Chrome/Samsung even when no viewport event
-  // fires, e.g. WebViews), native IME forwarding (Tauri Android, the only
-  // signal that moves there since adjustResize is ignored in edge-to-edge).
+  // VirtualKeyboard — the shell would otherwise stay tall with its bottom
+  // (composer included) buried under the keyboard. Two independent sources,
+  // take the max: visualViewport diff and VirtualKeyboard.boundingRect
+  // (Chrome/Samsung even when no viewport event fires).
   const vkHeight = readVirtualKeyboardHeight();
-  const nativeHeight = readNativeKeyboardHeight();
   const keyboardRaw = nativePinch
     ? 0
-    : Math.max(0, layoutHeight - visualHeight - offsetTop, vkHeight, nativeHeight);
-  // CSS `zoom` does NOT rescale viewport units (vh/vw/dvh) nor
+    : Math.max(0, layoutHeight - visualHeight - offsetTop, vkHeight);
+  // CSS `zoom` does not rescale viewport units (vh/vw/dvh) nor
   // window.innerHeight/innerWidth: they stay in unzoomed pixels. Divide by
   // the current zoom so both vars always equal the *visual* viewport and
   // full-screen shells keep filling exactly one screen at any zoom level.
   const width = Math.max(1, Math.round(layoutWidth / windowScale));
   const keyboardHeight = Math.max(0, Math.round(keyboardRaw / windowScale));
-  // The app shell REDIMENSIONS itself above an overlaid keyboard
+  // The app shell resizes itself above an overlaid keyboard
   // (layout - keyboard = the actually visible strip), emulating adjustResize
   // where the platform refuses to do it. In-flow content (feed, composer,
   // sidebar) follows automatically since every shell height derives from
@@ -127,32 +115,26 @@ function syncViewportHeight() {
   root.style.setProperty("--keyboard-height", `${keyboardHeight}px`);
   // >4px filters out rounding noise / URL-bar transitions: only a real
   // keyboard counts as "open" (drives composer padding + feed pinning).
-  root.classList.toggle("is-keyboard-open", keyboardHeight > 4);
+  const open = keyboardHeight > 4;
+  if (root.classList.toggle("is-keyboard-open", open) && height !== revealedAt) requestAnimationFrame(revealField);
+  revealedAt = open ? height : 0;
 }
 
 const WEB_DESKTOP_QUERY = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
 function syncPlatformChromeOffset() {
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  const isTauri = "__TAURI_INTERNALS__" in window || "__TAURI__" in window;
-  document.documentElement.classList.toggle("is-android-runtime", isAndroid && isTauri);
   // The desktop title bar sits at --z-window-chrome, above every overlay, and
   // the ones teleported to `body` start at y=0: without this offset their top
   // controls end up underneath it. Same conditions InboxView uses to show it.
   // Re-evaluated on resize/media change so a window enlarged after a narrow
   // start still gets the offset (and vice versa).
   const isWebDesktop = window.matchMedia(WEB_DESKTOP_QUERY).matches;
-  const hasTitlebar = (isTauri && !isAndroid) || isWebDesktop;
-  document.documentElement.style.setProperty("--app-chrome-top", hasTitlebar ? "30px" : "0px");
+  document.documentElement.style.setProperty("--app-chrome-top", isWebDesktop ? "30px" : "0px");
 }
 
 function watchPlatformChromeOffset() {
   syncPlatformChromeOffset();
   window.addEventListener("resize", syncPlatformChromeOffset, { passive: true });
-  try {
-    window.matchMedia(WEB_DESKTOP_QUERY).addEventListener?.("change", syncPlatformChromeOffset);
-  } catch {
-    /* MediaQueryList events unavailable */
-  }
+  window.matchMedia(WEB_DESKTOP_QUERY).addEventListener?.("change", syncPlatformChromeOffset);
 }
 
 function preventMobileZoom() {
@@ -165,9 +147,7 @@ function preventMobileZoom() {
 
   // Two-finger touches must always be blocked (gesturestart above is
   // WebKit-only — Chromium never fires it): the WebView's native page
-  // pinch-zoom is what leaves the client in a broken scale. The Tor map
-  // (Leaflet) is NOT exempted — it zooms through its own touch handlers
-  // (touch-action: none), which keep working behind preventDefault.
+  // pinch-zoom is what leaves the client in a broken scale.
   document.addEventListener(
     "touchmove",
     (e: TouchEvent) => {
@@ -185,8 +165,8 @@ function preventMobileZoom() {
       const now = Date.now();
       if (now - lastTouchEnd <= 300) {
         const target = e.target as HTMLElement | null;
-        // Double-tap zoom stays allowed on the Leaflet map (double-tap zoom).
-        if (target && !target.closest("input, textarea, [contenteditable='true'], .leaflet-container")) {
+        // A double tap in a text field still selects a word.
+        if (target && !target.closest("input, textarea, [contenteditable='true']")) {
           e.preventDefault();
         }
       }
@@ -198,12 +178,11 @@ function preventMobileZoom() {
 
 // Browser-like window zoom (Ctrl/Cmd + +, -, 0, wheel/pinch).
 //
-// NOTE: this intentionally uses the CSS `zoom` property — NOT
-// `transform: scale()`. `transform: scale()` on <html> does not reflow layout:
+// This uses the CSS `zoom` property, not `transform: scale()`. `transform: scale()` on <html> does not reflow layout:
 // it leaves a blank area, breaks `position: fixed` descendants (dialogs,
 // settings, titlebar) and requires closing the app to reset. `zoom` reflows
 // like a real browser zoom, so <body> resizes and fixed overlays stay correct.
-const ZOOM_STORAGE_KEY = "lqxp:window-zoom";
+const ZOOM_STORAGE_KEY = "qxchat2:window-zoom";
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 2;
 const ZOOM_STEP = 0.1;
@@ -231,9 +210,6 @@ function applyWindowZoom(scale: number) {
   }
   windowScale = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(scale * 100) / 100));
   const root = document.documentElement;
-  // Clear any legacy transform-based zoom left by older builds.
-  if (root.style.transform) root.style.transform = "";
-  if (root.style.transformOrigin) root.style.transformOrigin = "";
   // `zoom` reflows layout (no blank areas, fixed modals keep working).
   (root.style as CSSStyleDeclaration & { zoom?: string }).zoom =
     windowScale === 1 ? "" : String(windowScale);
@@ -246,12 +222,8 @@ function applyWindowZoom(scale: number) {
   // vars so heights (and fullscreen widths) track the new visual viewport.
   syncViewportHeight();
   // CSS `zoom` reflows without firing `resize`: tell positioned overlays to
-  // recompute their placement (SelectMenu re-places, context menus reopen).
-  try {
-    window.dispatchEvent(new CustomEvent(WINDOW_ZOOM_EVENT, { detail: { scale: windowScale } }));
-  } catch {
-    /* DOM unavailable (SSR/tests) */
-  }
+  // recompute their placement.
+  window.dispatchEvent(new CustomEvent(WINDOW_ZOOM_EVENT, { detail: { scale: windowScale } }));
 }
 
 function zoomIn() {
@@ -266,7 +238,7 @@ function zoomReset() {
   applyWindowZoom(1);
 }
 
-function handleGlobalKeyDown(e: KeyboardEvent) {
+function zoomOnShortcut(e: KeyboardEvent) {
   if (!isWindowZoomEnabled()) return;
   const mod = e.ctrlKey || e.metaKey;
   if (!mod) return;
@@ -286,7 +258,7 @@ function handleGlobalKeyDown(e: KeyboardEvent) {
   }
 }
 
-function handleGlobalWheel(e: WheelEvent) {
+function zoomOnWheel(e: WheelEvent) {
   if (!isWindowZoomEnabled()) return;
   if (!(e.ctrlKey || e.metaKey)) return;
   // Ctrl/Cmd+wheel (touchpad pinch included) drives our own zoom, like a
@@ -344,22 +316,20 @@ function setupScrollLockdown() {
       // one late pass catches the settled size.
       setTimeout(syncViewportHeight, 800);
       if (isEditableTarget(event.target)) {
-        // Once the keyboard has (mostly) opened, pin the feed to the bottom
-        // so the latest messages + composer stay visible above it, and bring
-        // the focused field itself into view: on login/onboarding/settings
-        // screens there is no feed, and the shell shrink alone does not
-        // scroll a field that sits low in a scrollable container.
+        // Once the keyboard has (mostly) opened, a feed that was at its end
+        // goes back to it, so the latest messages stay visible above the
+        // composer. One that was elsewhere (unread divider, older messages)
+        // or has moved since keeps its place. Then bring the focused field
+        // itself into view: on login/onboarding/settings screens there is no
+        // feed, and the shell shrink alone does not scroll a field that sits
+        // low in a scrollable container.
+        const feed = document.querySelector(".feed");
+        const top = feed?.scrollTop;
+        const atEnd = !!feed && feed.scrollHeight - feed.scrollTop - feed.clientHeight <= 48;
         setTimeout(() => {
-          const feed = document.querySelector(".feed");
-          if (feed) feed.scrollTop = feed.scrollHeight;
-          try {
-            const el = document.activeElement as HTMLElement | null;
-            if (el && isEditableTarget(el)) {
-              el.scrollIntoView({ block: "nearest" });
-            }
-          } catch {
-            /* scrollIntoView unavailable */
-          }
+          if (feed && atEnd && feed.scrollTop === top) feed.scrollTop = feed.scrollHeight;
+          const el = document.activeElement;
+          if (el instanceof HTMLElement && isEditableTarget(el)) el.scrollIntoView({ block: "nearest" });
         }, 350);
         return;
       }
@@ -379,12 +349,12 @@ function setupScrollLockdown() {
   );
   window.addEventListener("orientationchange", scheduleReset, { passive: true });
 
-  // NOTE: do NOT force `overlaysContent = true` here. Opting into the
+  // Do not force `overlaysContent = true` here. Opting into the
   // overlay disables the native resize path (Android `adjustResize` +
   // `interactive-widget=resizes-content`) that the app shell follows through
   // `--app-viewport-height`, and leaves every platform fully dependent on the
   // measured `--keyboard-height` fallback. On WebViews where neither the
-  // visual viewport nor boundingRect moves, that means no shrink AND no lift:
+  // visual viewport nor boundingRect moves, that means no shrink and no lift:
   // the field ends up buried under the keyboard with no recovery. Let each
   // platform do its native thing instead — resizes-content browsers shrink
   // the layout (the shell follows), genuine overlay platforms (iOS Safari,
@@ -392,69 +362,34 @@ function setupScrollLockdown() {
   // `--keyboard-inset`. `geometrychange` still fires per animation frame
   // while the keyboard opens/closes, even when neither window.resize nor
   // visualViewport.resize fires (Samsung Internet, some WebViews).
-  try {
-    const vk = readVirtualKeyboard();
-    if (vk) {
-      vk.addEventListener?.("geometrychange", scheduleSync);
-    }
-  } catch {
-    /* VirtualKeyboard API unavailable */
-  }
+  readVirtualKeyboard()?.addEventListener?.("geometrychange", scheduleSync);
 
   // Remote-diagnosis helper (adb/devtools console): __lqxpKbDebug() shows why
   // the app shell does or does not shrink above the keyboard.
-  try {
-    (window as unknown as { __lqxpKbDebug?: () => unknown }).__lqxpKbDebug = () => {
-      const viewport = window.visualViewport;
-      return {
-        layoutH: window.innerHeight,
-        layoutW: window.innerWidth,
-        visualH: viewport?.height ?? null,
-        visualW: viewport?.width ?? null,
-        offsetTop: viewport?.offsetTop ?? null,
-        scale: viewport?.scale ?? null,
-        vkHeight: readVirtualKeyboardHeight(),
-        nativeKbCss: readNativeKeyboardHeight(),
-        shellVar: getComputedStyle(document.documentElement).getPropertyValue("--app-viewport-height").trim(),
-        keyboardVar: getComputedStyle(document.documentElement).getPropertyValue("--keyboard-height").trim(),
-        keyboardOpen: document.documentElement.classList.contains("is-keyboard-open"),
-        vkOverlay: (() => {
-          try {
-            return (readVirtualKeyboard() as { overlaysContent?: unknown } | undefined)?.overlaysContent ?? null;
-          } catch {
-            return null;
-          }
-        })(),
-      };
+  Reflect.set(window, "__lqxpKbDebug", () => {
+    const viewport = window.visualViewport;
+    return {
+      layoutH: window.innerHeight,
+      layoutW: window.innerWidth,
+      visualH: viewport?.height ?? null,
+      visualW: viewport?.width ?? null,
+      offsetTop: viewport?.offsetTop ?? null,
+      scale: viewport?.scale ?? null,
+      vkHeight: readVirtualKeyboardHeight(),
+      shellVar: getComputedStyle(document.documentElement).getPropertyValue("--app-viewport-height").trim(),
+      keyboardVar: getComputedStyle(document.documentElement).getPropertyValue("--keyboard-height").trim(),
+      keyboardOpen: document.documentElement.classList.contains("is-keyboard-open"),
+      vkOverlay: readVirtualKeyboard()?.overlaysContent ?? null,
     };
-  } catch {
-    /* debug helper unavailable */
-  }
-
-  // Called by the native keyboard bridge (index.html __lqxpSetKeyboardInset)
-  // right after it stores the IME height: Tauri Android edge-to-edge fires
-  // neither window.resize nor visualViewport events for the keyboard, so
-  // without this explicit kick the shell would never shrink.
-  try {
-    (window as unknown as { __lqxpSyncViewport?: () => void }).__lqxpSyncViewport = () => {
-      syncViewportHeight();
-    };
-  } catch {
-    /* sync hook unavailable */
-  }
+  });
 
   // Display-scale bridge for Settings (UI section): preset buttons call
   // __lqxpSetZoom(pct/100) instead of reaching into module state. No-ops on
   // touch runtimes where applyWindowZoom() intentionally stays at 1.
-  try {
-    const w = window as unknown as { __lqxpSetZoom?: (scale: number) => void };
-    w.__lqxpSetZoom = (scale: number) => {
-      if (typeof scale !== "number" || !Number.isFinite(scale)) return;
-      applyWindowZoom(scale);
-    };
-  } catch {
-    /* zoom hook unavailable */
-  }
+  Reflect.set(window, "__lqxpSetZoom", (scale: unknown) => {
+    if (typeof scale !== "number" || !Number.isFinite(scale)) return;
+    applyWindowZoom(scale);
+  });
 }
 
 // applyWindowZoom() also syncs the zoom-compensated viewport vars, so it
@@ -463,8 +398,8 @@ applyWindowZoom(readStoredZoom());
 watchPlatformChromeOffset();
 preventMobileZoom();
 setupScrollLockdown();
-window.addEventListener("keydown", handleGlobalKeyDown, { capture: true });
-window.addEventListener("wheel", handleGlobalWheel, { passive: false, capture: true });
+window.addEventListener("keydown", zoomOnShortcut, { capture: true });
+window.addEventListener("wheel", zoomOnWheel, { passive: false, capture: true });
 
 /**
  * A file dropped outside a drop zone must not take the window with it.
@@ -489,20 +424,50 @@ window.addEventListener("contextmenu", (event) => {
   event.preventDefault();
 });
 
-initializeRuntimeConfig()
-  .catch(() => {
-    /* Keep the bundled runtime config when the server runtime cannot be fetched. */
+// Leaving the page (reload, navigation) cancels the runtime-config fetch: that
+// is not a configuration failure. If the document comes back from the
+// back/forward cache, the failure is reported then.
+let leavingPage = false;
+window.addEventListener("pagehide", () => {
+  leavingPage = true;
+});
+window.addEventListener("pageshow", () => {
+  leavingPage = false;
+});
+
+function reportRuntimeConfigError(message: string) {
+  console.error("[runtime-config]", message);
+  showRuntimeConfigError(message);
+}
+
+Promise.all([initializeRuntimeConfig(), loadStartLocale()])
+  .catch((error: unknown) => {
+    // Keep the safe defaults; the notice below tells the user.
+    runtimeConfigStatus.error ||= error instanceof Error ? error.message : "unexpected error";
   })
   .finally(() => {
+    // Where the configuration came from (local or defaults):
+    // observable by end-to-end tests and support, carries no configuration value.
+    document.documentElement.dataset.runtimeConfig = runtimeConfigStatus.error ? "defaults" : runtimeConfigStatus.source;
+    const configError = runtimeConfigStatus.error;
+    if (configError && leavingPage) window.addEventListener("pageshow", () => reportRuntimeConfigError(configError), { once: true });
+    else if (configError) reportRuntimeConfigError(configError);
     installBrokenImageWatch();
-    installCustomTheme();
-    createApp(App).use(router as Plugin).directive("sheet-dismiss", sheetDismiss).mount("#app");
+    installTheme();
+    createApp(App).use(router).directive("sheet-dismiss", sheetDismiss).directive("safe-html", vSafeHtml).mount("#app");
+    startEmojiAnimations();
     const splash = document.getElementById("splash");
     if (splash) {
-      // Laisse un tick pour que Vue finisse le premier rendu
+      // One frame for Vue to finish the first render.
       requestAnimationFrame(() => {
         splash.classList.add("is-hidden");
-        splash.addEventListener("transitionend", () => splash.remove(), { once: true });
+        // No transition under reduced motion: then it goes at once.
+        void Promise.allSettled(splash.getAnimations().map((a) => a.finished)).then(() => splash.remove());
       });
     }
   });
+
+// Who walks with Tab sees where the focus is on the fields drawn without a ring
+// (composer, arrival); a finger or a mouse does not (the approved pictures).
+window.addEventListener("keydown", (event: KeyboardEvent) => event.key === "Tab" && (document.documentElement.dataset["keys"] = ""), true);
+window.addEventListener("pointerdown", () => delete document.documentElement.dataset["keys"], true);

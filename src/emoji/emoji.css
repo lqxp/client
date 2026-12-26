@@ -1,0 +1,30 @@
+@import "./emoji-font.css";
+
+/*
+ * An emoji keeps its glyph as text (copy, search, screen readers); the
+ * animation is drawn over it on a canvas and the glyph turns transparent
+ * once the first frame is ready. The box is fixed so nothing moves then.
+ */
+@layer components {
+  .emoji {
+    position: relative;
+    font-family: var(--font-emoji);
+    display: inline-block;
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    text-align: center;
+    vertical-align: -0.25em;
+    /* Taller than its line otherwise: a sentence with one would push the next line down. */
+    margin-block: calc(-0.1 * 1em);
+  }
+
+  .emoji.is-animated {
+    color: transparent;
+  }
+
+  .emoji__frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}

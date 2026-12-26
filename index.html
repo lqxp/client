@@ -4,65 +4,12 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#2090ea" />
     <meta name="color-scheme" content="dark light" />
 
     <title>QxChat</title>
-    <script>
-      // Android edge-to-edge: the WebView draws behind the status bar / camera
-      // cutout, but Android's WebView never exposes those as CSS
-      // env(safe-area-inset-*). MainActivity forwards the real insets here as
-      // *physical* pixels. We take the max with a probed env() value and set
-      // the final --app-safe-top / --app-safe-bottom inline, so no platform
-      // depends on max()/env() resolving inside a custom property.
-      (function () {
-        function readEnvInset(paddingProperty) {
-          if (!document.body) return 0;
-          var probe = document.createElement("div");
-          probe.style.cssText =
-            "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:0;" +
-            paddingProperty + ":env(safe-area-inset-" +
-            (paddingProperty === "padding-top" ? "top" : "bottom") + ");";
-          document.body.appendChild(probe);
-          var value = parseFloat(getComputedStyle(probe)[paddingProperty]) || 0;
-          probe.remove();
-          return value;
-        }
-        window.__lqxpSetSystemInsets = function (top, bottom) {
-          var dpr = window.devicePixelRatio || 1;
-          var t = Math.max(0, Math.round((Number(top) || 0) / dpr));
-          var b = Math.max(0, Math.round((Number(bottom) || 0) / dpr));
-          if (!document.body) return;
-          var root = document.documentElement;
-          if (!root) return;
-          root.style.setProperty(
-            "--app-safe-top",
-            Math.max(t, readEnvInset("padding-top")) + "px"
-          );
-          root.style.setProperty(
-            "--app-safe-bottom",
-            Math.max(b, readEnvInset("padding-bottom")) + "px"
-          );
-        };
-        // Native keyboard height (Tauri Android edge-to-edge: adjustResize is
-        // ignored there, so the WebView never shrinks on its own). Physical
-        // px from MainActivity's IME inset; main.ts converts with the live
-        // devicePixelRatio and re-syncs the viewport vars immediately, since
-        // WebViews in this mode may fire neither window.resize nor
-        // visualViewport events when the keyboard opens/closes.
-        window.__lqxpNativeKeyboardPx = 0;
-        window.__lqxpSetKeyboardInset = function (imeBottom) {
-          var raw = Number(imeBottom) || 0;
-          if (!isFinite(raw)) raw = 0;
-          window.__lqxpNativeKeyboardPx = Math.max(0, Math.round(raw));
-          try {
-            if (window.__lqxpSyncViewport) window.__lqxpSyncViewport();
-          } catch (e) { /* sync unavailable (pre-hydration) */ }
-        };
-      })();
-    </script>
     <meta
       name="description"
       content="A realtime messenger for QxProtocol rooms with chat, voice, reactions, link previews, and local backups."
@@ -102,99 +49,14 @@
       name="twitter:image:alt"
       content="QxProtocol Messenger social card showing realtime secure rooms."
     />
-    <script src="%BASE_URL%runtime-config.js"></script>
 
-    <style>
-      #splash {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #1b1b1d;
-        transition: opacity 300ms ease, visibility 300ms ease;
-      }
-      #splash.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-      .splash__card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-        user-select: none;
-      }
-      .splash__logo {
-        width: 80px;
-        height: 80px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .splash__logo img,
-      .splash__logo svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-        object-fit: contain;
-      }
-      .splash__ring {
-        animation: splash-ring 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        transform-origin: center;
-      }
-      @keyframes splash-ring {
-        0%   { stroke-dashoffset: 138; transform: rotate(-90deg); }
-        50%  { stroke-dashoffset: 0;   transform: rotate(90deg);  }
-        100% { stroke-dashoffset: 138; transform: rotate(270deg); }
-      }
-      .splash__name {
-        margin: 0;
-        color: #f4f4f5;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-      }
-      .splash__dots {
-        display: flex;
-        gap: 7px;
-      }
-      .splash__dots span {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #2090ea;
-        opacity: 0.3;
-        animation: splash-dot 1.2s ease-in-out infinite;
-      }
-      .splash__dots span:nth-child(2) { animation-delay: 0.2s; }
-      .splash__dots span:nth-child(3) { animation-delay: 0.4s; }
-      @keyframes splash-dot {
-        0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
-        40%            { opacity: 1;   transform: scale(1.2);  }
-      }
-      @media (max-width: 480px) {
-        .splash__logo { width: 64px; height: 64px; }
-        .splash__name { font-size: 19px; }
-      }
-    </style>
+    <link rel="stylesheet" href="/src/bootstrap/splash.css" />
   </head>
   <body>
     <div id="app"></div>
 
     <div id="splash" role="status" aria-label="Loading QxChat">
-      <div class="splash__card">
-        <div class="splash__logo" aria-hidden="true">
-          <img src="/favicon.svg" alt="" />
-        </div>
-        <p class="splash__name">QxChat</p>
-        <div class="splash__dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
+      <img class="splash__cube" src="/cube.svg" alt="" />
     </div>
 
     <script type="module" src="/src/main.js"></script>

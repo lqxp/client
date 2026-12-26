@@ -1,0 +1,3 @@
+/* Layer order is fixed by the first statement the page sees; lazy chunks
+   cannot reorder it. Rules outside a layer would beat all of them. */
+@layer tokens, base, primitives, components, overrides;

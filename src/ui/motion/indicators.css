@@ -1,0 +1,101 @@
+/*
+ * Motion of the progress and loading indicators, imported by those two
+ * components only (with indicators.generated.css), so a screen without one
+ * carries none of it. The loops are the only keyframe animations of the
+ * primitives; a value change of a determinate indicator is a transition and
+ * turns back from where it is.
+ */
+@layer primitives {
+  /* Progress moving to a new value: no overshoot, a bar must never pass its value. */
+  .motion-progress {
+    transition:
+      clip-path var(--m-standard-default-spatial-duration) var(--m-standard-default-spatial),
+      stroke-dasharray var(--m-standard-default-spatial-duration) var(--m-standard-default-spatial);
+  }
+
+  /* A wave travels one wavelength (--m-wave-length, set by the indicator) per period. */
+  .motion-wave {
+    animation: motion-wave var(--m-wave) linear infinite;
+  }
+
+  @keyframes motion-wave {
+    to { translate: calc(-1 * var(--m-wave-length)) 0; }
+  }
+
+  .motion-linear-first {
+    animation: motion-linear-first var(--m-linear-cycle) linear infinite;
+  }
+
+  .motion-linear-second {
+    animation: motion-linear-second var(--m-linear-cycle) linear infinite;
+  }
+
+  /*
+   * The indeterminate circle: the arc grows while it turns, then its tail
+   * catches up; three turns per cycle bring it back where it started.
+   */
+  .motion-circular {
+    animation: motion-circular var(--m-circular-cycle) var(--easing-standard) infinite;
+  }
+
+  @keyframes motion-circular {
+    0% { rotate: 0deg; stroke-dasharray: var(--m-circular-arc-min) 100; }
+    50% { rotate: calc(var(--m-circular-turns) / 3); stroke-dasharray: var(--m-circular-arc-max) 100; }
+    100% { rotate: var(--m-circular-turns); stroke-dasharray: var(--m-circular-arc-min) 100; }
+  }
+
+  /* Loading indicator: a steady turn around the shape's own morph and quarter turns. */
+  .motion-loading {
+    animation: motion-loading var(--m-loading-turn) linear infinite;
+  }
+
+  @keyframes motion-loading {
+    to { rotate: 1turn; }
+  }
+
+  .motion-loading-morph {
+    animation: motion-loading-morph var(--m-loading-cycle) infinite;
+  }
+
+  /* An incoming call: two pulses, then rest, as a phone vibrates. */
+  .motion-beat {
+    animation: motion-beat var(--m-beat) infinite;
+  }
+
+  .motion-beat-far {
+    animation: motion-beat-far var(--m-beat) infinite;
+  }
+
+  @keyframes motion-beat {
+    0%, 21%, 43%, 100% { scale: 1; }
+    11%, 32% { scale: 1.04; }
+  }
+
+  @keyframes motion-beat-far {
+    0%, 43%, 100% { scale: 1; opacity: 0; }
+    11%, 32% { scale: 1.08; opacity: 1; }
+    21% { scale: 1.02; opacity: 1; }
+  }
+
+  /* Off screen (useOnScreen): the loop holds where it is. */
+  [data-offscreen] * {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-progress {
+      transition: none;
+    }
+
+    .motion-wave,
+    .motion-linear-first,
+    .motion-linear-second,
+    .motion-circular,
+    .motion-loading,
+    .motion-loading-morph,
+    .motion-beat,
+    .motion-beat-far {
+      animation: none;
+    }
+  }
+}

@@ -1,7 +1,7 @@
+import { asText } from "@/utils/text";
 // QxChat-native rich activity ("Playing Baldur's Gate 3") rendered
 // Discord-style on profile cards. Broadcast inside the user profile (same
-// visibility as the custom status); detection runs on desktop via the Tauri
-// `activity` plugin, calls override it everywhere.
+// visibility as the custom status); calls set it.
 
 export type ActivityKind = "game" | "app" | "media" | "call";
 
@@ -33,14 +33,12 @@ export function normalizeActivity(value: unknown): UserActivity | null {
   if (typeof value !== "object") return null;
   const src = value as Record<string, unknown>;
   if (!isKind(src.kind)) return null;
-  const name = String(src.name ?? "").trim().slice(0, 64);
+  const name = asText(src.name).trim().slice(0, 64);
   if (!name) return null;
-  const details = String(src.details ?? "").trim().slice(0, 64);
-  const state = String(src.state ?? "").trim().slice(0, 64);
-  // The server serializes snake_case; accept both casings.
-  const rawStarted = src.startedAt ?? src.started_at ?? 0;
-  const startedAt = Number(rawStarted);
-  const appId = String(src.appId ?? src.app_id ?? "").trim().slice(0, 64);
+  const details = asText(src.details).trim().slice(0, 64);
+  const state = asText(src.state).trim().slice(0, 64);
+  const startedAt = Number(src.startedAt ?? 0);
+  const appId = asText(src.appId).trim().slice(0, 64);
   const out: UserActivity = { kind: src.kind, name };
   if (details) out.details = details;
   if (state) out.state = state;
@@ -48,8 +46,8 @@ export function normalizeActivity(value: unknown): UserActivity | null {
   if (appId) out.appId = appId;
   const rawAssets = (src.assets ?? null) as Record<string, unknown> | null;
   if (rawAssets && typeof rawAssets === "object") {
-    const large = String(rawAssets.large ?? "").trim().slice(0, 512);
-    const small = String(rawAssets.small ?? "").trim().slice(0, 512);
+    const large = asText(rawAssets.large).trim().slice(0, 512);
+    const small = asText(rawAssets.small).trim().slice(0, 512);
     if (large || small) out.assets = { ...(large ? { large } : {}), ...(small ? { small } : {}) };
   }
   return out;
@@ -75,7 +73,7 @@ export function sameActivity(a: UserActivity | null, b: UserActivity | null): bo
  * Anything else → `null` (never fetchable, never proxied).
  */
 export function resolveActivityAssetUrl(value: unknown, appId?: string): string | null {
-  const ref = String(value ?? "").trim();
+  const ref = asText(value).trim();
   if (!ref || ref.length > 512) return null;
   if (/^https:\/\//i.test(ref)) return ref;
   if (ref.startsWith("mp:")) {

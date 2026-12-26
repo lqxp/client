@@ -1,0 +1,17 @@
+/*
+ * Noto Color Emoji (COLRv1, OFL 1.1), emoji code points only. This
+ * one file is fetched at the start-up idle time of src/emoji/animate.ts,
+ * whatever is on screen, so its fetch says nothing about a message.
+ */
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("@emoji-font/noto-color-emoji.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+00A9, U+00AE, U+200D, U+203C, U+2049, U+20E3, U+2122, U+2139, U+2194-21AA, U+231A-23FF, U+24C2, U+25AA-25FE, U+2600-27BF, U+2934-2935, U+2B05-2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+1F000-1FAFF, U+E0020-E007F;
+}
+
+@layer tokens {
+  :root {
+    --font-emoji: "Noto Color Emoji", var(--font);
+  }
+}

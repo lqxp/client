@@ -1,0 +1,847 @@
+/* The call (call-design): in progress, over, ringing, before it leaves, and its layer when docked. */
+@layer components {
+  /* A manual popover: the top layer puts it above everything without a z-index. */
+  .call-room {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template: "top" auto "line" auto "field" minmax(0, 1fr) "bar" auto / minmax(0, 1fr);
+    box-sizing: border-box;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow: hidden;
+    border: 0;
+    font-family: var(--font);
+    --_icon: 24px;
+    --_fg: var(--_ink);
+  }
+
+  .call-room:not(:popover-open) {
+    display: none;
+  }
+
+  /* Holds the call's sheets; takes no room of its own. */
+  .call-room__sheets {
+    display: contents;
+  }
+
+  .call-room .m3-icon-button--standard {
+    --_fg: currentcolor;
+    color: inherit;
+  }
+
+  .call-room__top {
+    display: flex;
+    grid-area: top;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    min-block-size: calc(64 * var(--u));
+    padding: calc(4 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+  }
+
+  .call-room__heading {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .call-room__title,
+  .call-room__sub {
+    margin: 0;
+    line-height: var(--sheet-line-tight);
+  }
+
+  .call-room__title {
+    font-size: calc(19 * var(--t));
+    font-weight: var(--sheet-bold);
+  }
+
+  .call-room__sub {
+    color: var(--_quiet);
+    font-size: calc(14 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--place-label);
+    line-height: var(--sheet-line);
+  }
+
+  .call-room__trust {
+    display: grid;
+    border-radius: 50%;
+  }
+
+  .call-room__trust.is-changed {
+    background-color: var(--c-warning);
+    color: var(--c-on-warning);
+  }
+
+  /* One line that says what is wrong, only when something is. */
+  .call-line {
+    position: relative;
+    display: flex;
+    grid-area: line;
+    align-items: center;
+    justify-self: center;
+    gap: calc(14 * var(--u));
+    box-sizing: border-box;
+    inline-size: calc(100% - 28 * var(--u));
+    max-inline-size: calc(640 * var(--u));
+    min-block-size: 52px;
+    margin: calc(4 * var(--u)) 0;
+    padding: calc(10 * var(--u)) calc(18 * var(--u));
+    border: 0;
+    border-radius: calc(24 * var(--u));
+    background-color: var(--_strong);
+    color: var(--_ink);
+    font-family: inherit;
+    font-size: calc(15 * var(--t));
+    font-weight: var(--sheet-firm);
+    line-height: var(--sheet-line);
+    text-align: start;
+  }
+
+  .call-line > span:not(.m3-state) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .call-line.is-key,
+  .call-line.is-refused,
+  .call-line.is-problem {
+    background-color: var(--c-warning);
+    color: var(--c-on-warning);
+  }
+
+  /* The faces: each is placed by its middle. */
+  .call-room__field {
+    position: relative;
+    display: grid;
+    grid-area: field;
+    min-block-size: 0;
+    padding: 0 calc(10 * var(--u));
+  }
+
+  .is-compact .call-room__field.is-one {
+    padding-block-start: calc(28 * var(--u));
+  }
+
+  .is-lying .call-room__field {
+    padding-inline-end: calc(76 * var(--u));
+  }
+
+  .call-room__field > .call-room__grid {
+    position: relative;
+    min-block-size: 0;
+  }
+
+  .call-room__field > .call-room__grid > * {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .call-room__rest {
+    display: grid;
+    place-items: center;
+    inline-size: var(--_d);
+    block-size: var(--_d);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--_strong);
+    color: var(--_ink);
+    font-family: inherit;
+    font-size: calc(var(--_d) * 0.3);
+    font-weight: var(--sheet-bold);
+  }
+
+  /* Before an answer, the name stands in the head: what happens is said in its place. */
+  .call-tile.is-waiting .call-tile__name {
+    visibility: hidden;
+  }
+
+  .call-room__field .call-room__wait {
+    inset-inline-start: 50%;
+    inline-size: max-content;
+    max-inline-size: 100%;
+  }
+
+  .call-room__wait,
+  .call-room__word {
+    margin: calc(22 * var(--u)) 0 0;
+    font-size: calc(20 * var(--t));
+    font-weight: var(--sheet-firm);
+    line-height: var(--sheet-line-tight);
+    text-align: center;
+  }
+
+  .call-room__alone {
+    place-self: center;
+    display: grid;
+    justify-items: center;
+  }
+
+  .call-room__alone .call-tile__name {
+    display: none;
+  }
+
+  /* Our own view: lower corner on a computer, upper one on a phone. */
+  .call-room__self {
+    grid-area: field / 1 / bar / 1;
+    place-self: end;
+    margin: 0 clamp(4px, 100vw - 340px, 20px) calc(16 * var(--u));
+    border-radius: calc(20 * var(--u));
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .call-room__self.is-dragging {
+    cursor: grabbing;
+  }
+
+  .call-room__self[data-self-corner^="top"],
+  .is-compact > .call-room__self,
+  .is-lying > .call-room__self {
+    align-self: start;
+    margin-block-start: calc(8 * var(--u));
+  }
+
+  .call-room__self[data-self-corner$="Start"],
+  .is-stage > .call-room__self {
+    justify-self: start;
+  }
+
+  .is-lying > .call-room__self {
+    margin-inline-end: calc(100 * var(--u));
+  }
+
+  /* The face stays at its edge, and as high, when the mute mark makes the name wider. */
+  .call-room__self .call-tile__face {
+    justify-self: end;
+  }
+
+  .call-room__self[data-self-corner$="Start"] .call-tile__face {
+    justify-self: start;
+  }
+
+  .call-room__self .call-tile__name {
+    min-block-size: var(--_icon);
+    margin-block-start: calc(4 * var(--u));
+    font-size: calc(13 * var(--t));
+    font-weight: var(--sheet-firm);
+  }
+
+  .call-room__self .is-camera .call-tile__face {
+    block-size: calc(var(--_d) * 1.32);
+    border-radius: calc(var(--_d) * 0.24);
+  }
+
+  /* Microphone and leave large, 16 apart; the 16 belong to the microphone. */
+  .call-room__bar {
+    display: flex;
+    grid-area: bar;
+    align-items: center;
+    justify-content: center;
+    gap: calc(12 * var(--u));
+    padding: calc(14 * var(--u)) calc(12 * var(--u)) calc(38 * var(--u));
+  }
+
+  .call-key {
+    position: relative;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: calc(16 * var(--u));
+    background-color: transparent;
+    color: var(--_ink);
+  }
+
+  .call-key.is-on {
+    background-color: var(--_strong);
+  }
+
+  .call-key.is-mic,
+  .call-key.is-leave {
+    --_icon: 28px;
+  }
+
+  .call-key.is-mic {
+    inline-size: 72px;
+    block-size: 64px;
+    margin-inline-end: calc(4 * var(--u));
+    border-radius: calc(20 * var(--u));
+    background-color: var(--_strong);
+  }
+
+  .call-key.is-mic::before {
+    content: "";
+    position: absolute;
+    inset: 0 -16px 0 0;
+  }
+
+  .call-key.is-mic.is-off {
+    border-radius: calc(32 * var(--u));
+    background-color: var(--_ink);
+    color: var(--_f);
+  }
+
+  .call-key.is-leave {
+    inline-size: 96px;
+    block-size: 64px;
+    border-radius: calc(32 * var(--u));
+    background-color: var(--c-error);
+    color: var(--c-on-error);
+  }
+
+  .is-lying > .call-room__bar {
+    grid-area: 1 / 1 / -1 / 1;
+    flex-direction: column;
+    place-self: center end;
+    padding: calc(8 * var(--u));
+  }
+
+  .is-lying .call-key.is-mic,
+  .is-lying .call-key.is-leave {
+    inline-size: 64px;
+  }
+
+  .is-lying .call-key.is-mic {
+    margin: 0;
+  }
+
+  .is-lying .is-mic::before {
+    inset: 0;
+  }
+
+  .is-lying > .call-room__top {
+    padding-inline-end: calc(88 * var(--u));
+  }
+
+  /* Somebody shares a screen: the stage, and the place of who shares runs into it. */
+  .call-stage {
+    display: grid;
+    grid-area: field / 1 / bar / 1;
+    grid-template: minmax(0, 1fr) / calc(190 * var(--u)) minmax(0, 1fr);
+    min-block-size: 0;
+    margin: calc(8 * var(--u)) calc(12 * var(--u)) calc(112 * var(--u)) 0;
+  }
+
+  .call-stage__screen {
+    grid-area: 1 / 2;
+    min-block-size: 0;
+    padding: calc(10 * var(--u));
+    border-radius: calc(28 * var(--u));
+    background-color: var(--_strong);
+  }
+
+  .call-stage__mine {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: calc(16 * var(--u));
+    block-size: 100%;
+    overflow: auto;
+    text-align: center;
+    --_icon: 44px;
+  }
+
+  .call-stage__word,
+  .call-stage__low {
+    margin: 0;
+  }
+
+  .call-stage__word {
+    font-size: calc(21 * var(--t));
+    font-weight: var(--sheet-bold);
+    line-height: var(--sheet-line-tight);
+  }
+
+  .call-stage__low {
+    color: var(--_quiet);
+    font-size: calc(15 * var(--t));
+  }
+
+  .call-stage__people {
+    display: flex;
+    grid-area: 1 / 1;
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+    padding-block: calc(40 * var(--u));
+    padding-inline-start: calc(12 * var(--u));
+    overflow: hidden auto;
+    scrollbar-width: none;
+  }
+
+  .call-stage__tab {
+    position: relative;
+    display: grid;
+    flex: none;
+    padding: calc(8 * var(--u));
+    border-radius: calc(20 * var(--u)) 0 0 calc(20 * var(--u));
+  }
+
+  .call-stage__shared {
+    background-color: var(--_strong);
+  }
+
+  .call-stage__shared .call-tile__name {
+    font-weight: var(--sheet-bold);
+  }
+
+  .call-stage__shared::before,
+  .call-stage__shared::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    inline-size: 12px;
+    block-size: 12px;
+  }
+
+  .call-stage__shared::before {
+    inset-block-end: 100%;
+    background: radial-gradient(circle at 0 0, transparent 12px, var(--_strong) 12.5px);
+  }
+
+  .call-stage__shared::after {
+    inset-block-start: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 12px, var(--_strong) 12.5px);
+  }
+
+  .is-compact .call-stage {
+    grid-area: field;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    margin: calc(8 * var(--u)) 0 0;
+  }
+
+  .is-compact .call-stage__screen {
+    grid-area: 1 / 1;
+    margin-inline: calc(10 * var(--u));
+  }
+
+  .is-compact .call-stage__people {
+    grid-area: 2 / 1;
+    flex-direction: row;
+    gap: 0;
+    padding: 0 calc(12 * var(--u));
+    overflow: auto hidden;
+  }
+
+  /* The first place stands clear of the stage's round corner. */
+  .is-compact .call-stage__shared:first-child {
+    margin-inline-start: calc(41 * var(--u));
+  }
+
+  .is-compact .call-stage__tab {
+    padding: calc(16 * var(--u)) calc(2 * var(--u)) calc(12 * var(--u));
+    min-inline-size: 78px;
+    justify-items: center;
+    border-radius: 0 0 calc(20 * var(--u)) calc(20 * var(--u));
+  }
+
+  .is-compact .call-stage__shared::before,
+  .is-compact .call-stage__shared::after {
+    inset: 0 auto auto;
+  }
+
+  .is-compact .call-stage__shared::before {
+    inset-inline-end: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 12px, var(--_strong) 12.5px);
+  }
+
+  .is-compact .call-stage__shared::after {
+    inset-inline-start: 100%;
+    background: radial-gradient(circle at 100% 100%, transparent 12px, var(--_strong) 12.5px);
+  }
+
+  /* Lying down, the shared screen takes everything but the buttons. */
+  .is-lying .call-stage {
+    grid-area: 1 / 1 / -1 / 1;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    margin: 0 calc(88 * var(--u)) 0 0;
+  }
+
+  .is-lying .call-stage__screen {
+    grid-area: 1 / 1;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .is-lying .call-stage__people,
+  .is-lying.is-stage > .call-room__self,
+  .is-lying.is-stage > .call-room__top {
+    display: none;
+  }
+
+  .is-lying .call-stage .call-screen {
+    border-radius: 0;
+  }
+
+  /* A button with its word: answer, decline, call again, stop the share. */
+  .call-act {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(10 * var(--u));
+    min-block-size: 60px;
+    padding: calc(8 * var(--u)) calc(22 * var(--u));
+    border: 0;
+    border-radius: calc(36 * var(--u));
+    background-color: var(--_strong);
+    color: var(--_ink);
+    font-family: inherit;
+    font-size: calc(17 * var(--t));
+    font-weight: var(--sheet-bold);
+    line-height: var(--sheet-line-tight);
+    --_icon: 26px;
+  }
+
+  .call-act.is-main {
+    background-color: var(--_ink);
+    color: var(--_f);
+  }
+
+  .call-act.is-no {
+    background-color: var(--c-error);
+    color: var(--c-on-error);
+  }
+
+  /* It is over: why, and at most two buttons. */
+  .call-end {
+    display: grid;
+    grid-area: 1 / 1 / -1 / 1;
+    grid-template-rows: minmax(0, 45fr) auto auto auto minmax(calc(16 * var(--u)), 55fr) auto;
+    justify-items: center;
+    padding: calc(24 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));
+    overflow: auto;
+    text-align: center;
+  }
+
+  .call-end__face {
+    grid-row: 2;
+    --_size: calc(150 * var(--u));
+    --_type: calc(54 * var(--u));
+  }
+
+  .call-end__why {
+    grid-row: 3;
+    max-inline-size: calc(560 * var(--u));
+    margin: calc(24 * var(--u)) 0 0;
+    font-size: calc(24 * var(--t));
+    font-weight: var(--sheet-bold);
+    line-height: var(--sheet-line-tight);
+    text-wrap: balance;
+  }
+
+  .call-end__time {
+    grid-row: 4;
+    margin: calc(6 * var(--u)) 0 0;
+    color: var(--_quiet);
+    font-size: calc(16 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--place-label);
+  }
+
+  .call-end__acts {
+    display: grid;
+    grid-row: 6;
+    gap: calc(12 * var(--u));
+    inline-size: 100%;
+    max-inline-size: calc(420 * var(--u));
+  }
+
+  /* Docked: a layer of the call's colour along the top edge; the app lies under it. */
+  .call-room.is-docked {
+    display: flex;
+    align-items: center;
+    inset: 0 0 auto;
+    min-block-size: calc(56 * var(--u));
+    padding: env(safe-area-inset-top) calc(12 * var(--u)) 0 0;
+    overflow: visible;
+  }
+
+  .call-room.is-docked::before,
+  .call-room.is-docked::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inline-size: 20px;
+    block-size: 20px;
+    pointer-events: none;
+  }
+
+  .call-room.is-docked::before {
+    inset-inline-start: 0;
+    background: radial-gradient(circle at 100% 100%, transparent 20px, var(--_f) 20.5px);
+  }
+
+  .call-room.is-docked::after {
+    inset-inline-end: 0;
+    background: radial-gradient(circle at 0 100%, transparent 20px, var(--_f) 20.5px);
+  }
+
+  .call-room__open {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(4 * var(--u)) calc(10 * var(--u));
+    min-inline-size: 0;
+    min-block-size: calc(56 * var(--u));
+    padding: calc(4 * var(--u)) calc(14 * var(--u));
+    border: 0;
+    border-radius: calc(16 * var(--u));
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    text-align: start;
+  }
+
+  .call-room__faces {
+    display: flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    font-size: calc(14 * var(--t));
+    font-weight: var(--sheet-firm);
+  }
+
+  .call-room__faces .avatar {
+    --_size: 30px;
+    --_type: calc(11 * var(--u));
+  }
+
+  .call-room__faces .avatar:first-child {
+    --_size: 36px;
+    --_type: calc(13 * var(--u));
+  }
+
+  .call-room__faces .is-speaking {
+    outline: 3px solid var(--status-free);
+    outline-offset: var(--u);
+  }
+
+  .is-lost .call-room__faces .avatar {
+    opacity: 0.4;
+    outline-color: transparent;
+  }
+
+  .call-room__names {
+    display: grid;
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+    font-size: calc(13 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--place-label);
+    line-height: var(--sheet-line-tight);
+  }
+
+  .call-room__names strong {
+    font-size: calc(15.5 * var(--t));
+    font-weight: var(--sheet-bold);
+  }
+
+  .is-docked .call-key.is-mic,
+  .is-docked .call-key.is-leave {
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: calc(16 * var(--u));
+    --_icon: 24px;
+  }
+
+  .is-docked .call-key.is-mic {
+    margin-inline-end: calc(16 * var(--u));
+  }
+
+  .is-docked .call-key.is-off,
+  .is-docked .call-key.is-leave {
+    border-radius: calc(24 * var(--u));
+  }
+
+  .is-docked .call-key.is-leave {
+    inline-size: 56px;
+  }
+
+  @media (width >= 600px) {
+    .call-room.is-docked,
+    .is-docked .call-room__open {
+      min-block-size: calc(48 * var(--u));
+    }
+
+    .is-docked .call-room__names {
+      display: flex;
+      align-items: baseline;
+      gap: calc(10 * var(--u));
+      font-size: calc(14.5 * var(--t));
+    }
+
+    .is-docked .call-key {
+      block-size: 40px;
+    }
+  }
+
+  /* An incoming call. On a phone it takes the screen. */
+  .call-incoming {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) auto auto auto;
+    justify-items: center;
+    box-sizing: border-box;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    margin: 0;
+    padding: calc(60 * var(--u)) calc(20 * var(--u)) 0;
+    overflow: hidden auto;
+    border: 0;
+    font-family: var(--font);
+    text-align: center;
+  }
+
+  .call-incoming__face {
+    position: relative;
+    align-self: center;
+    display: grid;
+    margin-block: calc(var(--_d) * 0.3);
+    --_d: max(72px, min(60vw, 36dvh, 100dvh - 30rem));
+  }
+
+  .call-incoming__face .avatar {
+    --_size: var(--_d);
+    --_type: calc(var(--_d) * 0.36);
+  }
+
+  .call-incoming__ring {
+    position: absolute;
+    inset: calc(var(--_d) * -0.1);
+    border: calc(var(--_d) * 0.055) solid var(--_ink);
+    border-radius: 50%;
+  }
+
+  .call-incoming__ring + .call-incoming__ring {
+    inset: calc(var(--_d) * -0.2);
+    border-width: calc(var(--_d) * 0.036);
+  }
+
+  .call-incoming__status {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: calc(28 * var(--t));
+    font-weight: var(--sheet-bold);
+    line-height: var(--sheet-line-tight);
+    text-wrap: balance;
+  }
+
+  .call-incoming__first {
+    max-inline-size: calc(560 * var(--u));
+    margin: calc(10 * var(--u)) 0 0;
+    color: var(--_quiet);
+    font-size: calc(14 * var(--t));
+    line-height: var(--sheet-line);
+  }
+
+  .call-incoming__actions {
+    position: sticky;
+    inset-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(12 * var(--u));
+    inline-size: 100%;
+    max-inline-size: calc(520 * var(--u));
+    margin-block-start: calc(12 * var(--u));
+    padding-block: calc(12 * var(--u)) calc(40 * var(--u));
+    background-color: var(--_f);
+  }
+
+  .call-incoming__actions .call-act {
+    flex: 1 1 9rem;
+    gap: calc(8 * var(--u));
+    min-inline-size: max-content;
+    min-block-size: 72px;
+    padding-inline: calc(8 * var(--u));
+  }
+
+  .call-incoming__actions .is-video {
+    flex-basis: 100%;
+    min-inline-size: 0;
+  }
+
+  /* On a computer it comes down from the top edge and pushes the page. */
+  @media (width >= 600px) and (height >= 420px) {
+    .call-incoming {
+      inset: 0 0 auto;
+      grid-template: "face words" auto "face first" auto "face acts" auto / auto minmax(0, 1fr);
+      align-content: center;
+      justify-items: start;
+      column-gap: calc(38 * var(--u));
+      min-block-size: calc(196 * var(--u));
+      padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u)) calc(48 * var(--u));
+      overflow: visible;
+      text-align: start;
+    }
+
+    .call-incoming__face {
+      grid-area: face;
+      margin: 0;
+      --_d: calc(118 * var(--u));
+    }
+
+    .call-incoming__status {
+      grid-area: words;
+    }
+
+    .call-incoming__first {
+      grid-area: first;
+    }
+
+    .call-incoming__actions {
+      grid-area: acts;
+      position: static;
+      max-inline-size: none;
+      margin-block-start: calc(16 * var(--u));
+      padding-block: 0;
+    }
+
+    .call-incoming__actions .call-act {
+      flex: 0 1 auto;
+      min-inline-size: calc(176 * var(--u));
+      min-block-size: 64px;
+      padding-inline: calc(22 * var(--u));
+    }
+
+    .call-incoming__actions .is-no {
+      order: 1;
+    }
+  }
+
+  @media (600px <= width < 840px) and (height >= 420px) {
+    .call-incoming__actions {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+
+    .call-incoming__face {
+      grid-row: 1 / 3;
+    }
+  }
+
+  /* A phone lying down: the face beside the words. */
+  @media (height < 420px) {
+    .call-incoming {
+      grid-template: "face words" 1fr "face first" auto "face acts" auto / minmax(0, 45%) minmax(0, 1fr);
+      padding: calc(24 * var(--u));
+    }
+
+    .call-incoming__face {
+      grid-area: face;
+      --_d: 50dvh;
+    }
+  }
+}

@@ -1,0 +1,148 @@
+/*
+ * A profile: the person on their banner, the description in plain text, then
+ * blocks. Shared by a contact's card (ProfileCard)
+ * and our own page (ProfileEditor, BannerSettings).
+ */
+@layer components {
+  .pf {
+    /* The colour its owner chose, else their avatar's, else the theme's. */
+    --_hue: var(--_accent, var(--_bg, var(--c-primary)));
+    --_soft: color-mix(in srgb, var(--_hue) 10%, var(--c-surface-container-high));
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-20);
+    min-inline-size: 0;
+    container-type: inline-size;
+    color: var(--c-on-surface);
+  }
+
+  /*
+   * The banner stands behind the person: sharp above, then it blurs and melts
+   * into the page. The only blur in the product (owner).
+   */
+  .pf .profile-card__banner {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    background-color: var(--_soft);
+    mask-image: linear-gradient(currentColor 45%, transparent 88%);
+  }
+
+  .pf .profile-card__banner > img {
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  .profile-card__banner > img + img {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    filter: blur(14px);
+    scale: 1.06;
+    mask-image: linear-gradient(transparent 30%, currentColor 62%);
+  }
+
+  .pf__top {
+    --_photo: clamp(104px, 27cqi, 176px);
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--s-12) var(--s-16);
+    /* Never past the room above the name: on a wide page the name stayed astride the banner's edge. */
+    margin-block-start: max(-18cqi - var(--s-20), -1 * var(--s-64) - var(--s-12));
+  }
+
+  .pf__photo {
+    position: relative;
+    display: grid;
+    flex: none;
+  }
+
+  .pf .pf__photo .avatar {
+    --_size: var(--_photo);
+    --_type: calc(var(--_size) * 0.36);
+
+    clip-path: var(--polygon-cookie-9);
+  }
+
+  /*
+   * Beside the photo, or under it when the text is too large to share the row.
+   * The name starts at a fixed height beside the photo, level with the banner's
+   * fade, and what follows grows downwards.
+   */
+  .pf__say {
+    display: flex;
+    flex: 1 1 11rem;
+    flex-direction: column;
+    align-items: flex-start;
+    min-inline-size: 0;
+    min-block-size: var(--_photo);
+  }
+
+  /* The room above the name, where the status tab comes out of the photo. */
+  .pf__lead {
+    color: var(--_hue);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-self: stretch;
+    min-block-size: calc(var(--s-64) + var(--s-8));
+  }
+
+  /* Under the photo there is nothing to start level with. */
+  @container (width < 18.5rem) {
+    .pf__say,
+    .pf__lead {
+      min-block-size: 0;
+    }
+  }
+
+  .pf .profile-card__name {
+    max-inline-size: 100%;
+    margin: 0;
+    font-family: var(--font);
+    font-size: max(var(--t-headline-small-size), calc(clamp(2.125rem, 11cqi, 4.5rem) * var(--_fit, 1)));
+    font-weight: var(--t-title-medium-weight-emphasized);
+    line-height: calc(1.15em);
+    letter-spacing: calc(-0.025em);
+  }
+
+  /* Tightening would pull joined scripts apart. */
+  .pf .profile-card__name :dir(rtl) {
+    letter-spacing: normal;
+  }
+
+  .pf__sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-8);
+    max-inline-size: 100%;
+    margin: var(--s-4) 0 0;
+    color: var(--c-on-surface-variant);
+    font: var(--t-body-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .pf__about {
+    margin: 0;
+    font: var(--t-body-large);
+    overflow-wrap: anywhere;
+  }
+
+  .pf__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-12);
+    min-block-size: var(--target-min);
+    margin: 0;
+    font: var(--t-body-large);
+    overflow-wrap: anywhere;
+    --_icon: var(--s-20);
+  }
+}

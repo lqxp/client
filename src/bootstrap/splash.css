@@ -1,0 +1,33 @@
+/* Splash screen shown until the app mounts. Vite puts this file first in the
+   bundle, so it also fixes the order of the cascade layers. */
+@layer tokens, base, primitives, components, overrides;
+
+@layer components {
+  [id="splash"] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-splash);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--c-surface);
+    transition: opacity var(--splash-fade) ease, visibility var(--splash-fade) ease;
+  }
+  [id="splash"].is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* The cube of CubeCanvas.vue before it can draw: the size and place of BusyCube.vue. */
+  .splash__cube {
+    width: min(var(--arrival-start), 80vw);
+    aspect-ratio: 1;
+  }
+  @media (min-width: 840px) {
+    .splash__cube { width: min(var(--arrival-start-wide), 70vh); }
+  }
+  /* The motion module is not loaded yet: the splash honours reduced motion itself. */
+  @media (prefers-reduced-motion: reduce) {
+    [id="splash"] { transition: none; }
+  }
+}

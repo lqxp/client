@@ -1,0 +1,160 @@
+/* The sheets of the sign-up. Critically damped springs: one curve (--m-default-effects), its time from the stiffness:
+   170 for a page, 120 for a page after the cube, 60 for a page that leaves for it. The page takes input from its first frame. */
+@layer components {
+  .pile {
+    --from-x: 0px;
+    --from-y: var(--app-viewport-height, 100dvh);
+    --pile-go: var(--sheet-next);
+  }
+
+  .pile__main {
+    transition: scale var(--m-fast-effects-duration) var(--m-fast-effects);
+  }
+
+  .pile__sheet,
+  .pile .big-field,
+  .pile__main {
+    transition-property: background-color, color, scale;
+    transition-duration: var(--m-fast-effects-duration);
+  }
+
+  .pile__main:active {
+    scale: 0.955;
+  }
+
+  [class*="pile-"][class*="-leave-active"] {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The root's own animation only lasts as long as the others: Vue reads its end. */
+    .pile-next-enter-active,
+    .pile-next-leave-active,
+    .pile-back-enter-active,
+    .pile-back-leave-active {
+      animation: pile-stay var(--pile-go);
+    }
+
+    .pile-next-enter-active,
+    .pile-return-enter-active {
+      overflow: clip;
+    }
+
+    .pile-next-leave-active,
+    .pile-back-leave-active,
+    .pile-away-leave-active {
+      overflow: hidden;
+    }
+
+    .pile-next-enter-active :is(.pile__sheet, .pile__way, .pile__picture) {
+      animation: pile-come var(--pile-go) var(--m-default-effects) backwards, pile-tint calc(var(--pile-go) / 3) linear;
+    }
+
+    .pile-next-enter-active :is(.pile__way, .pile__picture) {
+      animation-name: pile-come;
+    }
+
+    .pile-back-leave-active :is(.pile__sheet, .pile__way, .pile__picture) {
+      animation: pile-go var(--pile-go) var(--m-default-effects) forwards;
+    }
+
+    /* The sheets that stay are those of the page underneath, until the end. */
+    .pile-next-enter-active :is(.pile__rail, .pile__spine),
+    .pile-back-leave-active :is(.pile__rail, .pile__spine) {
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    .pile-next-enter-active .pile__spine > *,
+    .pile-back-enter-active :is(.pile__sheet, .pile__way) > * {
+      animation: pile-in calc(var(--pile-go) * 0.4) linear calc(var(--pile-go) * 0.45) backwards;
+    }
+
+    .pile-next-leave-active :is(.pile__sheet, .pile__way) > *,
+    .pile-back-leave-active .pile__spine > * {
+      animation: pile-in calc(var(--pile-go) * 0.45) linear reverse forwards;
+    }
+
+    .pile-back-leave-active,
+    .pile-away-leave-active {
+      z-index: 1;
+    }
+
+    .pile-away-leave-active {
+      animation: pile-go var(--sheet-away) var(--m-default-effects) forwards;
+    }
+
+    .pile-return-enter-active {
+      z-index: 1;
+      animation: pile-come var(--sheet-return) var(--m-default-effects) backwards;
+    }
+
+    .pile__way.is-new {
+      animation: pile-come var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) backwards;
+    }
+
+    .pile__picture img {
+      animation: pile-open var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) backwards;
+    }
+  }
+
+  /* stylelint-disable-next-line qxp/media-width -- 900 x 560 */
+  @media (min-width: 900px) and (min-height: 560px) {
+    .pile {
+      --from-x: 100vw;
+      --from-y: 0px;
+    }
+
+    .pile__main:active {
+      scale: 0.97;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pile-next-enter-active,
+    .pile-back-enter-active,
+    .pile-return-enter-active {
+      z-index: 1;
+      animation: pile-in var(--page-fade) linear;
+    }
+
+    .pile-next-leave-active,
+    .pile-back-leave-active,
+    .pile-away-leave-active {
+      animation: pile-stay var(--page-fade);
+    }
+
+    .pile__main:active {
+      scale: none;
+    }
+  }
+
+  :root[data-motion="off"] :is(.pile, .pile *) {
+    animation: none;
+  }
+
+  @keyframes pile-stay {
+    to { visibility: visible; }
+  }
+
+  @keyframes pile-come {
+    from { translate: var(--from-x) var(--from-y); }
+  }
+
+  @keyframes pile-go {
+    to { translate: var(--from-x) var(--from-y); }
+  }
+
+  @keyframes pile-tint {
+    from { background-color: var(--from-ground, var(--_f)); }
+  }
+
+  @keyframes pile-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes pile-open {
+    from { clip-path: circle(0%); }
+    to { clip-path: circle(75%); }
+  }
+}

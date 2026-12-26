@@ -1,0 +1,600 @@
+/*
+ * The motion module: every transition and keyframe of the client lives here
+ * (the splash screen, which loads before this file, is the one exception).
+ * Spatial properties (transform, translate, scale, rotate, shape) use spatial
+ * springs; colour, opacity and filters use effects springs, which never
+ * overshoot. One owner per animated property: an element takes one of these
+ * classes or is driven by springTo() in spring.ts for that property, never
+ * both.
+ *
+ * Everything here is a CSS transition, never a keyframe animation, except
+ * the endless loops at the end: a transition that changes target mid-way
+ * starts again from where it is, so an interrupted element never jumps.
+ * Nothing waits on these: a leaving element lets clicks through at once.
+ */
+@layer primitives {
+  /*
+   * State changes (hover, press, selection, status). Expressive fast spatial
+   * by default; .motion-standard for things that repeat many times a minute
+   * (list cells, reactions).
+   */
+  .motion-state {
+    --m-spring: var(--m-expressive-fast-spatial);
+    --m-spring-duration: var(--m-expressive-fast-spatial-duration);
+    transition-property:
+      color, background-color, border-color, outline-color, fill, stroke, stroke-dashoffset, opacity, box-shadow, filter,
+      transform, translate, scale, rotate, border-radius;
+    transition-duration:
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration),
+      var(--m-spring-duration), var(--m-spring-duration), var(--m-spring-duration), var(--m-spring-duration),
+      var(--m-spring-duration);
+    transition-timing-function:
+      var(--m-default-effects), var(--m-default-effects), var(--m-default-effects), var(--m-default-effects),
+      var(--m-default-effects), var(--m-default-effects), var(--m-default-effects), var(--m-default-effects),
+      var(--m-default-effects), var(--m-default-effects),
+      var(--m-spring), var(--m-spring), var(--m-spring), var(--m-spring), var(--m-spring);
+  }
+
+  .motion-state.motion-standard {
+    --m-spring: var(--m-standard-fast-spatial);
+    --m-spring-duration: var(--m-standard-fast-spatial-duration);
+  }
+
+  /*
+   * A standard button group: the pressed item widens and its neighbours give
+   * way, through their inline padding.
+   */
+  .motion-state.motion-press {
+    transition-property:
+      color, background-color, border-color, outline-color, fill, stroke, stroke-dashoffset, opacity, box-shadow, filter,
+      transform, translate, scale, rotate, border-radius, padding-left, padding-right;
+    transition-duration:
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration), var(--m-default-effects-duration), var(--m-default-effects-duration),
+      var(--m-default-effects-duration),
+      var(--m-spring-duration), var(--m-spring-duration), var(--m-spring-duration), var(--m-spring-duration),
+      var(--m-spring-duration), var(--m-spring-duration), var(--m-spring-duration);
+    transition-timing-function:
+      var(--m-default-effects), var(--m-default-effects), var(--m-default-effects), var(--m-default-effects),
+      var(--m-default-effects), var(--m-default-effects), var(--m-default-effects), var(--m-default-effects),
+      var(--m-default-effects), var(--m-default-effects),
+      var(--m-spring), var(--m-spring), var(--m-spring), var(--m-spring), var(--m-spring),
+      var(--m-spring), var(--m-spring);
+  }
+
+  /* A clip-path that morphs between two polygons of the same vertex count (avatars). */
+  .motion-shape {
+    transition: clip-path var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial);
+  }
+
+  /*
+   * A message that arrives while its conversation is open rises into place
+   * from its author's side, on the standard spring: a busy conversation must
+   * not wobble.
+   */
+  .motion-arrive {
+    --_spring: var(--m-standard-default-spatial);
+    --_spring-duration: var(--m-standard-default-spatial-duration);
+    transform-origin: bottom left;
+    transition:
+      translate var(--_spring-duration) var(--_spring),
+      scale var(--_spring-duration) var(--_spring),
+      opacity var(--m-default-effects-duration) var(--m-default-effects);
+  }
+
+  /* One's own message rises out of the composer below, on the expressive spring. */
+  .motion-arrive.is-own {
+    --_spring: var(--m-expressive-default-spatial);
+    --_spring-duration: var(--m-expressive-default-spatial-duration);
+    transform-origin: bottom right;
+  }
+
+  @starting-style {
+    .motion-arrive {
+      opacity: 0;
+      translate: 0 var(--s-16);
+      scale: 0.92;
+    }
+
+    .motion-arrive.is-own {
+      translate: 0 calc(var(--chat-control) + var(--s-16));
+      scale: 0.85;
+    }
+  }
+
+  /* Fades in where it appears: words that come with a sheet that opens, a picture just chosen, a message of state. */
+  .motion-come,
+  .motion-appear {
+    transition: opacity var(--m-default-effects-duration) var(--m-default-effects);
+  }
+
+  @starting-style {
+    .motion-come,
+    .motion-appear {
+      opacity: 0;
+    }
+  }
+
+  /* The text just sent lifts off the composer and fades while the field clears. */
+  .motion-leave-up {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--s-24));
+    transition:
+      translate var(--m-standard-default-spatial-duration) var(--m-standard-default-spatial),
+      opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+  }
+
+  @starting-style {
+    .motion-leave-up {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /*
+   * Enter and leave, through MotionTransition (src/ui/motion/MotionTransition.vue).
+   * fade: opacity. rise: from a little below (drawers, menus, cards).
+   * pop: scales and fades in place, for a bubble that appears or an icon
+   * that replaces another; for a replacement the parent stacks both in one
+   * grid cell (grid-area: 1 / 1) so they cross at the same spot and the new
+   * one is there at once.
+   */
+  .motion-fade-enter-active,
+  .motion-fade-leave-active {
+    transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+  }
+
+  .motion-rise-enter-active,
+  .motion-rise-leave-active,
+  .motion-pop-enter-active,
+  .motion-pop-leave-active {
+    transition:
+      translate var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial),
+      scale var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial),
+      opacity var(--m-default-effects-duration) var(--m-default-effects);
+  }
+
+  .motion-fade-enter-from,
+  .motion-fade-leave-to,
+  .motion-rise-enter-from,
+  .motion-rise-leave-to,
+  .motion-pop-enter-from,
+  .motion-pop-leave-to {
+    opacity: 0;
+  }
+
+  .motion-rise-enter-from,
+  .motion-rise-leave-to {
+    translate: 0 var(--s-24);
+  }
+
+  .motion-pop-enter-from,
+  .motion-pop-leave-to {
+    scale: 0.9;
+  }
+
+  /*
+   * overlay: a scrim that fades with a panel (.motion-panel inside it, a
+   * viewer) that grows into place. Sheets move on their own springs.
+   * The root carries motion-overlay and MotionTransition toggles its
+   * data-motion (hidden, leaving); the transitions stay on the whole time,
+   * so an overlay closed while it opens or reopened while it closes turns
+   * round from where it is.
+   */
+  .motion-overlay {
+    transition: opacity var(--m-default-effects-duration) var(--m-default-effects);
+  }
+
+  .motion-overlay .motion-panel {
+    transition: scale var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial);
+  }
+
+  .motion-overlay:where([data-motion]) {
+    opacity: 0;
+  }
+
+  .motion-overlay:where([data-motion]) .motion-panel {
+    scale: 0.96;
+  }
+
+  .motion-fade-leave-active,
+  .motion-rise-leave-active,
+  .motion-pop-leave-active,
+  .motion-overlay:where([data-motion="leaving"]) {
+    pointer-events: none;
+  }
+
+  /*
+   * The pages of arrival and unlock (ArrivalPage.vue): the old one goes in
+   * 90 ms, the next rises into place after it. While the cube turns into the
+   * logo (.is-landing) the page waits for it to have left the middle; it is
+   * there and takes input all along.
+   */
+  .motion-page {
+    transition:
+      opacity var(--m-default-effects-duration) var(--m-default-effects) var(--page-fade),
+      translate var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) var(--page-fade);
+  }
+
+  .is-landing .motion-page {
+    transition-delay: var(--page-landing);
+  }
+
+  .motion-page-leave-active {
+    pointer-events: none;
+  }
+
+  .motion-page-leave-active .motion-page {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--s-12));
+    transition-delay: initial;
+    transition-duration: var(--page-fade);
+  }
+
+  @starting-style {
+    .motion-page {
+      opacity: 0;
+      translate: 0 var(--s-24);
+    }
+  }
+
+  /* The picture just chosen grows over the initial. */
+  .motion-photo img {
+    transition: scale var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial);
+  }
+
+  @starting-style {
+    .motion-photo img {
+      scale: 0;
+    }
+  }
+
+  /* A ring that grows out of its element and fades (a ringing call). */
+  .motion-pulse {
+    animation: motion-pulse var(--m-linear-cycle) var(--m-standard-slow-spatial) infinite;
+  }
+
+  @keyframes motion-pulse {
+    from { scale: 1; opacity: 0.6; }
+    to { scale: 1.6; opacity: 0; }
+  }
+
+  /*
+   * Someone is typing: the three dots rise and brighten one after the other,
+   * once per wave, for a few waves only: an endless loop kept an idle window
+   * drawing (perf.browser.test.ts, 2.5 % of a core instead of 0.2 %).
+   */
+  /* A poll's bar: grows to its share when it appears and follows each vote. */
+  .motion-fill {
+    transition: inline-size 320ms var(--easing-standard);
+  }
+
+  @starting-style {
+    .motion-fill.motion-fill {
+      inline-size: 0;
+    }
+  }
+
+  .motion-typing > * {
+    animation: motion-typing var(--m-wave) var(--m-standard-slow-spatial) 4;
+  }
+
+  .motion-typing > :nth-child(2) {
+    animation-delay: calc(var(--m-wave) / 6);
+  }
+
+  .motion-typing > :nth-child(3) {
+    animation-delay: calc(var(--m-wave) / 3);
+  }
+
+  @keyframes motion-typing {
+    0%, 60%, 100% { translate: 0; opacity: 0.4; }
+    30% { translate: 0 calc(-1 * var(--s-4)); opacity: 1; }
+  }
+
+  /*
+   * Pane changes (paneTransition.ts, View Transitions). Below expanded
+   * windows one pane replaces the other: the page crosses on the shared X
+   * axis and the conversation's avatar and name travel between its list row
+   * and the header. From expanded windows the detail pane changes at once
+   * (ChatLayout `move`). Reduced motion never starts a view transition.
+   */
+  ::view-transition-group(*) {
+    animation-duration: var(--m-expressive-default-spatial-duration);
+    animation-timing-function: var(--m-expressive-default-spatial);
+  }
+
+  @media (width < 840px) {
+    .conversation-row.is-origin .avatar,
+    .conversation-header .avatar {
+      view-transition-name: chat-avatar;
+    }
+
+    .conversation-row.is-origin .conversation-row__name,
+    .conversation-header__title {
+      view-transition-name: chat-title;
+    }
+
+    :root.vt-forward::view-transition-old(root) {
+      animation:
+        motion-vt-to-start var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) both,
+        motion-vt-fade-out var(--m-fast-effects-duration) var(--m-fast-effects) both;
+    }
+
+    :root.vt-forward::view-transition-new(root) {
+      animation:
+        motion-vt-from-end var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) both,
+        motion-vt-fade-in var(--m-default-effects-duration) var(--m-default-effects) both;
+    }
+
+    :root.vt-back::view-transition-old(root) {
+      animation:
+        motion-vt-to-end var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) both,
+        motion-vt-fade-out var(--m-fast-effects-duration) var(--m-fast-effects) both;
+    }
+
+    :root.vt-back::view-transition-new(root) {
+      animation:
+        motion-vt-from-start var(--m-expressive-default-spatial-duration) var(--m-expressive-default-spatial) both,
+        motion-vt-fade-in var(--m-default-effects-duration) var(--m-default-effects) both;
+    }
+  }
+
+  @keyframes motion-vt-to-start {
+    to { translate: calc(-1 * var(--s-32)) 0; }
+  }
+
+  @keyframes motion-vt-to-end {
+    to { translate: var(--s-32) 0; }
+  }
+
+  @keyframes motion-vt-from-start {
+    from { translate: calc(-1 * var(--s-32)) 0; }
+  }
+
+  @keyframes motion-vt-from-end {
+    from { translate: var(--s-32) 0; }
+  }
+
+  /* A tile that moves between layout slots (call stage) and lights its outline. */
+  .motion-place {
+    transition-property: inset, outline-color, outline-width;
+    transition-duration: var(--m-expressive-default-spatial-duration), var(--m-fast-effects-duration), var(--m-fast-effects-duration);
+    transition-timing-function: var(--m-expressive-default-spatial), var(--m-fast-effects), var(--m-fast-effects);
+  }
+
+  @keyframes motion-vt-fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes motion-vt-fade-out {
+    to { opacity: 0; }
+  }
+
+  /* The navigation rail widens and narrows (its labels fade through MotionTransition). */
+  .motion-rail {
+    transition: inline-size var(--m-standard-default-spatial-duration) var(--m-standard-default-spatial);
+  }
+
+  /* The shared tooltip (src/ui/m3/tooltip.ts) fades in; its .motion-state carries the opacity. */
+  @starting-style {
+    .m3-tooltip:popover-open {
+      opacity: 0;
+    }
+  }
+
+  /*
+   * A profile. The status tab comes out from behind the picture; a sheet joins
+   * the pile from below, its neighbours give way, a removed one leaves to the
+   * side.
+   */
+  .motion-tab {
+    transition: translate var(--m-profile-tab) var(--m-expressive-default-spatial) var(--m-profile-tab-delay);
+  }
+
+  .motion-pile-enter-active {
+    transition: translate var(--m-profile-join) var(--m-expressive-default-spatial);
+  }
+
+  .motion-pile-move {
+    transition: transform var(--m-profile-give-way) var(--m-expressive-default-spatial);
+  }
+
+  .motion-pile-arranged .motion-pile-move {
+    transition-duration: var(--m-profile-move);
+  }
+
+  .motion-pile-leave-active {
+    position: absolute;
+    pointer-events: none;
+    transition: translate var(--m-profile-part) var(--easing-emphasized-accelerate), rotate var(--m-profile-part) var(--easing-emphasized-accelerate);
+  }
+
+  .motion-pile-enter-from {
+    translate: 0 420px;
+  }
+
+  .motion-pile-leave-to {
+    translate: 112% 0;
+    rotate: 3deg;
+  }
+
+  /* A long status passes twice, then rests. */
+  .motion-marquee {
+    animation: motion-marquee var(--_time) linear var(--m-profile-marquee-delay) 2;
+  }
+
+  @keyframes motion-marquee {
+    to {
+      translate: var(--_turn) 0;
+    }
+  }
+
+  /* The status sheet opens downwards instead of sliding in. */
+  .motion-unroll {
+    transition: clip-path var(--m-profile-unroll) var(--easing-emphasized);
+  }
+
+  /* It closes the way it opened, not to the side. */
+  .motion-unroll.motion-pile-leave-active {
+    transition: clip-path var(--m-profile-move) var(--easing-emphasized);
+  }
+
+  .motion-unroll.motion-pile-leave-to {
+    clip-path: inset(0 0 100% 0);
+    translate: none;
+    rotate: none;
+  }
+
+  @starting-style {
+    .motion-tab {
+      translate: -100% 0;
+    }
+
+    .motion-unroll {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /*
+   * Reduced motion: nothing moves, grows or loops; colour and opacity changes
+   * stay, on the fast effects spring.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-place {
+      transition-property: outline-color;
+    }
+
+    .motion-state,
+    .motion-state.motion-press {
+      transition-property: color, background-color, border-color, outline-color, fill, stroke, stroke-dashoffset, opacity, box-shadow, filter;
+      transition-duration: var(--m-fast-effects-duration);
+      transition-timing-function: var(--m-fast-effects);
+    }
+
+    .motion-rise-enter-active,
+    .motion-rise-leave-active,
+    .motion-pop-enter-active,
+    .motion-pop-leave-active,
+    .motion-overlay {
+      transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+    }
+
+    .motion-overlay .motion-panel {
+      transition: none;
+    }
+
+    .motion-rise-enter-from,
+    .motion-rise-leave-to,
+    .motion-pop-enter-from,
+    .motion-pop-leave-to,
+    .motion-overlay:where([data-motion]) .motion-panel {
+      translate: none;
+      scale: none;
+    }
+
+    .motion-page,
+    .is-landing .motion-page {
+      transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+    }
+
+    .motion-page-leave-active .motion-page {
+      translate: none;
+    }
+
+    .motion-photo img {
+      transition: none;
+    }
+
+    @starting-style {
+      .motion-page {
+        translate: none;
+      }
+    }
+
+    .motion-pulse {
+      animation: none;
+    }
+
+    .motion-typing > * {
+      animation: none;
+    }
+
+    .motion-fill {
+      transition: none;
+    }
+
+    .motion-leave-up {
+      display: none;
+    }
+
+    .motion-shape,
+    .motion-rail {
+      transition: none;
+    }
+
+    .motion-arrive {
+      transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+    }
+
+    .motion-tab,
+    .motion-unroll,
+    .motion-pile-enter-active,
+    .motion-pile-leave-active {
+      transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+    }
+
+    .motion-unroll.motion-pile-leave-active {
+      transition: opacity var(--m-fast-effects-duration) var(--m-fast-effects);
+    }
+
+    .motion-unroll.motion-pile-leave-to {
+      clip-path: none;
+    }
+
+    .motion-pile-move {
+      transition: none;
+    }
+
+    .motion-marquee {
+      animation: none;
+    }
+
+    .motion-pile-enter-from,
+    .motion-pile-leave-to {
+      opacity: 0;
+      translate: none;
+      rotate: none;
+    }
+
+    @starting-style {
+      .motion-tab,
+      .motion-unroll {
+        clip-path: none;
+        opacity: 0;
+        translate: none;
+      }
+
+      .motion-arrive,
+      .motion-arrive.is-own {
+        translate: none;
+        scale: none;
+      }
+    }
+  }
+
+  /* A theme, contrast or accent change lands at once (src/shell/theme.ts); motion "Off" in Appearance keeps it so. */
+  :root:is([data-instant], [data-motion="off"]) *,
+  :root:is([data-instant], [data-motion="off"]) *::before,
+  :root:is([data-instant], [data-motion="off"]) *::after {
+    transition: none;
+  }
+
+  :root[data-motion="off"] .motion-typing > * {
+    animation: none;
+  }
+}

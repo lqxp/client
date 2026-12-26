@@ -1,0 +1,22 @@
+/* Shared by the "Sign in with QxChat" sheets. */
+@layer components {
+  .oauth-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-20);
+  }
+
+  .oauth-sheet p {
+    margin: 0;
+  }
+
+  .oauth-sheet__lead {
+    color: var(--c-on-surface-variant);
+    font: var(--t-body-large);
+  }
+
+  .oauth-sheet__hint {
+    color: var(--c-on-surface-variant);
+    font: var(--t-body-small);
+  }
+}

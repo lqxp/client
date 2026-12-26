@@ -1,0 +1,36 @@
+/*
+ * A coloured surface: `data-sheet` names its colour. --_f is that colour,
+ * --_strong its hollow (fields, pressed), --_soft half of it, --_quiet its
+ * ink --_ink, its quieter ink --_quiet, --_edge the line where it lies on another sheet.
+ */
+@layer components {
+  [data-sheet] {
+    --_ink: var(--sheet-ink);
+    --_strong: color-mix(in srgb, var(--sheet-shade) var(--sheet-strong), var(--_f));
+    --_soft: color-mix(in srgb, var(--_strong) 45%, var(--_f));
+    --_quiet: color-mix(in srgb, var(--_ink) var(--sheet-quiet), var(--_f));
+    --_edge: color-mix(in srgb, var(--sheet-edge) var(--sheet-edge-part), var(--sheet-edge-on, var(--_f)));
+
+    background-color: var(--_f);
+    color: var(--_ink);
+  }
+
+  [data-sheet="blue"] { --_f: var(--sheet-blue); }
+  [data-sheet="green"] { --_f: var(--sheet-green); }
+  [data-sheet="slate"] { --_f: var(--sheet-slate); }
+  [data-sheet="gold"] { --_f: var(--sheet-gold); }
+  [data-sheet="olive"] { --_f: var(--sheet-olive); }
+  [data-sheet="red"] { --_f: var(--sheet-red); }
+  [data-sheet="steel"] { --_f: var(--sheet-steel); }
+  [data-sheet="wine"] { --_f: var(--sheet-wine); }
+  [data-sheet="brick"] { --_f: var(--sheet-brick); }
+  /* The colour of a chat (src/ui/chatTint.ts). */
+  [data-sheet="chat"] { --_f: var(--chat-dark, var(--sheet-slate)); }
+  :root[data-theme="light"] [data-sheet="chat"] { --_f: var(--chat-light, var(--sheet-slate)); }
+  /* The page of a chat whose key changed. */
+  [data-sheet="alarm"] { --_f: var(--sheet-changed); }
+  /* No colour: other people's messages; the page of a blocked chat. */
+  [data-sheet="still"] { --_f: var(--c-surface-container-high); --_ink: var(--c-on-surface); }
+  [data-sheet="blocked"] { --_f: var(--c-surface-container-highest); --_ink: var(--c-on-surface); }
+  [data-sheet="ink"] { --_f: var(--sheet-ink); }
+}

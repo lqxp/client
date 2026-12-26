@@ -1,0 +1,120 @@
+// Faults of the approved pages, each in a real browser at a phone's size.
+// Run: bun test src/ui/testing/faults.browser.test.ts
+import { afterAll, beforeAll, expect, test } from "bun:test";
+import { chromium, type Browser, type Page } from "playwright";
+import { createServer, type ViteDevServer } from "vite";
+import path from "node:path";
+
+const CHROMIUM = process.env.CHROMIUM || undefined;
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..", "..");
+let server: ViteDevServer | null = null;
+let browser: Browser | null = null;
+let origin = "";
+
+beforeAll(async () => {
+  server = await createServer({ root: ROOT, configFile: path.join(ROOT, "vite.config.ts"), server: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
+  await server.listen();
+  origin = new URL(server.resolvedUrls?.local[0] ?? "").origin;
+  browser = await chromium.launch(CHROMIUM ? { executablePath: CHROMIUM } : {});
+}, 60_000);
+afterAll(async () => {
+  await browser?.close();
+  await server?.close();
+});
+
+async function open(screen: string, reducedMotion: "reduce" | "no-preference" = "reduce"): Promise<Page> {
+  if (!browser) throw new Error("no browser");
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "en-US", reducedMotion });
+  const page = await context.newPage();
+  await page.goto(`${origin}/#/screens/${screen}`);
+  await page.waitForSelector("[data-screen] > *", { timeout: 60_000 });
+  // Some screens do their own steps first (the arrival): the page they leave has a field too.
+  await page.waitForFunction(() => document.documentElement.dataset["steps"] !== "running", undefined, { timeout: 30_000 });
+  await page.waitForFunction(() => !document.querySelector('[class*="-leave-active"]'), undefined, { timeout: 10_000 });
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+/** Tab until `selector` holds the focus. */
+async function tabTo(page: Page, selector: string): Promise<void> {
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press("Tab");
+    if (await page.evaluate((s) => document.activeElement?.matches(s) ?? false, selector)) return;
+  }
+  throw new Error(`Tab never reaches ${selector}`);
+}
+/** The outline of the focused element, or of the box around it that draws its ring. */
+const outline = (page: Page, selector: string): Promise<string> => page.evaluate((s) => getComputedStyle(document.activeElement!.closest(s)!).outlineStyle, selector);
+
+test("forwarding: the Send button is on screen, without a scroll or a pull", async () => {
+  const page = await open("forward-populated");
+  await page.locator("[data-forward-target]").first().click();
+  await page.waitForTimeout(300);
+  const box = await page.locator("[data-forward-send]").boundingBox();
+  expect(box && box.y + box.height).toBeLessThanOrEqual(844);
+  await page.context().close();
+}, 60_000);
+
+for (const [screen, field, ring] of [
+  ["conversation", "textarea.composer__input", ".composer__field"],
+  ["arrival-name", "input.big-field__input", ".big-field"],
+] as const) {
+  test(`${screen}: the field shows its focus to Tab, not to a finger`, async () => {
+    const page = await open(screen);
+    await page.locator(field).first().click();
+    expect(await outline(page, ring)).toBe("none");
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await tabTo(page, field);
+    expect(await outline(page, ring)).toBe("solid");
+    await page.context().close();
+  }, 60_000);
+}
+
+test("Add a link shows its focus", async () => {
+  const page = await open("settings-profile");
+  await tabTo(page, "[data-profile-link-add]");
+  expect(await outline(page, "[data-profile-link-add]")).toBe("solid");
+  await page.context().close();
+}, 60_000);
+
+test("the status tab's name holds the words it shows", async () => {
+  // With movement: the long status is written twice for its pass.
+  const page = await open("settings-profile", "no-preference");
+  const tab = page.locator("button.status-tab__tab").first();
+  const [name, words] = await tab.evaluate((el) => [el.getAttribute("aria-label") ?? "", el.textContent?.trim() ?? ""]);
+  expect(words).not.toBe("");
+  expect(name.toLowerCase()).toContain(words.toLowerCase());
+  await page.context().close();
+}, 60_000);
+
+test("a hint on a coloured sheet reads at 4.5:1", async () => {
+  const page = await open("chats");
+  const ratio = await page.evaluate(async () => {
+    await import(/* @vite-ignore */ String("/src/features/settings/SettingsPane.vue"));
+    const sheet = document.body.appendChild(document.createElement("div"));
+    sheet.dataset["sheet"] = "olive";
+    sheet.innerHTML = '<p class="settings-block__hint">x</p>';
+    const paint = document.createElement("canvas").getContext("2d")!;
+    const lum = (css: string): number => {
+      paint.fillStyle = css;
+      paint.fillRect(0, 0, 1, 1);
+      return [...paint.getImageData(0, 0, 1, 1).data.slice(0, 3)].reduce((sum, v, i) => sum + (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][i]!, 0);
+    };
+    const [a, b] = [lum(getComputedStyle(sheet.firstElementChild!).color), lum(getComputedStyle(sheet).backgroundColor)];
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+  await page.context().close();
+}, 60_000);
+
+test("edited under a thread and reactions stays 24 px to press", async () => {
+  const page = await open("chat-edited");
+  const covered = await page.locator(".bubble__edited").evaluateAll((all) =>
+    all.flatMap((el) => {
+      const r = el.getBoundingClientRect();
+      return [0.5, r.height - 0.5].filter((y) => document.elementFromPoint(r.x + r.width / 2, r.y + y) !== el).map((y) => `${el.closest("article")?.getAttribute("aria-label")} at ${y} of ${r.height}`);
+    })
+  );
+  expect(covered).toEqual([]);
+  await page.context().close();
+}, 60_000);

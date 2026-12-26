@@ -1,0 +1,84 @@
+/*
+ * Rules every primitive shares. The interactive element (.m3-interactive) is
+ * the touch target, at least 48 px; the visible part inside it carries
+ * .m3-ring for the focus ring and holds the state layer (.m3-state), a tint
+ * of the content colour whose opacity follows hover, focus and press.
+ */
+@layer primitives {
+  .m3-interactive {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  .m3-interactive:focus-visible {
+    outline: none;
+  }
+
+  /* .m3-ring on the interactive element itself: it is also the visible part. */
+  .m3-interactive:focus-visible .m3-ring,
+  .m3-ring.m3-interactive:focus-visible {
+    outline: var(--focus-width) solid var(--c-secondary);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* The same ring drawn inside: rows and panes that touch their neighbours or clip. */
+  .m3-ring-in:focus-visible {
+    outline: var(--focus-width) solid var(--c-secondary);
+    outline-offset: calc(-1 * var(--focus-width));
+  }
+
+  /* Text cut with an ellipsis; only works on the box that holds the text, not on a flex row. */
+  .m3-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m3-interactive:disabled,
+  .m3-interactive[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .m3-state {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .m3-interactive:hover .m3-state {
+    opacity: var(--state-hover);
+  }
+
+  .m3-interactive:focus-visible .m3-state {
+    opacity: var(--state-focus);
+  }
+
+  .m3-interactive:active .m3-state {
+    opacity: var(--state-pressed);
+  }
+
+  .m3-interactive:disabled .m3-state,
+  .m3-interactive[aria-disabled="true"] .m3-state {
+    opacity: 0;
+  }
+
+  .m3-icon {
+    inline-size: var(--_icon);
+    block-size: var(--_icon);
+    flex: none;
+  }
+
+  /* Text a screen reader reads but nobody sees. */
+  .m3-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

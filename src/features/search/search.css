@@ -1,0 +1,659 @@
+/* The search: its field and its band, its rows, the bar that replaces the message field on a phone. */
+@layer components {
+  /* The field of a list; People has it too. */
+  .chat-list__search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-block-size: 56px;
+    padding-inline: calc(16 * var(--u)) var(--s-4);
+  }
+
+  .chat-list__field {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    min-inline-size: 0;
+    min-block-size: 48px;
+    padding-inline: calc(15 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background-color: var(--_strong, var(--c-surface-container-high));
+    color: var(--_quiet, var(--c-on-surface-variant));
+    --_icon: 22px;
+  }
+
+  .chat-list__field:focus-within {
+    outline: var(--focus-width) solid var(--_ink, var(--c-secondary));
+  }
+
+  .chat-list__field input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--_ink, var(--c-on-surface));
+    font-family: inherit;
+    font-size: max(16px, calc(15 * var(--t)));
+    font-weight: var(--row-words);
+  }
+
+  .chat-list__field input::placeholder {
+    color: var(--_quiet, var(--c-on-surface-variant));
+    opacity: 1;
+  }
+
+  .find-head {
+    flex: none;
+    padding: calc(4 * var(--u)) calc(8 * var(--u)) calc(12 * var(--u)) 0;
+  }
+
+  .find-head__line {
+    display: flex;
+    align-items: center;
+  }
+
+  .find-field {
+    gap: calc(8 * var(--u));
+    min-block-size: 52px;
+    padding-inline: calc(14 * var(--u)) calc(2 * var(--u));
+  }
+
+  .find-field:focus-within:not(:has(:focus-visible)) {
+    outline: none;
+  }
+
+  .find-field .find-field__glass {
+    display: none;
+  }
+
+  /* The words were there first: what narrows them stands after them. */
+  .find-field.is-after .find-piece,
+  .find-field__place,
+  .find-field__key,
+  .find-field__empty,
+  .find-sentence.is-after .find-piece {
+    order: 1;
+  }
+
+  /* The words give way before the pieces do. */
+  .find-field .find-field__words {
+    flex: 1 1 5rem;
+    inline-size: 5rem;
+  }
+
+  .find-field.is-after .find-field__words {
+    flex: 0 1 auto;
+    inline-size: auto;
+    max-inline-size: 60%;
+    field-sizing: content;
+  }
+
+  .find-field__empty {
+    margin-inline-start: auto;
+    color: var(--_ink, var(--c-on-surface));
+  }
+
+  .find-field__place,
+  .find-field__key {
+    flex: none;
+    margin-inline-start: auto;
+    font-family: inherit;
+    font-size: calc(13 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--place-label);
+    white-space: nowrap;
+  }
+
+  .find-field__place + .find-field__empty {
+    margin-inline-start: calc(-6 * var(--u));
+  }
+
+  .find-field__key {
+    padding-inline-end: calc(14 * var(--u));
+    font-size: calc(12 * var(--t));
+  }
+
+  /* A chat or a kind, said in the sentence. */
+  .find-piece {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    padding: 0 calc(12 * var(--u)) 0 calc(5 * var(--u));
+    border: 0;
+    border-radius: calc(18 * var(--u));
+    background-color: var(--_f, var(--c-surface-container-highest));
+    color: var(--_ink, var(--c-on-surface));
+    font-family: inherit;
+    font-size: calc(15 * var(--t));
+    font-weight: var(--sheet-firm);
+    line-height: var(--sheet-line-tight);
+    white-space: nowrap;
+    --_icon: 18px;
+  }
+
+  .find-piece > .m3-icon {
+    margin-inline-start: calc(5 * var(--u));
+  }
+
+  .find-piece .avatar {
+    --_size: 26px;
+    --_type: calc(10 * var(--u));
+  }
+
+  .find-piece .avatar.is-square {
+    border-radius: calc(8 * var(--u));
+  }
+
+  .find-band {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--u));
+    margin-block-start: calc(8 * var(--u));
+    margin-inline-start: calc(8 * var(--u));
+    border-radius: calc(20 * var(--u));
+    overflow: hidden;
+  }
+
+  .find-band__tile {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(4 * var(--u));
+    min-block-size: 60px;
+    padding: calc(6 * var(--u)) calc(9 * var(--u));
+    border: 0;
+    border-radius: calc(12 * var(--u));
+    background-color: var(--_strong, var(--c-surface-container-high));
+    color: var(--_ink, var(--c-on-surface));
+    font-family: inherit;
+    font-size: calc(13 * var(--t));
+    font-weight: var(--sheet-firm);
+    line-height: var(--sheet-line-tight);
+    --_icon: 22px;
+  }
+
+  .find-band__tile[aria-pressed="true"] {
+    border-radius: calc(20 * var(--u));
+    background-color: var(--_ink, var(--c-on-surface));
+    color: var(--_f, var(--c-surface));
+  }
+
+  /* The page under it. */
+  .find-body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .find-body__scroll {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding-block-end: calc(16 * var(--u));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  .find-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .find-faces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(68 * var(--t)), 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: 0;
+    margin: 0;
+    padding: calc(2 * var(--u)) calc(8 * var(--u));
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .find-face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: calc(4 * var(--u)) calc(2 * var(--u));
+    border: 0;
+    border-radius: calc(16 * var(--u));
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: calc(13 * var(--t));
+    font-weight: var(--place-label);
+    line-height: var(--sheet-line-tight);
+  }
+
+  .find-face > .m3-ellipsis {
+    max-inline-size: 100%;
+  }
+
+  .find-face .avatar,
+  .find-tile {
+    --_size: 52px;
+    --_type: calc(18.7 * var(--u));
+  }
+
+  .find-face .avatar.is-square {
+    border-radius: var(--group-corner);
+  }
+
+  /* A search written out: a recent one, or the same with one piece less. */
+  .find-said {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 54px;
+    padding: calc(4 * var(--u)) calc(20 * var(--u));
+    border: 0;
+    border-radius: calc(20 * var(--u));
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: calc(15 * var(--t));
+    text-align: start;
+    --_icon: 22px;
+  }
+
+  .find-said > .m3-icon {
+    color: var(--c-on-surface-variant);
+  }
+
+  .find-said__count {
+    margin-inline-start: auto;
+    font-size: calc(17 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--sheet-bold);
+  }
+
+  .find-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    min-inline-size: 0;
+  }
+
+  .find-sentence .find-piece {
+    max-inline-size: 100%;
+    background-color: var(--c-surface-container-high);
+  }
+
+  .find-none {
+    margin: 0;
+    padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u));
+    font-size: calc(28 * var(--t));
+    font-weight: var(--sheet-bold);
+    line-height: var(--sheet-line-tight);
+    text-wrap: balance;
+  }
+
+  .find-none[data-sheet] {
+    margin: 0 calc(8 * var(--u));
+    padding-block: calc(16 * var(--u));
+    border-radius: calc(20 * var(--u));
+    font-size: calc(17 * var(--t));
+  }
+
+  /* A chat found by its name, or a message found: a row of the list. */
+  .chat-row.find-row {
+    position: relative;
+    align-items: start;
+    inline-size: calc(100% - 8 * var(--u));
+    border: 0;
+    background-color: var(--_f, transparent);
+    color: inherit;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .chat-row.find-row[data-sheet] {
+    color: var(--_ink);
+  }
+
+  .find-names > li + li {
+    margin-block-start: calc(4 * var(--u));
+  }
+
+  .find-names + .find-list {
+    margin-block-start: calc(12 * var(--u));
+  }
+
+  .find-row .chat-row__name {
+    font-weight: var(--sheet-bold);
+  }
+
+  .find-row__text {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--_quiet, inherit);
+    font-size: calc(15 * var(--t));
+    font-weight: var(--row-words);
+    line-height: var(--sheet-line);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .find-row[data-sheet] .find-row__text {
+    color: inherit;
+  }
+
+  .find-row__who {
+    font-weight: var(--sheet-firm);
+  }
+
+  .find-row__sub {
+    color: var(--_quiet, var(--c-on-surface-variant));
+  }
+
+  .find-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    border-radius: var(--group-corner);
+    --_icon: 24px;
+  }
+
+  /* The letters looked for, on the chat's colour; on that colour, on the ink. */
+  /* One mark for the results and for the message being read; the side padding is taken back, no letter moves. */
+  .find-mark {
+    margin-inline: calc(-2 * var(--u));
+    padding: calc(1 * var(--u)) calc(2 * var(--u));
+    border-radius: calc(5 * var(--u));
+    background-color: var(--sheet-ink);
+    color: var(--_f);
+    box-decoration-break: clone;
+  }
+
+  .find-mark:not(.bubble .find-mark) {
+    font-weight: var(--sheet-bold);
+  }
+
+  .find-mark[data-sheet] {
+    background-color: var(--_f);
+    color: var(--_ink);
+  }
+
+  /* Inside one chat, on a phone: the messages themselves, under their day. */
+  .find-day {
+    margin: 0;
+    padding: calc(20 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u));
+    color: var(--c-on-surface-variant);
+    font-size: calc(13 * var(--t));
+    font-weight: var(--place-label);
+    text-align: center;
+  }
+
+  .find-day.is-month {
+    font-size: calc(14 * var(--t));
+    text-align: start;
+  }
+
+  .find-cut {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+    inline-size: fit-content;
+    max-inline-size: 86%;
+    min-block-size: 44px;
+    margin-block-end: calc(12 * var(--u));
+    padding: calc(9 * var(--u)) calc(16 * var(--u));
+    border: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: calc(20 * var(--u));
+    border-end-start-radius: 0;
+    border-end-end-radius: calc(20 * var(--u));
+    background-color: var(--_f);
+    color: var(--_ink);
+    font-family: inherit;
+    font-size: calc(16 * var(--t));
+    line-height: var(--sheet-line);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .find-cut.is-own {
+    margin-inline-start: auto;
+    border-start-start-radius: calc(20 * var(--u));
+    border-start-end-radius: 0;
+    border-end-start-radius: calc(20 * var(--u));
+    border-end-end-radius: 0;
+  }
+
+  .find-cut__who {
+    font-size: calc(14 * var(--t));
+    font-weight: var(--sheet-bold);
+  }
+
+  .find-cut__time {
+    align-self: end;
+    color: var(--_quiet, var(--c-on-surface-variant));
+    font-size: calc(12 * var(--t));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .find-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(3 * var(--u));
+    margin: 0 calc(8 * var(--u));
+    padding: 0;
+    border-radius: calc(20 * var(--u));
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .find-photo {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  /* The square is the photo; what it weighs and how far it is belong to its message. */
+  .find-photo :is(.att-image, .att-placeholder, .video-player__media) {
+    inline-size: 100%;
+    border-radius: 0;
+    aspect-ratio: 1;
+  }
+
+  .find-photo .att-file--media {
+    display: none;
+  }
+
+  .find-more {
+    display: flex;
+    justify-content: center;
+    padding: calc(12 * var(--u));
+  }
+
+  /* The chat the last word names, offered from the bottom edge. */
+  .find-offer {
+    flex: none;
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-start-start-radius: calc(20 * var(--u));
+    border-start-end-radius: calc(20 * var(--u));
+    background-color: var(--c-surface-container-high);
+  }
+
+  .find-offer .find-piece {
+    min-block-size: 48px;
+    max-inline-size: 100%;
+    padding-inline: calc(8 * var(--u)) calc(16 * var(--u));
+    border-radius: calc(24 * var(--u));
+  }
+
+  @media (width < 600px) {
+    .find-head:not(.is-open) {
+      display: none;
+    }
+
+    .chat-list.is-searching {
+      background-color: var(--c-surface);
+    }
+
+    /* The page lies on the coloured head, its top corners round. */
+    .find-head[data-sheet] {
+      padding-block-end: calc(32 * var(--u));
+    }
+
+    .find-head[data-sheet] + .find-body {
+      margin-block-start: calc(-20 * var(--u));
+      border-start-start-radius: calc(20 * var(--u));
+      border-start-end-radius: calc(20 * var(--u));
+      background-color: var(--c-surface);
+      overflow: hidden;
+    }
+
+    .find-field .is-kind {
+      padding: 0;
+    }
+
+    .is-kind > .m3-icon {
+      margin-inline: auto;
+    }
+
+    .is-kind > .find-piece__word {
+      display: none;
+    }
+
+    .find-field__key {
+      display: none;
+    }
+  }
+
+  @media (width >= 600px) {
+    .find-head {
+      padding: 0 calc(12 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u));
+    }
+
+    .find-head[data-sheet] {
+      background: none;
+      color: inherit;
+      --_f: initial;
+      --_ink: initial;
+      --_quiet: initial;
+      --_strong: initial;
+    }
+
+    .find-head__back {
+      display: none;
+    }
+
+    .find-field .find-field__glass {
+      display: block;
+    }
+
+    .find-band {
+      margin-inline-start: 0;
+    }
+
+    .chat-list__field input {
+      font-size: calc(15 * var(--t));
+    }
+
+    .find-body__scroll {
+      scrollbar-width: none;
+    }
+  }
+
+  @media (width >= 840px) {
+    .chat-row.find-row.is-active {
+      inline-size: 100%;
+    }
+  }
+
+  /* The place of the message field while a hit is read on a phone. */
+  .find-jump {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    padding: calc(12 * var(--u));
+  }
+
+  .find-jump__field {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 52px;
+    padding-inline: calc(2 * var(--u));
+    border-radius: calc(26 * var(--u));
+    background-color: var(--_strong, var(--c-surface-container-high));
+  }
+
+  .find-jump__words {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: calc(16 * var(--t));
+    font-weight: var(--row-words);
+  }
+
+  .find-jump__place {
+    flex: none;
+    font-size: calc(14 * var(--t));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--sheet-firm);
+  }
+
+  .find-jump__older {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 52px;
+    block-size: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--sheet-ink);
+    color: var(--_f, var(--sheet-on-ink));
+    --_icon: 26px;
+  }
+
+  .find-jump__older > .is-up {
+    rotate: 180deg;
+  }
+
+  .find-jump__older:disabled {
+    opacity: 0.5;
+  }
+
+  /* In the message being read: the bubble's letters and ground, swapped. */
+  .bubble .find-mark {
+    background-color: var(--_fg, var(--c-on-surface));
+    color: var(--_bg, var(--c-surface));
+  }
+}
