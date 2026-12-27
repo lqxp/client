@@ -205,7 +205,7 @@ function select(event: FocusEvent): void {
         <Progress v-if="busy && !link" :label="t('shell.add.show')" />
         <template v-if="link">
           <QrCode :value="link" :label="t('shell.invite.qr')" />
-          <div class="settings-block__pair">
+          <div class="settings-block__pair invite__link">
             <TextField class="invite__grow" :model-value="link" :label="t('shell.invite.link')" readonly data-invite-link @focus="select" />
             <Button variant="tonal" @click="copy">{{ t("qxp2.invite.copy") }}</Button>
           </div>
@@ -253,6 +253,11 @@ function select(event: FocusEvent): void {
 
 <style>
 @layer components {
+  /* The field's label stands above its box: clear of the code. */
+  .invite__link {
+    margin-block-start: var(--s-16);
+  }
+
   .invite__grow {
     flex: 1 1 14rem;
     min-inline-size: 0;

@@ -118,3 +118,13 @@ test("edited under a thread and reactions stays 24 px to press", async () => {
   expect(covered).toEqual([]);
   await page.context().close();
 }, 60_000);
+
+test("the invitation link's label stands clear of the code above it", async () => {
+  const page = await open("add-someone-show");
+  const code = page.locator(".qr-code");
+  await code.waitFor();
+  const bottom = await code.evaluate((el) => el.getBoundingClientRect().bottom);
+  const top = await page.locator(".m3-field:has([data-invite-link]) .m3-field__label").evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(bottom + 4);
+  await page.context().close();
+}, 60_000);
