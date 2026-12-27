@@ -62,7 +62,7 @@ onMounted(() => {
   const photo = root.value?.closest(".pf__top")?.querySelector(".pf__photo");
   if (photo) watched.observe(photo);
 });
-watch(() => [props.kind, props.text, props.editing], () => void nextTick(() => { cut(); void scroll(); }));
+watch([() => props.kind, () => props.text, () => props.editing], () => void nextTick(() => { cut(); void scroll(); }));
 onBeforeUnmount(() => watched?.disconnect());
 </script>
 

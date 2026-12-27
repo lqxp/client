@@ -92,7 +92,7 @@ function detail(shot: LayoutShot): GroupDetail {
       member(5, list[5] ?? "", { verified: true }),
       ...(shot.crowd ? Array.from({ length: 194 }, (_, n) => member(10 + n, `Guest ${n + 1}`)) : []),
     ],
-    policy: { kind: "community", join: "approval", locked: false, slowModeSeconds: 0, memberCap: 250, timer: "week1", bans: 1, callsEnabled: true, callsAdminsOnly: false } as unknown as GroupDetail["policy"],
+    policy: { kind: "community", join: "approval", locked: false, slowModeSeconds: 0, memberCap: 250, timer: "week1", bans: 1, callsEnabled: true, callsAdminsOnly: false },
     requests: role ? [{ request: "r1", displayName: "Nolwenn Caradec", invite: inviteId(id(1, 22)) }, { request: "r2", displayName: "Yann Le Bihan", invite: inviteId(id(1, 22)) }] : [],
     links: role ? [{ invite: inviteId(id(1, 22)), uses: 25, used: 4, approval: true, expiresDay: Math.floor(now / DAY) + 5 }] : [],
     about: { description: "One night, one room, everybody brings a cable.", image: null, hasImage: false, mayEdit: role === "owner" || role === "admin" },

@@ -58,7 +58,7 @@ function onKeydown(event: KeyboardEvent): void {
 
 // Opened by a button or a shortcut: the field takes the focus, wherever it was asked from.
 watch(
-  () => [find.open, find.from, find.chat] as const,
+  [() => find.open, () => find.from, () => find.chat],
   ([open]) => void (open && find.at === null && nextTick(() => field.value?.focus())),
   { immediate: true, flush: "post" }
 );
