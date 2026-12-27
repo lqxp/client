@@ -77,6 +77,11 @@ async function choose(profile: PrivacyProfile): Promise<void> {
     text-align: start;
   }
 
+  .profile-page__band:focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: -8px;
+  }
+
   .profile-page__band strong {
     font-size: calc(24 * var(--t));
     font-weight: var(--sheet-bold);
