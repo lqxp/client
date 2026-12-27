@@ -362,6 +362,23 @@ const LAYOUT = [
   "--sheet-line: 1.3;",
   "--sheet-line-tight: 1.15;",
   "--sheet-z: 2;",
+  // A poll's bar growing to its share.
+  "--m-poll-fill: 320ms;",
+  // Weights and lines the pages' drawings use beside the three above.
+  "--w-470: 470;",
+  "--w-500: 500;",
+  "--w-550: 550;",
+  "--w-620: 620;",
+  "--w-680: 680;",
+  "--lh-120: 1.2;",
+  "--lh-125: 1.25;",
+  "--lh-135: 1.35;",
+  // Black and white that stay so in both themes (the theme buttons), and the accent dots of Settings.
+  "--pure-black: #000;",
+  "--pure-white: #fff;",
+  "--swatch-blue: #2090ea;",
+  "--swatch-amber: #f59e0b;",
+  "--swatch-emerald: #10b981;",
   // One drawn pixel of layout, and of text (it follows the person's text size).
   "--u: 1px;",
   "--t: 0.0625rem;",
@@ -388,6 +405,7 @@ const ROLE_ALIASES = {
     "--scrollbar-thumb: color-mix(in srgb, var(--c-on-surface) 14%, transparent);",
     "--qr-light: #fff;",
     "--qr-dark: #000;",
+    "--lock-ground: #064a97;",
     // The sheets of the sign-up: the colour of a sheet, held between L .34 and .43 (chroma .12 at most), .87 in light (.07).
     "--sheet-blue: #1d4f90;",
     "--sheet-green: #005e52;",
@@ -417,6 +435,7 @@ const ROLE_ALIASES = {
     "--sheet-error: #ffd9d3;",
   ],
   light: [
+    "--lock-ground: #99c0f6;",
     "--card: var(--c-surface-container-lowest);",
     "--card-in: var(--c-surface-container-low);",
     "--scrollbar-thumb: color-mix(in srgb, var(--c-on-surface) 18%, transparent);",

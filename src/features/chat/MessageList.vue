@@ -525,20 +525,20 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
   }
 
   .feed__face.avatar.is-square {
-    border-radius: 28%;
+    border-radius: var(--group-corner);
   }
 
   .feed__sentence {
     max-inline-size: 560px;
     margin: 0;
     font-size: calc(17 * var(--t));
-    font-weight: 500;
-    line-height: 1.35;
+    font-weight: var(--w-500);
+    line-height: var(--lh-135);
   }
 
   .feed__check.m3-button {
     font-size: calc(16 * var(--t));
-    font-weight: 650;
+    font-weight: var(--sheet-firm);
     --_h: 56px;
     --_r: 28px;
     --_pad: 28px;
@@ -561,7 +561,7 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
     margin: calc(14 * var(--u)) 0 0;
     color: var(--c-on-surface-variant);
     font-size: calc(13 * var(--t));
-    font-weight: 600;
+    font-weight: var(--sheet-plain);
     line-height: calc(26 * var(--t));
   }
 
@@ -570,7 +570,7 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
     margin: calc(14 * var(--u)) 0 0;
     padding: calc(6 * var(--u)) calc(16 * var(--u));
     font-size: calc(13 * var(--t));
-    font-weight: 680;
+    font-weight: var(--w-680);
     line-height: calc(20 * var(--t));
     text-align: center;
   }
@@ -583,8 +583,8 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
     margin: calc(14 * var(--u)) calc(33 * var(--u)) 0;
     color: var(--c-on-surface-variant);
     font-size: calc(13 * var(--t));
-    font-weight: 550;
-    line-height: 1.35;
+    font-weight: var(--w-550);
+    line-height: var(--lh-135);
     --_icon: calc(17 * var(--t));
   }
 
@@ -659,7 +659,7 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
     padding-block: calc(8 * var(--u));
     color: var(--_quiet);
     font-size: calc(13 * var(--t));
-    font-weight: 500;
+    font-weight: var(--w-500);
     line-height: calc(18 * var(--t));
   }
 
@@ -696,13 +696,13 @@ defineExpose({ jumpTo, has: (id: string): boolean => props.messages.some((m) => 
     min-block-size: 48px;
     padding: 0 calc(15 * var(--u)) 0 calc(13 * var(--u));
     border: 0;
-    border-radius: 24px;
+    border-radius: calc(24 * var(--u));
     background-color: var(--c-surface-container-highest);
-    box-shadow: 0 0 0 3px var(--c-surface);
+    box-shadow: 0 0 0 calc(3 * var(--u)) var(--c-surface);
     color: var(--c-on-surface);
     font-family: inherit;
     font-size: calc(14 * var(--t));
-    font-weight: 650;
+    font-weight: var(--sheet-firm);
     --_icon: 22px;
   }
 }

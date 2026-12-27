@@ -306,7 +306,7 @@ function act(): void {
     block-size: 44px;
     padding: 0;
     border: 0;
-    border-radius: 22px;
+    border-radius: calc(22 * var(--u));
     background-color: var(--_fg);
     color: var(--_bg);
     --_icon: 26px;
@@ -316,7 +316,7 @@ function act(): void {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
-    gap: 2.5px;
+    gap: calc(2.5 * var(--u));
     min-inline-size: 0;
     block-size: 24px;
   }
@@ -324,12 +324,12 @@ function act(): void {
   .att-voice__wave > i {
     flex: 1 1 0;
     max-inline-size: 2.5px;
-    border-radius: 1.2px;
+    border-radius: calc(1.2 * var(--u));
     background-color: var(--_quiet, currentColor);
   }
 
   /* While it plays, what is still to come stands back. */
-  .att-voice__wave:has(.is-played) > i:not(.is-played) {
+  .att-voice__wave:has(.is-played) > :not(.is-played) {
     opacity: 0.45;
   }
 
@@ -346,21 +346,21 @@ function act(): void {
     flex: none;
     min-inline-size: 40px;
     min-block-size: 28px;
-    padding-inline: 4px;
+    padding-inline: calc(4 * var(--u));
     border: 0;
-    border-radius: 14px;
+    border-radius: calc(14 * var(--u));
     background-color: var(--_strong, transparent);
     color: inherit;
     font: inherit;
     font-size: calc(13 * var(--t));
     font-variant-numeric: tabular-nums;
-    font-weight: 650;
+    font-weight: var(--sheet-firm);
   }
 
   .att-voice__time {
     font-size: calc(14 * var(--t));
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
+    font-weight: var(--sheet-plain);
   }
 
   .att-file {
@@ -415,8 +415,8 @@ function act(): void {
   }
 
   .att-file .m3-icon-button {
-    margin-block: -2px;
-    margin-inline-end: -4px;
+    margin-block: calc(-2 * var(--u));
+    margin-inline-end: calc(-4 * var(--u));
     --_fg: var(--_ink, var(--c-on-surface));
   }
 
@@ -438,16 +438,16 @@ function act(): void {
 
   .att-file-name {
     font-size: calc(15 * var(--t));
-    font-weight: 620;
-    line-height: 1.25;
+    font-weight: var(--w-620);
+    line-height: var(--lh-125);
     overflow-wrap: anywhere;
   }
 
   .att-file-sub {
     color: var(--_quiet, var(--c-on-surface-variant));
     font-size: calc(13 * var(--t));
-    font-weight: 500;
-    line-height: 1.35;
+    font-weight: var(--w-500);
+    line-height: var(--lh-135);
   }
 
   .att-file__progress {
@@ -456,7 +456,7 @@ function act(): void {
     block-size: 4px;
     margin-block-start: calc(8 * var(--u));
     border: 0;
-    border-radius: 2px;
+    border-radius: calc(2 * var(--u));
     appearance: none;
     background-color: var(--_strong, var(--c-surface-container-highest));
     color: var(--_ink, var(--c-on-surface));
@@ -468,12 +468,12 @@ function act(): void {
   }
 
   .att-file__progress::-webkit-progress-value {
-    border-radius: 2px;
+    border-radius: calc(2 * var(--u));
     background-color: currentColor;
   }
 
   .att-file__progress::-moz-progress-bar {
-    border-radius: 2px;
+    border-radius: calc(2 * var(--u));
     background-color: currentColor;
   }
 }

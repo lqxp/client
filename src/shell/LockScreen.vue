@@ -153,14 +153,10 @@ const tone = computed(() => {
     flex-direction: column;
     min-block-size: 0;
     overflow: hidden;
-    background-color: #064a97;
+    background-color: var(--lock-ground);
     font-family: var(--font);
     --_view: var(--app-viewport-height, 100dvh);
     --_icon: calc(22 * var(--u));
-  }
-
-  :root[data-theme="light"] .lock {
-    background-color: #99c0f6;
   }
 
   .lock__picture {
@@ -192,8 +188,8 @@ const tone = computed(() => {
     margin: 0 calc(8 * var(--u)) calc(8 * var(--u));
     outline: none;
     font-size: min(calc(28 * var(--t)), 9.5vw);
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: var(--sheet-bold);
+    line-height: var(--lh-120);
     overflow-wrap: anywhere;
   }
 
@@ -215,7 +211,7 @@ const tone = computed(() => {
 
   .lock__lead {
     font-size: calc(18 * var(--t));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 
   .lock__facts {
@@ -254,7 +250,7 @@ const tone = computed(() => {
     caret-color: currentColor;
   }
 
-  .lock .lock__field .big-field__input::placeholder {
+  :where(.lock) .lock__field .big-field__input::placeholder {
     color: var(--_quiet);
     opacity: 1;
   }
@@ -269,7 +265,7 @@ const tone = computed(() => {
     outline-color: var(--_ink);
   }
 
-  .lock .lock__field.is-error:not(:focus-within) {
+  :where(.lock) .lock__field.is-error:not(:focus-within) {
     outline: none;
   }
 
@@ -323,7 +319,7 @@ const tone = computed(() => {
   .lock__ways {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px;
+    gap: calc(2 * var(--u));
     margin-block-start: calc(8 * var(--u));
     overflow: hidden;
     border-radius: calc(20 * var(--u));
@@ -336,7 +332,7 @@ const tone = computed(() => {
     font-size: calc(16 * var(--t));
   }
 
-  @media (width >= 640px) {
+  @media (width >= 600px) {
     .lock:not(.is-preview) .lock__panel {
       align-self: flex-end;
       inline-size: calc(500 * var(--u));
@@ -346,8 +342,8 @@ const tone = computed(() => {
     }
 
     /* The picture rounds where it meets the panel. */
-    .lock:not(.is-preview) .lock__panel::before,
-    .lock:not(.is-preview) .lock__panel::after {
+    :where(.lock:not(.is-preview)) .lock__panel::before,
+    :where(.lock:not(.is-preview)) .lock__panel::after {
       position: absolute;
       inline-size: 12px;
       block-size: 12px;
@@ -355,8 +351,8 @@ const tone = computed(() => {
       content: "";
     }
 
-    .lock:not(.is-preview) .lock__panel::before { inset: auto 0 100% auto; }
-    .lock:not(.is-preview) .lock__panel::after { inset: auto 100% 0 auto; }
+    :where(.lock:not(.is-preview)) .lock__panel::before { inset: auto 0 100% auto; }
+    :where(.lock:not(.is-preview)) .lock__panel::after { inset: auto 100% 0 auto; }
 
     .lock:not(.is-preview) .lock__title {
       margin-inline: calc(12 * var(--u));
@@ -380,7 +376,7 @@ const tone = computed(() => {
   }
 
   /* Taller than the window: the panel scrolls, some of the picture stays. */
-  @media (width >= 640px) and (height < 620px) {
+  @media (width >= 600px) and (height < 620px) {
     .lock:not(.is-preview) .lock__panel {
       overflow: hidden auto;
     }

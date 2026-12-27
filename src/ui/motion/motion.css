@@ -270,7 +270,7 @@
    */
   /* A poll's bar: grows to its share when it appears and follows each vote. */
   .motion-fill {
-    transition: inline-size 320ms var(--easing-standard);
+    transition: inline-size var(--m-poll-fill) var(--easing-standard);
   }
 
   @starting-style {

@@ -91,7 +91,7 @@ const subjects = computed<Subject[]>(() => [
 
   .huge .about__name {
     font-size: calc(32 * var(--t));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 
   .about__line {

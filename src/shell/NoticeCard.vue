@@ -97,15 +97,15 @@ const props = withDefaults(defineProps<{ tone?: "alarm" | "info"; title?: string
   .page-word .notice-card__text {
     gap: calc(6 * var(--u));
     font-size: calc(15 * var(--t));
-    font-weight: 500;
-    line-height: 1.3;
+    font-weight: var(--w-500);
+    line-height: var(--sheet-line);
   }
 
   .page-word .notice-card__title {
     padding-inline: calc(4 * var(--u));
     font-size: calc(20 * var(--t));
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: var(--sheet-bold);
+    line-height: var(--lh-120);
   }
 
   .page-word p {
@@ -135,18 +135,18 @@ const props = withDefaults(defineProps<{ tone?: "alarm" | "info"; title?: string
   }
 
   /* The others: a hollow of the page. */
-  .app-frame__detail[data-sheet] .notice-card:not(.page-word) {
+  :where(.app-frame__detail[data-sheet]) .notice-card:not(.page-word) {
     border-radius: calc(20 * var(--u));
     background-color: var(--_strong);
     color: var(--_ink);
   }
 
-  .app-frame__detail[data-sheet] .notice-card--alarm:not(.page-word) {
+  :where(.app-frame__detail[data-sheet]) .notice-card--alarm:not(.page-word) {
     background-color: var(--sheet-changed);
     color: var(--sheet-ink);
   }
 
-  .app-frame__detail[data-sheet] .notice-card:not(.page-word) .m3-button {
+  :where(.app-frame__detail[data-sheet]) .notice-card:not(.page-word) .m3-button {
     --_bg: transparent;
     --_fg: inherit;
   }

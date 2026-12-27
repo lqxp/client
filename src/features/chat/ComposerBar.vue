@@ -410,15 +410,15 @@ function onFiles(event: Event): void {
   }
 
   .composer .m3-interactive:focus-visible,
-  .composer .m3-interactive:focus-visible .m3-ring {
+  :where(.composer) .m3-interactive:focus-visible .m3-ring {
     outline-color: currentColor;
   }
 
   .composer__blocked {
     margin: 0;
     padding-inline: calc(16 * var(--u));
-    font-weight: 500;
-    line-height: 1.3;
+    font-weight: var(--w-500);
+    line-height: var(--sheet-line);
   }
 
   .composer__context {
@@ -434,12 +434,12 @@ function onFiles(event: Event): void {
     flex: 1 1 auto;
     min-inline-size: 0;
     font-size: calc(14 * var(--t));
-    line-height: 1.3;
+    line-height: var(--sheet-line);
   }
 
   .composer__context-text > strong {
     font-size: calc(13 * var(--t));
-    font-weight: 680;
+    font-weight: var(--w-680);
   }
 
   .composer__context-text > span {
@@ -462,9 +462,9 @@ function onFiles(event: Event): void {
     align-items: flex-end;
     min-inline-size: 0;
     min-block-size: 52px;
-    padding: 2px 4px;
+    padding: calc(2 * var(--u)) calc(4 * var(--u));
     box-sizing: border-box;
-    border-radius: 26px;
+    border-radius: calc(26 * var(--u));
     background-color: var(--_strong, var(--c-surface-container-high));
     --_icon: 24px;
   }
@@ -475,7 +475,7 @@ function onFiles(event: Event): void {
   }
 
   .composer__field.is-plain {
-    padding-inline-start: 18px;
+    padding-inline-start: calc(18 * var(--u));
   }
 
   .composer__field.is-invalid {
@@ -488,14 +488,14 @@ function onFiles(event: Event): void {
     min-inline-size: 0;
     max-block-size: var(--chat-composer-max);
     margin: 0;
-    padding: 10px 2px;
+    padding: calc(10 * var(--u)) calc(2 * var(--u));
     border: 0;
     background: none;
     color: inherit;
     font: inherit;
     font-size: calc(16 * var(--t));
-    font-weight: 470;
-    line-height: 1.3;
+    font-weight: var(--w-470);
+    line-height: var(--sheet-line);
     resize: none;
     field-sizing: content;
   }
@@ -524,7 +524,7 @@ function onFiles(event: Event): void {
     --_fg: var(--_ink);
   }
 
-  .composer .composer__send:disabled .m3-icon-button__container {
+  :where(.composer) .composer__send:disabled .m3-icon-button__container {
     background-color: var(--_strong, var(--c-surface-container-high));
     color: var(--_quiet, var(--c-on-surface-variant));
   }
@@ -567,7 +567,7 @@ function onFiles(event: Event): void {
 
   .composer__budget.is-over {
     color: inherit;
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 
   .composer__field [aria-expanded="true"] .m3-icon-button__container {

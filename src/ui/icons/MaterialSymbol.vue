@@ -21,7 +21,9 @@ const paths = computed(() => (props.small && props.icon.small) || props.icon);
 </template>
 
 <style scoped>
-  [dir="rtl"] .is-mirrored {
-    scale: -1 1;
+  @layer primitives {
+    [dir="rtl"] .is-mirrored {
+      scale: -1 1;
+    }
   }
 </style>

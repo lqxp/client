@@ -71,21 +71,21 @@ const message = computed(() => {
     align-items: center;
     column-gap: calc(12 * var(--u));
     min-block-size: 52px;
-    padding: 2px 18px;
+    padding: calc(2 * var(--u)) calc(18 * var(--u));
     box-sizing: border-box;
-    border-radius: 26px;
+    border-radius: calc(26 * var(--u));
     background-color: var(--_strong, var(--c-surface-container-high));
   }
 
   .voice-rec[data-voice-phase="locked"] .voice-rec__field {
-    padding-inline-start: 4px;
+    padding-inline-start: calc(4 * var(--u));
   }
 
   .voice-rec__dot {
     flex: none;
     inline-size: 10px;
     block-size: 10px;
-    border-radius: 5px;
+    border-radius: calc(5 * var(--u));
     background-color: var(--sheet-recording);
   }
 
@@ -93,7 +93,7 @@ const message = computed(() => {
     flex: none;
     font-size: calc(16 * var(--t));
     font-variant-numeric: tabular-nums;
-    font-weight: 650;
+    font-weight: var(--sheet-firm);
   }
 
   .voice-rec__level {
@@ -101,7 +101,7 @@ const message = computed(() => {
     flex: 1 1 0;
     align-items: center;
     justify-content: flex-end;
-    gap: 2.5px;
+    gap: calc(2.5 * var(--u));
     min-inline-size: 0;
     block-size: 24px;
     overflow: hidden;
@@ -110,7 +110,7 @@ const message = computed(() => {
   .voice-rec__level > i {
     flex: none;
     inline-size: 2.5px;
-    border-radius: 1.2px;
+    border-radius: calc(1.2 * var(--u));
     background-color: currentColor;
   }
 
@@ -124,8 +124,8 @@ const message = computed(() => {
     margin: 0 calc(-60 * var(--u)) calc(10 * var(--u)) calc(16 * var(--u));
     color: var(--_quiet, var(--c-on-surface-variant));
     font-size: calc(13 * var(--t));
-    font-weight: 550;
-    line-height: 1.35;
+    font-weight: var(--w-550);
+    line-height: var(--lh-135);
   }
 
   .voice-rec__message {
@@ -133,8 +133,8 @@ const message = computed(() => {
     min-inline-size: 0;
     margin: 0;
     font-size: calc(14 * var(--t));
-    font-weight: 550;
-    line-height: 1.3;
+    font-weight: var(--w-550);
+    line-height: var(--sheet-line);
   }
 
   .voice-rec .m3-button--text {

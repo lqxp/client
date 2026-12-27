@@ -170,7 +170,7 @@ function onInput(event: Event): void {
     background-color: var(--_ink);
   }
 
-  .m3-slider.is-big .m3-slider__input:focus-visible ~ .m3-slider__handle {
+  :where(.m3-slider.is-big) .m3-slider__input:focus-visible ~ .m3-slider__handle {
     outline-color: var(--_f);
     outline-offset: -5px;
   }

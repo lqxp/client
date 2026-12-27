@@ -377,7 +377,7 @@ function cancelPress(): void {
     color: var(--_fg);
     font-family: var(--font);
     font-size: calc(16 * var(--t));
-    font-weight: 470;
+    font-weight: var(--w-470);
     line-height: calc(22 * var(--t));
     overflow-wrap: anywhere;
     --_bg: var(--_f);
@@ -430,15 +430,15 @@ function cancelPress(): void {
   .poll .settings-block__hint {
     color: var(--_quiet);
     font-size: calc(13 * var(--t));
-    font-weight: 600;
+    font-weight: var(--sheet-plain);
     line-height: calc(20 * var(--t));
   }
 
   .poll__question {
     margin-block-end: calc(12 * var(--u));
     font-size: calc(19 * var(--t));
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: var(--sheet-bold);
+    line-height: var(--lh-125);
   }
 
   .poll__option {
@@ -452,13 +452,13 @@ function cancelPress(): void {
     background: none;
     color: var(--_ink);
     font: inherit;
-    font-weight: 550;
+    font-weight: var(--w-550);
     text-align: start;
     --_icon: 24px;
   }
 
   .poll__option.is-mine {
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 
   .poll__fill {
@@ -473,7 +473,7 @@ function cancelPress(): void {
     --_chat: color-mix(in srgb, var(--chat-dark, var(--sheet-slate)) 45%, var(--_f));
   }
 
-  :root[data-theme="light"] .poll__option[data-lost] {
+  :where(:root[data-theme="light"]) .poll__option[data-lost] {
     --_chat: color-mix(in srgb, var(--chat-light, var(--sheet-slate)) 45%, var(--_f));
   }
 
@@ -551,7 +551,7 @@ function cancelPress(): void {
     color: inherit;
     font-family: inherit;
     font-size: calc(14 * var(--t));
-    font-weight: 680;
+    font-weight: var(--w-680);
     line-height: calc(20 * var(--t));
     text-align: start;
   }
@@ -600,7 +600,7 @@ function cancelPress(): void {
     color: var(--_meta);
     font-size: calc(12 * var(--t));
     font-variant-numeric: tabular-nums;
-    font-weight: 500;
+    font-weight: var(--w-500);
     line-height: calc(20 * var(--t));
     --_icon: calc(16 * var(--t));
   }
@@ -611,7 +611,7 @@ function cancelPress(): void {
   .bubble__thread {
     min-inline-size: 24px;
     min-block-size: 24px;
-    margin-block: -2px;
+    margin-block: calc(-2 * var(--u));
     /* Over what it reaches into by those 2 px (the reactions), or it is under 24 px. */
     position: relative;
     padding: 0;
@@ -622,7 +622,7 @@ function cancelPress(): void {
   }
 
   .bubble__thread {
-    font-weight: 680;
+    font-weight: var(--w-680);
   }
 
   .bubble__edited::after,
@@ -654,7 +654,7 @@ function cancelPress(): void {
     margin: 0;
     color: var(--_quiet);
     font-size: calc(13 * var(--t));
-    font-weight: 600;
+    font-weight: var(--sheet-plain);
     line-height: calc(20 * var(--t));
     --_icon: calc(17 * var(--t));
   }
@@ -672,8 +672,8 @@ function cancelPress(): void {
     background-color: var(--_strong);
     color: var(--_ink);
     font-size: calc(14 * var(--t));
-    font-weight: 650;
-    line-height: 1.25;
+    font-weight: var(--sheet-firm);
+    line-height: var(--lh-125);
     --_icon: 22px;
   }
 
@@ -705,14 +705,14 @@ function cancelPress(): void {
 
   .reply-card__author {
     font-size: calc(13 * var(--t));
-    font-weight: 680;
-    line-height: 1.25;
+    font-weight: var(--w-680);
+    line-height: var(--lh-125);
   }
 
   .reply-card__text {
     color: var(--_quiet);
     font-size: calc(14 * var(--t));
-    line-height: 1.25;
+    line-height: var(--lh-125);
   }
 
   .reactions {
@@ -729,13 +729,13 @@ function cancelPress(): void {
     min-block-size: 28px;
     padding: 0 calc(10 * var(--u)) 0 calc(9 * var(--u));
     border: 0;
-    border-radius: 14px;
+    border-radius: calc(14 * var(--u));
     background-color: var(--_strong);
     color: var(--_ink);
     font: inherit;
     font-size: calc(13 * var(--t));
     font-variant-numeric: tabular-nums;
-    font-weight: 650;
+    font-weight: var(--sheet-firm);
   }
 
   .reaction__emoji {
@@ -785,8 +785,8 @@ function cancelPress(): void {
   .pick {
     display: flex;
     align-items: center;
-    padding: 2px 6px;
-    border-radius: 22px;
+    padding: calc(2 * var(--u)) calc(6 * var(--u));
+    border-radius: calc(22 * var(--u));
     background-color: var(--c-surface-container-highest);
     color: var(--c-on-surface);
     --_icon: 22px;
@@ -799,7 +799,7 @@ function cancelPress(): void {
     block-size: 40px;
     padding: 0;
     border: 0;
-    border-radius: 20px;
+    border-radius: calc(20 * var(--u));
     background: none;
     color: inherit;
     font-size: var(--t-title-large-size);

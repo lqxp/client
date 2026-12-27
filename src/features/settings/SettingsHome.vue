@@ -128,8 +128,8 @@ function says(id: PageId): string {
   .settings-home__title {
     margin: 0;
     font-size: calc(28 * var(--t));
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: var(--sheet-bold);
+    line-height: var(--lh-120);
   }
 
   .settings-home__search {
@@ -274,7 +274,7 @@ function says(id: PageId): string {
     overflow: hidden;
     border-radius: calc(16 * var(--u));
     font-size: calc(15 * var(--t));
-    font-weight: 600;
+    font-weight: var(--sheet-plain);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -304,11 +304,11 @@ function says(id: PageId): string {
     inline-size: calc(34 * var(--u));
     block-size: calc(34 * var(--u));
     border-radius: 50%;
-    background-color: #2090ea;
+    background-color: var(--swatch-blue);
   }
 
-  .settings-home__dots [data-accent="amber"] { background-color: #f59e0b; }
-  .settings-home__dots [data-accent="emerald"] { background-color: #10b981; }
+  .settings-home__dots [data-accent="amber"] { background-color: var(--swatch-amber); }
+  .settings-home__dots [data-accent="emerald"] { background-color: var(--swatch-emerald); }
 
   .settings-home__dots i + i {
     margin-inline-start: calc(-8 * var(--u));
@@ -364,14 +364,14 @@ function says(id: PageId): string {
       border-end-end-radius: 0;
     }
 
-    .settings-home__line.is-open:nth-child(n)::before,
-    .settings-home__line.is-open:nth-child(n)::after {
+    .settings-home__line:where(.is-open):nth-child(n)::before,
+    .settings-home__line:where(.is-open):nth-child(n)::after {
       inset-inline: auto 0;
       display: block;
     }
 
-    .settings-home__line.is-open:nth-child(n)::before { background: radial-gradient(circle at 0 0, transparent 12px, var(--_f) 12.5px); }
-    .settings-home__line.is-open:nth-child(n)::after { background: radial-gradient(circle at 0 100%, transparent 12px, var(--_f) 12.5px); }
+    .settings-home__line:where(.is-open):nth-child(n)::before { background: radial-gradient(circle at 0 0, transparent 12px, var(--_f) 12.5px); }
+    .settings-home__line:where(.is-open):nth-child(n)::after { background: radial-gradient(circle at 0 100%, transparent 12px, var(--_f) 12.5px); }
 
     .settings-home__open {
       min-block-size: calc(93 * var(--u));

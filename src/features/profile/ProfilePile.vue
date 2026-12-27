@@ -286,7 +286,7 @@ const links = computed(() => props.blocks.links.map((link) => ({ label: link.lab
     flex-wrap: wrap;
     gap: var(--s-8);
     margin: 0;
-    padding: 0;
+    padding: 0 0 var(--s-24);
     list-style: none;
   }
 
@@ -298,10 +298,6 @@ const links = computed(() => props.blocks.links.map((link) => ({ label: link.lab
   .profile-pile__add .profile-pile__title {
     justify-content: flex-start;
     inline-size: 100%;
-  }
-
-  .profile-pile__choices {
-    padding-block-end: var(--s-24);
   }
 
   .profile-pile__choice {

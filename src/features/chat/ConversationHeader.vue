@@ -106,7 +106,7 @@ const { t } = useI18n();
   }
 
   .conversation-header .m3-interactive:focus-visible,
-  .conversation-header .m3-interactive:focus-visible .m3-ring {
+  :where(.conversation-header) .m3-interactive:focus-visible .m3-ring {
     outline-color: currentColor;
   }
 
@@ -118,7 +118,7 @@ const { t } = useI18n();
     block-size: 48px;
     padding: 0;
     border: 0;
-    border-radius: 24px;
+    border-radius: calc(24 * var(--u));
     background: none;
   }
 
@@ -127,7 +127,7 @@ const { t } = useI18n();
   }
 
   .conversation-header__who .avatar.is-square {
-    border-radius: 28%;
+    border-radius: var(--group-corner);
   }
 
   .conversation-header__titles {
@@ -153,7 +153,7 @@ const { t } = useI18n();
     min-inline-size: 0;
     margin: 0;
     font-size: calc(18 * var(--t));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
     line-height: calc(23 * var(--t));
     --_icon: calc(18 * var(--t));
   }
@@ -177,7 +177,7 @@ const { t } = useI18n();
     overflow: hidden;
     color: var(--_quiet, var(--c-on-surface-variant));
     font-size: calc(13 * var(--t));
-    font-weight: 550;
+    font-weight: var(--w-550);
     line-height: calc(20 * var(--t));
     white-space: nowrap;
     --_icon: calc(16 * var(--t));

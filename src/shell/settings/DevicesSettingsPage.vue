@@ -101,7 +101,7 @@ const subjects = computed<Subject[]>(() => [
 @layer components {
   .huge .kept-size {
     font-size: calc(32 * var(--t));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 }
 </style>

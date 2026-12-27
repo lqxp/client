@@ -70,8 +70,8 @@ const kind = computed<"offline" | "reconnecting" | null>(() => (!online.value ? 
     gap: calc(11 * var(--u));
     margin: calc(12 * var(--u)) calc(28 * var(--u)) 0;
     font-size: calc(14 * var(--t));
-    font-weight: 600;
-    line-height: 1.3;
+    font-weight: var(--sheet-plain);
+    line-height: var(--sheet-line);
     --_icon: 22px;
   }
 }

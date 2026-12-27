@@ -193,25 +193,21 @@ function onPicked(event: Event): void {
     font-size: calc(20 * var(--t));
   }
 
-  /* After the rule above, which it has to beat. */
-  .huge .ap-theme [data-value="system"] {
-    flex-basis: 100%;
-  }
-
-  .huge .ap-theme .m3-choice__option .m3-icon {
+  .ap-theme .m3-choice__option .m3-icon {
     display: block;
   }
 
-  .huge .ap-theme [data-value="dark"] { background-color: #000; color: #fff; }
-  .huge .ap-theme [data-value="light"] { background-color: #fff; color: #000; }
+  .huge .ap-theme [data-value="dark"] { background-color: var(--pure-black); color: var(--pure-white); }
+  .huge .ap-theme [data-value="light"] { background-color: var(--pure-white); color: var(--pure-black); }
 
-  .huge .ap-theme .m3-choice__option.is-selected:not([data-value="system"]) {
+  :where(.huge .ap-theme) .m3-choice__option.is-selected:not([data-value="system"]) {
     outline: 3px solid var(--_ink);
     outline-offset: 4px;
   }
 
   .huge .ap-theme [data-value="system"] {
-    /* A long word at 200 % goes under its ring and has the whole row. */
+    /* The whole row (after the rule of the two others, which this beats); a long word at 200 % goes under its ring. */
+    flex-basis: 100%;
     flex-wrap: wrap;
     justify-content: flex-start;
     min-block-size: 48px;
@@ -221,7 +217,7 @@ function onPicked(event: Event): void {
     font-size: calc(16 * var(--t));
   }
 
-  .huge .ap-theme [data-value="system"]::before {
+  .ap-theme [data-value="system"]::before {
     box-sizing: border-box;
     inline-size: calc(26 * var(--u));
     block-size: calc(26 * var(--u));
@@ -230,7 +226,7 @@ function onPicked(event: Event): void {
     content: "";
   }
 
-  .huge .ap-theme [data-value="system"].is-selected::before {
+  :where(.ap-theme) [data-value="system"].is-selected::before {
     border: calc(8 * var(--u)) solid var(--sheet-ink);
   }
 
@@ -273,13 +269,13 @@ function onPicked(event: Event): void {
   }
 
   .huge .ap-colours .m3-swatch,
-  .huge .ap-colours .m3-swatch.is-selected {
+  :where(.huge) .ap-colours .m3-swatch.is-selected {
     position: relative;
     border-radius: 50%;
-    color: #000;
+    color: var(--pure-black);
   }
 
-  .huge .ap-colours .m3-swatch.is-selected {
+  :where(.huge) .ap-colours .m3-swatch.is-selected {
     outline: 4px solid var(--_ink);
     outline-offset: 4px;
   }
@@ -288,7 +284,7 @@ function onPicked(event: Event): void {
     display: none;
   }
 
-  .huge .ap-colours .ap-custom:not(.is-selected) {
+  :where(.huge) .ap-colours .ap-custom:not(.is-selected) {
     color: var(--_ink);
   }
 
@@ -310,7 +306,7 @@ function onPicked(event: Event): void {
     display: flex;
     align-items: center;
     gap: calc(14 * var(--u));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
     font-size: calc(17 * var(--u));
   }
 

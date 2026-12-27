@@ -128,7 +128,7 @@ function choose(action: MenuAction): void {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
-    gap: 2px;
+    gap: calc(2 * var(--u));
     overflow: hidden;
     border-radius: calc(20 * var(--u));
   }
@@ -173,7 +173,7 @@ function choose(action: MenuAction): void {
     background-color: var(--sheet-ink);
     color: var(--sheet-on-ink);
     font-size: calc(17 * var(--t));
-    font-weight: 700;
+    font-weight: var(--sheet-bold);
   }
 
   .message-menu .message-menu__main:focus-visible {
@@ -185,10 +185,8 @@ function choose(action: MenuAction): void {
   }
 
   /* The last one alone on its line takes the whole of it. */
-  @media (width >= 380px) {
-    .message-menu__item:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
+  .message-menu__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .action-menu__divider {

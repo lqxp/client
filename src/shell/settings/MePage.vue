@@ -72,7 +72,7 @@ onMounted(() => {
 
   .me-page__back {
     position: absolute;
-    z-index: 2;
+    z-index: var(--sheet-z);
     margin: calc(12 * var(--u)) calc(4 * var(--u));
     color: inherit;
   }
@@ -96,7 +96,7 @@ onMounted(() => {
     border-radius: 0;
   }
 
-  .me-page .banner-settings .banner-settings__preview[data-banner-preview="none"] {
+  :where(.me-page) .banner-settings .banner-settings__preview[data-banner-preview="none"] {
     background-color: var(--_f);
     mask-image: none;
   }
@@ -125,7 +125,7 @@ onMounted(() => {
     --_icon: calc(18 * var(--u));
   }
 
-  .me-page .profile-page__photo-tools [data-avatar-pick] .m3-icon-button__container {
+  :where(.me-page) [data-avatar-pick] .m3-icon-button__container {
     background-color: var(--sheet-ink);
     color: var(--_f);
   }
