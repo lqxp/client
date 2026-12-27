@@ -735,6 +735,7 @@
       }
     },
     "recovery": {
+      "replace": "Wymień moje słowa odzyskiwania",
       "wordsLabel": "Słowa odzyskiwania, po kolei",
       "next": "Dalej",
       "wordNumber": "Słowo {number}",

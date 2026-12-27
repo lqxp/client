@@ -718,6 +718,7 @@
       "pending": "{count} en attente d’envoi."
     },
     "recovery": {
+      "replace": "Remplacer mes mots de récupération",
       "wordsLabel": "Mots de récupération, dans l’ordre",
       "next": "Continuer",
       "wordNumber": "Mot {number}",

@@ -718,6 +718,7 @@
       }
     },
     "recovery": {
+      "replace": "Cambiar mis palabras de recuperación",
       "wordsLabel": "Palabras de recuperación, en orden",
       "next": "Continuar",
       "wordNumber": "Palabra {number}",

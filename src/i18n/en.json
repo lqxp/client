@@ -703,6 +703,7 @@
       "pending": "{count} waiting to be sent."
     },
     "recovery": {
+      "replace": "Replace my recovery words",
       "wordsLabel": "Recovery words, in order",
       "next": "Continue",
       "wordNumber": "Word {number}",

@@ -727,6 +727,8 @@ export interface Operations {
   "account.delete": { args: { password: string }; result: Snapshot };
   /** New 24 recovery words, in the worker's memory only until confirmed. */
   "recovery.generate": { args: Record<never, never>; result: RecoveryChallenge };
+  /** 24 words that replace the present ones once confirmed: only when the person asked. */
+  "recovery.replace": { args: Record<never, never>; result: RecoveryChallenge };
   /** `answers[i]`: the word at `confirm[i]` of the challenge. */
   "recovery.confirm": { args: { password: string; answers: string[] }; result: Snapshot };
   /** The person has read `recoveryChange`. */

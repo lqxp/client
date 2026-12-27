@@ -889,6 +889,7 @@ export const SCREENS = {
   "vault-both": vault({ vault: { passphrase: true, webauthn: PASSKEY, maxFailures: 10 } }),
   "vault-passkey-only": vault({ vault: { webauthn: PASSKEY } }),
   "vault-locked": vault({ lock: true, vault: { locked: true, passphrase: true, webauthn: PASSKEY } }),
+  "recovery-words": (): VNode => h(defineAsyncComponent(() => import("@/shell/RecoverySetup.vue"))),
   "profile-choice": (): VNode => h(defineAsyncComponent(() => import("@/shell/ProfileChoice.vue"))),
   "settings-backups": (): VNode => h(SettingsMock, { fixture: SETTINGS_BACKUPS, detailOpen: true }),
   "settings-profile": (): VNode => h(SettingsMock, { fixture: SETTINGS_PROFILE, detailOpen: true }),

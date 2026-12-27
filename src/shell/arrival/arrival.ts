@@ -25,6 +25,9 @@ if (typeof window !== "undefined") window.addEventListener("pagehide", heldPassw
 /** The account whose 24 words are on the page: it stays there although the server already has them. */
 export const wordsShownFor = ref<AccountId | null>();
 
+/** The words on the page are to replace the account's present ones: asked for in Settings, and can be left. */
+export const replacingWords = ref(false);
+
 /** The picture chosen at sign-up could not be saved: said over the chats. */
 export const photoFailed = ref(false);
 

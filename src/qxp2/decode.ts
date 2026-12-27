@@ -1939,6 +1939,8 @@ function unnamedRequest(value: Fields): UnnamedRequest | null {
         return { id, op: "account.delete", password: str(value, "password", p, MAX_CREDENTIAL) };
       case "recovery.generate":
         return { id, op: "recovery.generate" };
+      case "recovery.replace":
+        return { id, op: "recovery.replace" };
       case "recovery.changeSeen":
         return { id, op: "recovery.changeSeen" };
       case "recovery.confirm":
@@ -2462,7 +2464,7 @@ const OPS: readonly Op[] = [
   "contacts.safetyNumber", "contacts.setVerified", "contacts.confirmKey", "contacts.checkFailed", "diagnostics", "vault.unlockPassphrase", "vault.unlockWebAuthn",
   "vault.lock", "vault.readable", "vault.setPassphrase", "vault.setWebAuthn", "vault.removeProtection", "vault.setAutoLock",
   "vault.setMaxFailures", "accounts.switch", "accounts.add", "account.changePassword", "account.delete",
-  "recovery.generate", "recovery.confirm", "recovery.changeSeen", "recovery.check", "recovery.login", "contacts.safety", "contacts.verifyQr",
+  "recovery.generate", "recovery.replace", "recovery.confirm", "recovery.changeSeen", "recovery.check", "recovery.login", "contacts.safety", "contacts.verifyQr",
   "contacts.block", "contacts.unblock", "contacts.remove", "contacts.decodeQr", "release.check",
   "invites.createCode", "invites.acceptCode", "backup.now", "backup.restore", "feed.reconnect", "feed.acknowledgeSplitView",
   "conversations.toggleReaction", "conversations.editHistory", "settings.get", "settings.set", "settings.applyProfile",
@@ -2636,6 +2638,7 @@ export function decodeWorkerMessage(value: unknown): WorkerMessage | null {
         return { id, op, ok: true, result: new Uint8Array(r) };
       }
       case "recovery.generate":
+      case "recovery.replace":
         return { id, op, ok: true, result: recoveryChallenge(r, "result") };
       case "contacts.badges":
       case "contacts.setBadge":

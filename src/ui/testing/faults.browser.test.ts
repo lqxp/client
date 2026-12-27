@@ -167,3 +167,21 @@ test("the privacy profile to choose: each way applies its own", async () => {
   expect(await page.evaluate(() => Reflect.get(window, "__asked") as string[])).toEqual(["maximum", "standard"]);
   await page.context().close();
 }, 60_000);
+
+test("replacing the recovery words draws replacing ones, never a first list", async () => {
+  const page = await open("settings-backups");
+  await page.locator("[data-recovery-replace]").waitFor();
+  await page.evaluate(async () => {
+    const path = "/src/ui/testing/fakeWorker.ts";
+    const { useFakeWorker } = (await import(/* @vite-ignore */ path)) as typeof Fake;
+    const asked: string[] = [];
+    Reflect.set(window, "__asked", asked);
+    const words = { words: Array.from({ length: 24 }, () => "abandon"), confirm: [1, 5, 9] };
+    useFakeWorker({ "recovery.replace": () => (asked.push("replace"), words), "recovery.generate": () => (asked.push("generate"), words) });
+  });
+  await page.locator("[data-recovery-replace]").click();
+  await page.evaluate(() => (location.hash = "#/screens/recovery-words"));
+  await page.locator("[data-recovery-words]").waitFor({ timeout: 5_000 });
+  expect(await page.evaluate(() => Reflect.get(window, "__asked") as string[])).toEqual(["replace"]);
+  await page.context().close();
+}, 60_000);

@@ -20,7 +20,7 @@ import PilePage from "@/shell/arrival/PilePage.vue";
 import PileWay from "@/shell/arrival/PileWay.vue";
 import { atDue, atNames } from "@/shell/arrival/atName";
 import BusyCube from "@/shell/arrival/BusyCube.vue";
-import { heldPassword, saveText, useSlow, wordsShownFor } from "@/shell/arrival/arrival";
+import { heldPassword, saveText, useSlow, wordsShownFor, replacingWords } from "@/shell/arrival/arrival";
 import BigField from "@/ui/BigField.vue";
 import { check } from "@/ui/icons/symbols";
 
@@ -55,7 +55,7 @@ const stack = useTemplateRef<HTMLElement>("stack");
 async function draw(): Promise<void> {
   error.value = "";
   try {
-    const drawn = await session.recovery.generate();
+    const drawn = await (replacingWords.value ? session.recovery.replace() : session.recovery.generate());
     answers.value = drawn.confirm.map(() => "");
     challenge.value = drawn;
   } catch (err) {
@@ -75,6 +75,7 @@ onBeforeRouteLeave(() => !unsafe() || window.confirm(t("shell.arrival.wordsWarn"
 onBeforeUnmount(() => {
   window.removeEventListener("beforeunload", hold);
   wordsShownFor.value = undefined;
+  replacingWords.value = false;
   heldPassword.drop();
 });
 
@@ -175,7 +176,7 @@ async function typedBack(): Promise<void> {
   <div ref="stack" class="arrival-stack" data-recovery-setup>
     <Transition :name="move" appear>
       <BusyCube v-if="slow" key="busy" :label="t('shell.arrival.savingWords')" />
-      <PilePage v-else-if="step === 'words'" key="words" :title="t('shell.arrival.myWords')" title-id="recovery-title" kind="words" ground="gold" :error="error" data-arrival="recovery" @submit="next">
+      <PilePage v-else-if="step === 'words'" key="words" :title="t('shell.arrival.myWords')" title-id="recovery-title" kind="words" ground="gold" :above="replacingWords && !registered ? 'slate' : ''" @back="leave" :error="error" data-arrival="recovery" @submit="next">
         <template v-if="challenge">
           <p v-if="again" data-recovery-again>{{ t("shell.arrival.fresh") }}</p>
           <BigField v-if="asks" v-model="typed" type="password" :label="t('shell.arrival.password')" name="recoveryPassword" autocomplete="current-password" :maxlength="1024" :tone="wrong === 'password' ? 'no' : ''" :describedby="error ? 'recovery-title' : ''" @update:model-value="fail('')" />

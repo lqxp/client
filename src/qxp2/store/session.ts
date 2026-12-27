@@ -352,6 +352,7 @@ export const session = {
   /** Recovery words: drawn and checked on this device, never stored. */
   recovery: {
     generate: (): Promise<RecoveryChallenge> => call("recovery.generate", { account: shownAccount() }),
+    replace: (): Promise<RecoveryChallenge> => call("recovery.replace", { account: shownAccount() }),
     confirm: async (password: string, answers: string[]) => setSnapshot(await call("recovery.confirm", { account: shownAccount(), password, answers })),
     check: (words: string): Promise<boolean> => call("recovery.check", { words }),
     changeSeen: async () => setSnapshot(await call("recovery.changeSeen", { account: shownAccount() })),

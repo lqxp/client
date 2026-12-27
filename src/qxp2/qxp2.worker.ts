@@ -1407,6 +1407,8 @@ async function handle(req: WorkerRequest): Promise<WorkerResponse> {
       return { id, op: req.op, ok: true, result: snapshot() };
     case "recovery.generate":
       return { id, op: req.op, ok: true, result: recoveryChallenge(requireAccount().c.recoveryGenerate()) };
+    case "recovery.replace":
+      return { id, op: req.op, ok: true, result: recoveryChallenge(requireAccount().c.recoveryReplace()) };
     case "recovery.confirm":
       await requireAccount().c.recoveryConfirm(req.password, req.answers);
       return { id, op: req.op, ok: true, result: await changed() };

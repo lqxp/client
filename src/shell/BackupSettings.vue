@@ -15,6 +15,7 @@ import { errorCode } from "@/qxp2/client";
 import type { ErrorCode, RestoredBackupView } from "@/qxp2/protocol";
 import { errorText } from "@/shell/errors";
 import BackupRestoreResult from "@/shell/BackupRestoreResult.vue";
+import { replacingWords, wordsShownFor } from "@/shell/arrival/arrival";
 
 const { t } = useI18n();
 const state = session.state;
@@ -64,6 +65,11 @@ async function restore(): Promise<void> {
     restoring.value = false;
   }
 }
+/** New words: the words page takes over, and can be left without a change. */
+function replaceWords(): void {
+  replacingWords.value = true;
+  wordsShownFor.value = state.snapshot.vault.account;
+}
 </script>
 
 <template>
@@ -80,6 +86,7 @@ async function restore(): Promise<void> {
     </p>
     <p v-if="writeError" class="huge__error" data-sheet="red" role="alert">{{ writeError }}</p>
     <button type="button" class="huge-button" data-backup-restore-open @click="asking = true">{{ t("prefs.x.restore") }}</button>
+    <button v-if="!state.snapshot.recoveryUnknown && !state.snapshot.recoveryRequired" type="button" class="huge-button" data-recovery-replace @click="replaceWords">{{ t("shell.recovery.replace") }}</button>
   </div>
   <Sheet :open="asking" :title="t('prefs.x.restore')" data-backup-sheet @close="asking = false; words = ''">
     <form class="settings-block" novalidate data-backup-restore @submit.prevent="restore">
