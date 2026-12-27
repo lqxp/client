@@ -183,6 +183,8 @@ describe("performance", () => {
 
   test("animations run only on screen", async () => {
     const page = await open("conversation-long");
+    // Every tenth message is an emoji; how many rows fit under the last one is the page's matter, so it is brought in.
+    await page.locator(".bubble__alone").last().scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll(".emoji__frame").length > 0, null, { timeout: 15_000 });
     const atBottom = await page.evaluate(() => document.querySelectorAll(".emoji__frame").length);
     expect(await page.evaluate(offscreen)).toEqual([]);
