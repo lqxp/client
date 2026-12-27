@@ -219,6 +219,21 @@ const { t } = useI18n();
     margin-inline-start: auto;
   }
 
+  /* On a phone a long name takes two lines, in the height the head has. Before the large-text rule, which wins. */
+  @media (width < 600px) {
+    .conversation-header__name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .conversation-header__wide {
+      display: none;
+    }
+  }
+
   /* Large text: the name on a line of its own, under the icons. */
   @container (width < 18.7rem) {
     .conversation-header__titles,
@@ -228,9 +243,10 @@ const { t } = useI18n();
       margin: 0 calc(16 * var(--u)) calc(10 * var(--u));
     }
 
+    /* One line on the whole width: more would make the head taller than half a phone. */
     .conversation-header__name {
-      overflow-wrap: anywhere;
-      white-space: normal;
+      display: block;
+      white-space: nowrap;
     }
 
     .conversation-header__status {
@@ -253,10 +269,5 @@ const { t } = useI18n();
     }
   }
 
-  @media (width < 600px) {
-    .conversation-header__wide {
-      display: none;
-    }
-  }
 }
 </style>

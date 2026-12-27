@@ -344,12 +344,12 @@ function ringProblems(): string[] {
 
 /** A time that widens its picture, file or voice bubble (runs in the page). */
 function bubbleProblems(): string[] {
-  const bubbles = [...document.querySelectorAll<HTMLElement>("[data-screen] .bubble:has(> .att)")];
+  const bubbles = [...document.querySelectorAll<HTMLElement>("[data-screen] .bubble:has(.att)")];
   if (bubbles.length !== 7) return [`${bubbles.length} bubbles with an attachment`];
   return bubbles.flatMap((bubble, i) => {
     const out: string[] = [];
-    const meta = bubble.querySelector<HTMLElement>(":scope > .bubble__meta");
-    const att = bubble.querySelector<HTMLElement>(":scope > .att");
+    const meta = bubble.querySelector<HTMLElement>(".bubble__meta");
+    const att = bubble.querySelector<HTMLElement>(".att");
     if (!meta || !att) return [`bubble ${i}: no meta line or attachment`];
     const style = getComputedStyle(bubble);
     const pads = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
@@ -367,7 +367,7 @@ function bubbleProblems(): string[] {
     const image = link?.querySelector("img")?.getBoundingClientRect();
     if (link && image && Math.abs(link.getBoundingClientRect().width - image.width) > 1) out.push(`bubble ${i}: the picture's button is ${Math.round(link.getBoundingClientRect().width)} px for a picture of ${Math.round(image.width)}`);
     // A bare picture, no quote: the bubble is the picture and its padding.
-    if (image && !bubble.querySelector(".bubble__quote, [class*='quote'], .bubble__author") && metaWidth <= image.width && width > image.width + pads + 1) out.push(`bubble ${i}: ${Math.round(width - image.width - pads)} px beside the picture`);
+    if (image && !bubble.querySelector(".reply-card, .bubble__author") && metaWidth <= image.width && width > image.width + pads + 1) out.push(`bubble ${i}: ${Math.round(width - image.width - pads)} px beside the picture`);
     return out;
   });
 }
@@ -498,7 +498,7 @@ function headerProblems(): string[] {
     if (r.top < frame.top - 0.5 || r.bottom > frame.bottom + 0.5) out.push(`${a} leaves the header`);
     for (const [b, q] of boxes.slice(i + 1)) if (q && Math.min(r.right, q.right) - Math.max(r.left, q.left) > 1 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 1) out.push(`${a} overlaps ${b}`);
   });
-  if (!header.querySelector(".conversation-header__state.is-verified") || header.querySelectorAll(".conversation-header__state").length < 2) out.push("no trust state and timer");
+  if (!header.querySelector(".conversation-header__tick") || header.querySelectorAll(".conversation-header__state").length < 2) out.push("no trust state and timer");
   return out;
 }
 
@@ -754,13 +754,18 @@ describe("development screens", () => {
 
   test("a long voice note at 1.5x stays in its bubble", async () => {
     const speedUp = async (page: Page): Promise<void> => {
+      // The speed is offered once a note has played (approved voice states). No real sound here: say it has.
+      await page.evaluate(() => document.querySelectorAll(".att-voice audio").forEach((audio) => {
+        Object.defineProperties(audio, { duration: { value: 3_723 }, currentTime: { value: 600, writable: true } });
+        audio.dispatchEvent(new Event("timeupdate"));
+      }));
       for (const button of await page.locator("[data-voice-speed]").all()) {
         for (let i = 0; i < 3 && !/^1[.,]5/.test(await button.innerText()); i++) await button.click({ timeout: 2_000 });
       }
       // The longest clock a note can read, with its hours.
       await page.evaluate(() => document.querySelectorAll(".att-voice__time").forEach((el) => el.firstChild && (el.firstChild.nodeValue = "1:02:03")));
     };
-    expect(await everywhere("voice-note", "[data-voice-speed]", speedUp, (page) => page.evaluate(voiceProblems))).toEqual([]);
+    expect(await everywhere("voice-note", ".att-voice__wave", speedUp, (page) => page.evaluate(voiceProblems))).toEqual([]);
   }, 300_000);
 
   test("no safety word breaks, on the safety sheet and the member-list check", async () => {
@@ -859,11 +864,12 @@ describe("development screens", () => {
       const fromBottom = (page: Page): Promise<number> => page.locator(".feed").evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight);
 
       const empty = await at("chat-empty", viewport);
-      const middle = await empty.locator(".feed__empty").evaluate((el) => {
-        const [r, f] = [el.getBoundingClientRect(), el.parentElement?.getBoundingClientRect()];
-        return f ? r.top + r.height / 2 - (f.top + f.height / 2) : 999;
+      // The approved empty page: the other's face, large, from the page's start and whole in it.
+      const off = await empty.locator(".feed__first").evaluate((el) => {
+        const [r, f] = [el.querySelector(".feed__face")?.getBoundingClientRect(), el.closest(".feed")?.getBoundingClientRect()];
+        return r && f && r.top >= f.top - 1 && r.bottom <= f.bottom + 1 && r.right <= f.right + 1 ? r.left - f.left : 999;
       });
-      if (Math.abs(middle) > 16) note(`the empty state is ${Math.round(middle)} px off the middle`);
+      if (off < 0 || off > 32) note(`the face of the empty page is ${Math.round(off)} px from the start, or cut`);
       await empty.context().close();
 
       // A short history: the older page arrives above, the message on screen stays put.

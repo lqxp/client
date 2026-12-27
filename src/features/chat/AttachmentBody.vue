@@ -194,7 +194,7 @@ function act(): void {
         <MaterialSymbol class="m3-icon" :icon="playing ? pause : playArrow" filled />
       </button>
       <span
-        class="att-voice__wave"
+        :style="{ '--_bars': bars.length }" class="att-voice__wave"
         :role="full.url ? 'slider' : undefined"
         :tabindex="full.url ? 0 : undefined"
         :aria-label="full.url ? t('voice.position') : undefined"
@@ -292,6 +292,7 @@ function act(): void {
 
   .att-voice {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: calc(12 * var(--u));
     inline-size: 14.75rem;
@@ -316,8 +317,9 @@ function act(): void {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
-    gap: calc(2.5 * var(--u));
-    min-inline-size: 0;
+    /* A long note has twice the bars: the room between them gives way before they do. */
+    gap: min(calc(2.5 * var(--u)), calc(50% / var(--_bars, 32)));
+    min-inline-size: 96px;
     block-size: 24px;
   }
 

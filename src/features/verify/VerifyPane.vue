@@ -127,7 +127,7 @@ const groups = computed(() => safetyGroups(props.digits));
   }
 
   .verify__grid > * {
-    padding: var(--s-12) var(--s-8);
+    padding: var(--s-12) var(--s-4);
     border-radius: var(--r-medium);
     background-color: var(--c-surface-container-highest);
     color: var(--c-on-surface);
