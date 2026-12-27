@@ -180,7 +180,7 @@ test("replacing the recovery words draws replacing ones, never a first list", as
     useFakeWorker({ "recovery.replace": () => (asked.push("replace"), words), "recovery.generate": () => (asked.push("generate"), words) });
   });
   await page.locator("[data-recovery-replace]").click();
-  await page.evaluate(() => (location.hash = "#/screens/recovery-words"));
+  await page.evaluate(() => (location.hash = "#/screens/recovery-words-loading"));
   await page.locator("[data-recovery-words]").waitFor({ timeout: 5_000 });
   expect(await page.evaluate(() => Reflect.get(window, "__asked") as string[])).toEqual(["replace"]);
   await page.context().close();
