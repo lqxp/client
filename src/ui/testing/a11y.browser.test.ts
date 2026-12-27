@@ -59,6 +59,8 @@ async function screens(page: Page): Promise<string[]> {
 async function open(page: Page, name: string): Promise<void> {
   await page.goto(`${origin}/#/screens/${name}`);
   await page.waitForSelector("[data-screen] > *", { timeout: 60_000 });
+  // Some screens do their own steps first (ArrivalShots.vue): half-way, two pages cross and one reads as cut.
+  await page.waitForFunction(() => document.documentElement.dataset["steps"] !== "running", undefined, { timeout: 30_000 });
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
 }

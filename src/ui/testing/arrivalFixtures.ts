@@ -19,7 +19,7 @@ const PASSKEY = { credentialId: new Uint8Array([1]), prfSalt: new Uint8Array(32)
 const LOCKED = { locked: true, passphrase: true, webauthn: PASSKEY };
 
 export const ARRIVAL_SCREENS = {
-  "arrival-start": shot({ show: "busy" }),
+  "arrival-loading": shot({ show: "busy" }),
   onboarding: shot({ show: "onboarding" }),
   "arrival-name": shot({ show: "onboarding", steps: OPEN }),
   "arrival-name-invited": shot({ show: "onboarding", link: "good" }),
@@ -35,7 +35,7 @@ export const ARRIVAL_SCREENS = {
   "arrival-password-differ": shot({ show: "onboarding", steps: [...NAME, SUBMIT, "password=correct horse battery", "confirm=correct horse batterie"] }),
   "arrival-photo": shot({ show: "onboarding", steps: PHOTO }),
   "arrival-photo-chosen": shot({ show: "onboarding", steps: [...PHOTO, "photo"] }),
-  "arrival-creating": shot({ show: "onboarding", steps: [...PHOTO, SUBMIT] }),
+  "arrival-creating-loading": shot({ show: "onboarding", steps: [...PHOTO, SUBMIT] }),
   "arrival-words": shot({ show: "recovery", held: true }),
   "arrival-words-saved": shot({ show: "recovery", held: true, steps: ["[data-recovery-save]"] }),
   "arrival-words-again": shot({ show: "recovery" }),
