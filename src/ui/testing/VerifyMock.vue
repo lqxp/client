@@ -23,7 +23,7 @@ const { t } = useI18n();
     </header>
     <div class="verify-page">
       <KeyChangedAgain v-if="changedAgain" :name="fixture.name" />
-      <VerifyPane v-else v-bind="fixture" :tint="chatTint('', accentFor(fixture.name as ConversationId))" :result="null" :scanning="false" error="" />
+      <VerifyPane v-else v-bind="fixture" :tint="chatTint('', accentFor(fixture.name as ConversationId))" :colour="chatTint('', accentFor(fixture.name as ConversationId))['--chat-dark']" :result="null" :scanning="false" error="" />
     </div>
   </PageDialog>
 </template>

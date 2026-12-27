@@ -297,7 +297,7 @@ function voiceProblems(): string[] {
 
 /** Safety words broken over two lines or wider than their box (runs in the page, the widest words put in). */
 function wordProblems(): string[] {
-  const cells = [...document.querySelectorAll<HTMLElement>("[data-screen] .verify__words > li, [aria-modal] .verify__words > li")];
+  const cells = [...document.querySelectorAll<HTMLElement>("[data-screen] .verify__words > li, [aria-modal] .verify__words > li, [data-screen] .verify__half li, [aria-modal] .verify__half li")];
   if (!cells.length) return ["no words"];
   const widest = ["meadow", "mammogram", "womanhood", "wrongdoer"];
   return cells.flatMap((cell, i) => {

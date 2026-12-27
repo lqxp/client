@@ -103,6 +103,23 @@ export function decodeQr(data: Uint8ClampedArray, width: number, height: number)
   return found ? found.data : null;
 }
 
+/**
+ * Whether this device reads words 1 to 4 aloud: of the two keys in the code of the comparison (the core's hashes of
+ * the keys the words are of, ours first), ours is the smaller, byte by byte. Both devices find it without a message.
+ * `null` for a code that is not one: nothing is split then. The app has the same rule and test values.
+ */
+export function readsFirstHalf(code: string): boolean | null {
+  const body = /^QXSN:([A-Za-z0-9_-]{87})$/.exec(code)?.[1];
+  if (!body) return null;
+  const bytes = Uint8Array.from(atob(body.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+  if (bytes[0] !== 1) return null;
+  for (let i = 1; i <= 32; i++) {
+    const d = bytes[i]! - bytes[i + 32]!;
+    if (d !== 0) return d < 0;
+  }
+  return null;
+}
+
 /** Groups of five digits, as both people read them aloud. */
 export function safetyGroups(digits: string): string[] {
   return digits.match(/.{1,5}/g) ?? [];

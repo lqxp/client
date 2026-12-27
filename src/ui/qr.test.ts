@@ -2,7 +2,7 @@
 // comparison belong to the core: qxp-core `qr.rs`, `client/contacts.rs`).
 // Run: bun test src/ui/qr.test.ts
 import { describe, expect, test } from "bun:test";
-import { decodeQr, qrDraw, qrMatrix, qrPixels, safetyGroups } from "./qr";
+import { decodeQr, qrDraw, qrMatrix, qrPixels, readsFirstHalf, safetyGroups } from "./qr";
 
 const DIGITS = "123456789012345678901234567890123456789012345678901234567890";
 
@@ -45,4 +45,16 @@ describe("safety-number QR", () => {
     expect(safetyGroups(DIGITS)).toHaveLength(12);
     expect(safetyGroups(DIGITS).join("")).toBe(DIGITS);
   });
+});
+
+// The same values as the app's test (VerifyHalvesTest.kt). Version 1, then our key hash, then the friend's.
+const ONE_THEN_TWO = "QXSN:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI";
+const TWO_THEN_ONE = "QXSN:AQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE";
+const LOW_THEN_HIGH = "QXSN:AX9_f39_f39_f39_f39_f39_f39_f39_f39_f39_f39_gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA";
+
+test("the smaller key reads the first four words, the other the rest", () => {
+  expect(readsFirstHalf(ONE_THEN_TWO)).toBe(true);
+  expect(readsFirstHalf(TWO_THEN_ONE)).toBe(false);
+  expect(readsFirstHalf(LOW_THEN_HIGH)).toBe(true);
+  for (const bad of ["", "QXSN:k", "QXSN:", ONE_THEN_TWO.slice(0, -4), `x${ONE_THEN_TWO}`]) expect(readsFirstHalf(bad)).toBeNull();
 });

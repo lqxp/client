@@ -546,7 +546,7 @@ export interface VerifyFixture {
 export const VERIFY: VerifyFixture = {
   name: "Ana Morel",
   verified: false,
-  code: "qxp:safety:1:6b0f3c9a2e7d41f58c0b9a3e2d7f61c4",
+  code: "QXSN:AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI",
   digits: "052914738201846593027461985302714869305218476093128475601938",
   words: ["harbor", "velvet", "tundra", "glimpse", "cobalt", "ripple", "meadow", "lantern"],
 };
