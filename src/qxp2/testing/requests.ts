@@ -52,6 +52,7 @@ export const EXAMPLES: { [K in Op]: Operations[K]["args"] } = {
   "account.delete": { password: "secret" },
   "recovery.generate": {},
   "recovery.confirm": { password: "secret", answers: ["abandon", "ability", "able"] },
+  "recovery.changeSeen": {},
   "recovery.check": { words: "abandon ability able" },
   "recovery.login": { login: "alice", words: "abandon ability able", newPassword: "new" },
   "invites.create": {},

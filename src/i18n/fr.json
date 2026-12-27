@@ -456,6 +456,15 @@
     }
   },
   "shell": {
+    "recoveryChange": {
+      "asked": "Tes nouveaux mots de récupération sont partis, mais aucune réponse n’est revenue. Garde les deux listes pour l’instant.",
+      "notApplied": "Tes derniers mots de récupération n’ont pas été pris en compte. Ce qui marchait avant marche toujours.",
+      "waiting": "Tes nouveaux mots de récupération seront actifs dans 72 heures. D’ici là, les anciens marchent.",
+      "applied": "Tes nouveaux mots de récupération sont actifs. Les anciens n’ouvrent plus rien.",
+      "appliedEarlier": "C’est une liste de mots plus ancienne qui est active, pas la dernière affichée. Les autres n’ouvrent plus rien.",
+      "elsewhere": "Tes mots de récupération ont été définis ou changés, et pas depuis cet appareil.",
+      "backupStopped": "Tes mots de récupération ont changé : la sauvegarde de cet appareil est arrêtée. Restaure la sauvegarde avec les mots actuels, dans les paramètres."
+    },
     "back": "Retour",
     "cancel": "Annuler",
     "conversations": "Conversations",

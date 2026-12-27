@@ -39,6 +39,7 @@ import { dropSignupInvite, signupInvite } from "@/shell/signupInvite";
 import { errorText } from "@/shell/errors";
 import GateScreen from "@/shell/GateScreen.vue";
 import NoticeCard from "@/shell/NoticeCard.vue";
+import RecoveryNotice from "@/shell/RecoveryNotice.vue";
 import Button from "@/ui/m3/Button.vue";
 import { error, info, refresh } from "@/ui/icons/symbols";
 
@@ -166,6 +167,7 @@ watch(
     <template v-else>
       <ReleaseBanner />
       <AlarmBanner />
+      <RecoveryNotice v-if="state.snapshot.loggedIn && !words" :change="state.snapshot.recoveryChange" :words-needed="state.snapshot.backupNeedsWords" @seen="session.recovery.changeSeen()" />
       <NoticeCard v-if="state.snapshot.configOutdated" class="shell-banner" role="status" data-config-outdated>
         <p>{{ t("shell.config.outdated") }}</p>
         <template #actions><Button variant="text" @click="reload">{{ t("shell.release.reload") }}</Button></template>

@@ -130,8 +130,16 @@ describe("core values posted to the page", () => {
     }
   });
 
+  test("what became of the recovery words reaches the page", () => {
+    const result = { ...SNAPSHOT, recoveryChange: "waiting", backupNeedsWords: true };
+    expect(decodeWorkerMessage({ id: 1, op: "snapshot", ok: true, result })).toMatchObject({ result: { recoveryChange: "waiting", backupNeedsWords: true } });
+    expect(decodeRequest({ id: 2, op: "recovery.changeSeen", account: ACCOUNT })).toMatchObject({ op: "recovery.changeSeen" });
+  });
+
   test("hostile or malformed values are refused", () => {
     const snapshots = [
+      { ...SNAPSHOT, recoveryChange: "done" },
+      { ...SNAPSHOT, backupNeedsWords: "yes" },
       { ...SNAPSHOT, contacts: { length: 1 } },
       { ...SNAPSHOT, contacts: [{ ...CONTACT, conversation: "../../etc" }] },
       { ...SNAPSHOT, contacts: [{ ...CONTACT, conversation: "<script>" }] },

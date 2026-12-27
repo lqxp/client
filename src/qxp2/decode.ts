@@ -151,6 +151,7 @@ import {
   type QrVerification,
   type ReconnectReason,
   type RecoveryChallenge,
+  type RecoveryChange,
   type RelayMessage,
   type ReleaseLogStatus,
   type RestoredBackupView,
@@ -1938,6 +1939,8 @@ function unnamedRequest(value: Fields): UnnamedRequest | null {
         return { id, op: "account.delete", password: str(value, "password", p, MAX_CREDENTIAL) };
       case "recovery.generate":
         return { id, op: "recovery.generate" };
+      case "recovery.changeSeen":
+        return { id, op: "recovery.changeSeen" };
       case "recovery.confirm":
         return {
           id,
@@ -2361,6 +2364,8 @@ function qxpError(value: Fields): QxpError {
 /** Groups of one account (bounded like the conversations of the core). */
 const MAX_GROUPS = 1000;
 
+const RECOVERY_CHANGES = ["asked", "notApplied", "waiting", "applied", "appliedEarlier", "elsewhere"] as const satisfies readonly RecoveryChange[];
+
 function snapshot(value: unknown, path: string): Snapshot {
   const o = fields(value, path);
   const login = o["login"];
@@ -2376,6 +2381,8 @@ function snapshot(value: unknown, path: string): Snapshot {
     badges: badges(o["badges"], `${path}.badges`),
     recoveryRequired: bool(o, "recoveryRequired", path),
     backupEnabled: bool(o, "backupEnabled", path),
+    ...(o["recoveryChange"] === undefined ? {} : { recoveryChange: oneOf(o, "recoveryChange", RECOVERY_CHANGES, path) }),
+    ...(o["backupNeedsWords"] === undefined ? {} : { backupNeedsWords: bool(o, "backupNeedsWords", path) }),
     configSeq: nullableInt(o, "configSeq", path),
     configOutdated: bool(o, "configOutdated", path),
     feedSplitView: bool(o, "feedSplitView", path),
@@ -2453,7 +2460,7 @@ const OPS: readonly Op[] = [
   "contacts.safetyNumber", "contacts.setVerified", "contacts.confirmKey", "contacts.checkFailed", "diagnostics", "vault.unlockPassphrase", "vault.unlockWebAuthn",
   "vault.lock", "vault.readable", "vault.setPassphrase", "vault.setWebAuthn", "vault.removeProtection", "vault.setAutoLock",
   "vault.setMaxFailures", "accounts.switch", "accounts.add", "account.changePassword", "account.delete",
-  "recovery.generate", "recovery.confirm", "recovery.check", "recovery.login", "contacts.safety", "contacts.verifyQr",
+  "recovery.generate", "recovery.confirm", "recovery.changeSeen", "recovery.check", "recovery.login", "contacts.safety", "contacts.verifyQr",
   "contacts.block", "contacts.unblock", "contacts.remove", "contacts.decodeQr", "release.check",
   "invites.createCode", "invites.acceptCode", "backup.now", "backup.restore", "feed.reconnect", "feed.acknowledgeSplitView",
   "conversations.toggleReaction", "conversations.editHistory", "settings.get", "settings.set", "settings.applyProfile",
@@ -2550,6 +2557,7 @@ export function decodeWorkerMessage(value: unknown): WorkerMessage | null {
       case "chatFlags.clearHistory":
         return { id, op, ok: true, result: snapshot(r, "result") };
       // A separate group: TypeScript checks a discriminated union of at most 25 members per literal.
+      case "recovery.changeSeen":
       case "channel.open":
       case "channel.close":
       case "channel.acknowledgeSplitView":

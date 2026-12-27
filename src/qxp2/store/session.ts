@@ -354,6 +354,7 @@ export const session = {
     generate: (): Promise<RecoveryChallenge> => call("recovery.generate", { account: shownAccount() }),
     confirm: async (password: string, answers: string[]) => setSnapshot(await call("recovery.confirm", { account: shownAccount(), password, answers })),
     check: (words: string): Promise<boolean> => call("recovery.check", { words }),
+    changeSeen: async () => setSnapshot(await call("recovery.changeSeen", { account: shownAccount() })),
     /**
      * Logs in with the words, then restores the account backup they open
      * A failed restore does not undo the login: its outcome is

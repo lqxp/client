@@ -118,6 +118,7 @@ import type {
   RecipientInfo,
   SeenBy,
   RecoveryChallenge,
+  RecoveryChange,
   RelayMessage,
   ReleaseStatus as ReleaseLogStatus,
   RenderDecision,
@@ -248,6 +249,7 @@ export type {
   RecipientInfo,
   SeenBy,
   RecoveryChallenge,
+  RecoveryChange,
   RelayMessage,
   ReleaseLogStatus,
   RenderDecision,
@@ -389,6 +391,10 @@ export interface Snapshot {
   recoveryRequired: boolean;
   /** Account backups are on (recovery words confirmed or used on this device). */
   backupEnabled: boolean;
+  /** What became of recovery words, to show until `recovery.changeSeen`; absent: nothing. */
+  recoveryChange?: RecoveryChange;
+  /** The words changed elsewhere: this device's backup waits for the present ones. */
+  backupNeedsWords?: boolean;
   /** Sequence number of the signed configuration in use (`null`: unsigned configuration). */
   configSeq: number | null;
   /** A plane announced another configuration: reload to fetch it. */
@@ -719,6 +725,8 @@ export interface Operations {
   "recovery.generate": { args: Record<never, never>; result: RecoveryChallenge };
   /** `answers[i]`: the word at `confirm[i]` of the challenge. */
   "recovery.confirm": { args: { password: string; answers: string[] }; result: Snapshot };
+  /** The person has read `recoveryChange`. */
+  "recovery.changeSeen": { args: Record<never, never>; result: Snapshot };
   /** Local check of a typed phrase (24 words of the list, checksum). */
   "recovery.check": { args: { words: string }; result: boolean };
   /** Logs in with the recovery words (also on a fresh device) and sets a new password. */

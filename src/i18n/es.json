@@ -456,6 +456,15 @@
     }
   },
   "shell": {
+    "recoveryChange": {
+      "asked": "Tus nuevas palabras de recuperación se enviaron, pero no llegó respuesta. Guarda las dos listas por ahora.",
+      "notApplied": "Tus últimas palabras de recuperación no se aplicaron. Lo que valía antes sigue valiendo.",
+      "waiting": "Tus nuevas palabras de recuperación valdrán dentro de 72 horas. Hasta entonces valen las anteriores.",
+      "applied": "Tus nuevas palabras de recuperación ya valen. Las anteriores ya no abren nada.",
+      "appliedEarlier": "La lista que vale es una anterior, no la última que viste. Las otras no abren nada.",
+      "elsewhere": "Tus palabras de recuperación se crearon o cambiaron, y no desde este dispositivo.",
+      "backupStopped": "Tus palabras de recuperación cambiaron: la copia de seguridad de este dispositivo está detenida. Restaura la copia con las palabras actuales, en Ajustes."
+    },
     "back": "Atrás",
     "cancel": "Cancelar",
     "conversations": "Conversaciones",

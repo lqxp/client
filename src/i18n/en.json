@@ -456,6 +456,15 @@
     }
   },
   "shell": {
+    "recoveryChange": {
+      "asked": "Your new recovery words were sent, but no answer came back. Keep both lists for now.",
+      "notApplied": "Your last recovery words did not take effect. What worked before still works.",
+      "waiting": "Your new recovery words start in 72 hours. Until then the old ones work.",
+      "applied": "Your new recovery words work now. The old ones open nothing.",
+      "appliedEarlier": "An earlier list of recovery words is the one that works, not the last one shown. The others open nothing.",
+      "elsewhere": "Your recovery words were set or changed, and not from this device.",
+      "backupStopped": "Your recovery words changed, so the backup from this device is stopped. Restore the backup with the present words, in Settings."
+    },
     "back": "Back",
     "cancel": "Cancel",
     "conversations": "Conversations",

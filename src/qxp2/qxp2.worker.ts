@@ -293,6 +293,9 @@ function channelOf(c: QxpClient, id?: string): ChannelStatusView | null {
   }
 }
 
+/** Absent while there is nothing to tell. */
+const recoveryNews = (change: Snapshot["recoveryChange"]): Pick<Snapshot, "recoveryChange"> => (change === undefined ? {} : { recoveryChange: change });
+
 function snapshot(): Snapshot {
   if (!client) {
     return {
@@ -332,6 +335,8 @@ function snapshot(): Snapshot {
     badges: loggedIn ? client.badgeList() : [],
     recoveryRequired: loggedIn && client.recoveryRequired(),
     backupEnabled: loggedIn && client.backupEnabled(),
+    ...recoveryNews(loggedIn ? client.recoveryChange() : undefined),
+    backupNeedsWords: loggedIn && client.backupNeedsWords(),
     configSeq: client.configSeq() ?? null,
     configOutdated: client.configOutdated(),
     feedSplitView: client.feedSplitView(),
@@ -1402,6 +1407,9 @@ async function handle(req: WorkerRequest): Promise<WorkerResponse> {
       return { id, op: req.op, ok: true, result: recoveryChallenge(requireAccount().c.recoveryGenerate()) };
     case "recovery.confirm":
       await requireAccount().c.recoveryConfirm(req.password, req.answers);
+      return { id, op: req.op, ok: true, result: await changed() };
+    case "recovery.changeSeen":
+      requireAccount().c.recoveryChangeSeen();
       return { id, op: req.op, ok: true, result: await changed() };
     case "recovery.check":
       return { id, op: req.op, ok: true, result: recoveryWordsValid(req.words) };

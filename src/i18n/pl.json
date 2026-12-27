@@ -456,6 +456,15 @@
     }
   },
   "shell": {
+    "recoveryChange": {
+      "asked": "Nowe słowa odzyskiwania zostały wysłane, ale nie przyszła odpowiedź. Na razie zachowaj obie listy.",
+      "notApplied": "Ostatnie słowa odzyskiwania nie zostały przyjęte. To, co działało wcześniej, działa nadal.",
+      "waiting": "Nowe słowa odzyskiwania zaczną działać za 72 godziny. Do tego czasu działają stare.",
+      "applied": "Nowe słowa odzyskiwania już działają. Stare niczego nie otwierają.",
+      "appliedEarlier": "Działa wcześniejsza lista słów, a nie ostatnio pokazana. Pozostałe niczego nie otwierają.",
+      "elsewhere": "Słowa odzyskiwania zostały ustawione lub zmienione, i to nie z tego urządzenia.",
+      "backupStopped": "Słowa odzyskiwania się zmieniły, więc kopia zapasowa z tego urządzenia jest wstrzymana. Przywróć kopię z obecnymi słowami w ustawieniach."
+    },
     "back": "Wstecz",
     "cancel": "Anuluj",
     "conversations": "Rozmowy",
