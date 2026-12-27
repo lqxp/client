@@ -121,16 +121,6 @@ test("edited under a thread and reactions stays 24 px to press", async () => {
   await page.context().close();
 }, 60_000);
 
-test("the invitation link's label stands clear of the code above it", async () => {
-  const page = await open("add-someone-show");
-  const code = page.locator(".qr-code");
-  await code.waitFor();
-  const bottom = await code.evaluate((el) => el.getBoundingClientRect().bottom);
-  const top = await page.locator(".m3-field:has([data-invite-link]) .m3-field__label").evaluate((el) => el.getBoundingClientRect().top);
-  expect(top).toBeGreaterThanOrEqual(bottom + 4);
-  await page.context().close();
-}, 60_000);
-
 test("while the server has not said, Settings claims nothing about the recovery words", async () => {
   const page = await open("settings-backups");
   const status = page.locator("[data-backup-status]");
@@ -183,5 +173,49 @@ test("replacing the recovery words draws replacing ones, never a first list", as
   await page.evaluate(() => (location.hash = "#/screens/recovery-words-loading"));
   await page.locator("[data-recovery-words]").waitFor({ timeout: 5_000 });
   expect(await page.evaluate(() => Reflect.get(window, "__asked") as string[])).toEqual(["replace"]);
+  await page.context().close();
+}, 60_000);
+
+const box = (page: Page, selector: string): Promise<{ width: number; height: number }> => page.locator(selector).first().evaluate((el) => ({ width: Math.round(el.getBoundingClientRect().width), height: Math.round(el.getBoundingClientRect().height) }));
+
+test("add someone is a full page of bands, with the two group doors", async () => {
+  const page = await open("add-someone");
+  await page.locator("[data-add-page]").waitFor({ timeout: 5_000 });
+  expect(await box(page, "[data-add-page]")).toEqual({ width: 390, height: 844 });
+  expect(await page.locator("[data-add-page] [data-pile-open]").count()).toBe(4);
+  expect(await page.locator("[data-add-group]").count()).toBe(2);
+  await page.context().close();
+}, 60_000);
+
+test("a link pasted in the short-code field is taken as it is", async () => {
+  const page = await open("add-someone");
+  await page.locator('[data-add-page] [data-pile-open="code"]').click({ timeout: 5_000 });
+  const link = "https://chat.example/#/join?invite=Vb7Qm2xT9pLr4Zc8Hn5Ws3";
+  await page.locator('input[name="pile-code"]').fill(link);
+  await page.waitForFunction(() => Reflect.get(window, "__joined") !== undefined, undefined, { timeout: 5_000 });
+  expect(await page.evaluate(() => Reflect.get(window, "__joined") as string)).toBe(link);
+  await page.context().close();
+}, 60_000);
+
+test("verifying on a phone: together first, then the eight words and the two answers", async () => {
+  const page = await open("verify");
+  await page.locator('[data-verify-way="together"] .qr-code').waitFor({ timeout: 5_000 });
+  expect(await page.locator("[data-safety-words]").isVisible()).toBe(false);
+  await page.locator('[data-verify-open="phone"]').click();
+  expect(await page.locator("[data-safety-words] li").count()).toBe(8);
+  expect(await page.locator("[data-safety-words]").isVisible()).toBe(true);
+  expect((await page.locator("[data-safety-confirm]").innerText()).trim()).toBe("The same words");
+  expect((await page.locator("[data-safety-deny]").innerText()).trim()).toBe("Different words");
+  await page.context().close();
+}, 60_000);
+
+test("the privacy profile takes the whole page, Standard first, each with its sentences", async () => {
+  const page = await open("profile-choice");
+  const bands = page.locator("[data-profile]");
+  await bands.first().waitFor({ timeout: 5_000 });
+  expect(await bands.evaluateAll((all) => all.map((el) => el.getAttribute("data-profile")))).toEqual(["standard", "maximum"]);
+  expect(Math.round(await bands.last().evaluate((el) => el.getBoundingClientRect().bottom))).toBe(844);
+  expect(await bands.first().innerText()).toContain("3 seconds at most");
+  expect(await bands.last().innerText()).toContain("2 to 20 seconds");
   await page.context().close();
 }, 60_000);

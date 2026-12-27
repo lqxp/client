@@ -48,7 +48,7 @@ import { featureRegistry } from "@/features";
 import ProfileLayer from "@/features/profile/ProfileLayer.vue";
 import type { ProfileView } from "@/features/profile/types";
 import { accentFor, NO_MESSAGE_ACTIONS, type ChatFilter, type ComposerContext, type ConversationSummary, type HeaderTrust, type MenuAction, type MessageView, type TimelineEvent, type TrayItem } from "@/features/chat/types";
-import InviteDialog from "@/shell/InviteDialog.vue";
+import AddSomeone from "@/shell/AddSomeone.vue";
 import SafetyNumberDialog from "@/shell/SafetyNumberDialog.vue";
 import { RUNNING_VERSION } from "@/shell/releaseState";
 import SettingsPages from "@/shell/SettingsPages.vue";
@@ -950,6 +950,8 @@ const pileActions: PileActions = {
     return "done";
   },
 };
+/** "Add someone" over chats that exist: a new link each time, one shown before may have been used. */
+const addActions: PileActions = { ...pileActions, invite: () => conversations.createInvite() };
 /** The call whose person is on the page: beside the list the newest one, until another is chosen. */
 const callChosen = ref<Pick<CallLogEntry, "id" | "conversation"> | null>(null);
 const callShown = computed(() => (destination.value === "calls" ? shownCall(visible(callHistory.state.list, Date.now()), callChosen.value, twoPane.value) : null));
@@ -1410,7 +1412,7 @@ async function showCallChat(id: string): Promise<void> {
     <ThreadPanel v-if="threadRoot !== null" v-model="threadDraft" :root="threadRoot" :messages="threadMessages" :authors="showsGroup" :style="pageTint ?? undefined" :error="threadSendError || threadError" :disabled-reason="threadDisabled" :header="false" @send="sendThread" />
   </Sheet>
   <ActionMenu v-model:open="newChatOpen" sheet :actions="newChatActions" :label="t('shell.nav.newChat')" @select="onNewChat" />
-  <InviteDialog :open="inviteOpen" :initial-link="pendingInvite" @close="closeInvite" @joined="onJoined" @join-group="openJoinGroup" />
+  <AddSomeone v-if="inviteOpen" :actions="addActions" :initial-link="pendingInvite" :online="state.feed === 'connected'" @close="closeInvite" @joined="onJoined" @new-group="(closeInvite(), onNewChat('newGroup'))" @join-group="(closeInvite(), onNewChat('joinGroup'))" />
   <ChatListSheets :ask="chatAsk" :busy="chatAskBusy" :error="chatAskError" @close="chatAsk = null" @confirm="onChatAsk" />
   <JoinGroupSheet :open="joinGroupOpen" :initial-link="groupLink" @close="closeJoinGroup" />
   <NewChannelSheet :open="newChannelOpen" @close="newChannelOpen = false" @opened="onChannelOpened" />

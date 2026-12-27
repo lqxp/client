@@ -565,6 +565,12 @@
       }
     },
     "safety": {
+      "together": "Estáis juntos",
+      "togetherBoth": "{name} escanea tu código y luego tú el suyo.",
+      "onThePhone": "Estáis al teléfono",
+      "readAloud": "Leed estas palabras en voz alta. Deben ser las mismas en los dos lados.",
+      "same": "Las mismas palabras",
+      "different": "Palabras distintas",
       "explain": "Compara estas cifras con {name}, en persona o en una llamada, o escaneaos el código mutuamente. Si coinciden, nadie intercepta vuestra conversación.",
       "isVerified": "Has verificado a {name}.",
       "digitsLabel": "Número de seguridad",

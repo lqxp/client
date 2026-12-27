@@ -339,7 +339,7 @@ test("They don't match, of a verified contact, is recorded for the key of the nu
     await settled();
   };
   await compare();
-  await raise(one("Sheet", (s) => s["open"] === true), "onClose");
+  await raise(one("PageDialog"), "onClose");
   expect(argsOf("contacts.checkFailed")).toEqual([]);
   expect(keyBanner()).toHaveLength(0);
   await compare();

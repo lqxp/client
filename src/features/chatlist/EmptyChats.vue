@@ -12,7 +12,7 @@ import { errorCode } from "@/qxp2/client";
 import type { InviteCode } from "@/qxp2/protocol";
 import IconButton from "@/ui/m3/IconButton.vue";
 import MaterialSymbol from "@/ui/icons/MaterialSymbol.vue";
-import { check, contentCopy, key, link as linkIcon, qrCode2, qrCodeScanner, refresh, share, star, wifiOff } from "@/ui/icons/symbols";
+import { arrowBack, check, contentCopy, key, link as linkIcon, qrCode2, qrCodeScanner, refresh, share, star, wifiOff } from "@/ui/icons/symbols";
 import QrCode from "@/ui/QrCode.vue";
 import { BUBBLES } from "@/ui/qr";
 import { useQrCamera } from "@/ui/useQrCamera";
@@ -32,12 +32,18 @@ const props = withDefaults(
     me?: Me | null;
     /** The product's channel, when this server has one. */
     channel?: string;
-    /** For the harness. */
+    /** The band open at first. */
     start?: PileSheet;
+    /** Over another page ("Add someone"): a way back instead of the list's own doors. */
+    back?: boolean;
+    /** The two group doors, above the bands. */
+    groups?: boolean;
+    /** A link opened from outside: shown to be confirmed. */
+    pasteLink?: string;
   }>(),
-  { online: true, me: null, channel: "", start: "qr" }
+  { online: true, me: null, channel: "", start: "qr", back: false, groups: false, pasteLink: "" }
 );
-const emit = defineEmits<{ saved: []; me: []; channel: [] }>();
+const emit = defineEmits<{ saved: []; me: []; channel: []; close: []; joined: []; newGroup: []; joinGroup: [] }>();
 const { t } = useI18n();
 
 const open = ref<PileSheet>(props.start);
@@ -134,14 +140,15 @@ async function shareLink(): Promise<void> {
 const picture = useTemplateRef<HTMLInputElement[]>("picture");
 const problem = ref("");
 const joining = ref(false);
-const pasted = ref("");
+const pasted = ref(props.pasteLink);
 async function join(text: string): Promise<void> {
   if (joining.value || !text.trim()) return;
   joining.value = true;
   problem.value = "";
   try {
     const answer = await props.actions.join(text.trim());
-    if (answer !== "done") problem.value = t(answer === "notALink" ? "shell.invite.notALink" : "shell.invite.safetyCode");
+    if (answer === "done") emit("joined");
+    else problem.value = t(answer === "notALink" ? "shell.invite.notALink" : "shell.invite.safetyCode");
   } catch (err) {
     problem.value = errorText(t, errorCode(err));
   } finally {
@@ -162,7 +169,7 @@ function hold(el: unknown): void {
 }
 function onHidden(): void {
   if (document.hidden) stop();
-  else if (open.value === "scan" && canScan && !noCamera.value) void startCamera();
+  else if (open.value === "scan" && canScan && !noCamera.value && !props.pasteLink) void startCamera();
 }
 onMounted(() => document.addEventListener("visibilitychange", onHidden));
 
@@ -175,6 +182,11 @@ const now = ref(Date.now());
 let ticker: ReturnType<typeof setInterval> | undefined;
 const left = computed(() => (mine.value ? secondsLeft(mine.value.expiresAtMs, now.value) : 0));
 watch(typed, (value) => {
+  // A link pasted here is taken as it is: the code's own shape would ruin it.
+  if (value.includes("/")) {
+    typed.value = "";
+    return void join(value);
+  }
   problem.value = "";
   const tidy = formatCode(value);
   if (tidy !== value) typed.value = tidy;
@@ -185,6 +197,7 @@ async function useCode(): Promise<void> {
   problem.value = "";
   try {
     await props.actions.useCode(typed.value);
+    emit("joined");
   } catch (err) {
     const code = errorCode(err);
     problem.value = code === "invalid" || code === "notFound" ? t(`shell.inviteCode.${code}`) : errorText(t, code);
@@ -236,11 +249,16 @@ onBeforeUnmount(() => {
 <template>
   <div class="heap" data-chats-empty>
     <header class="heap__head">
+      <IconButton v-if="props.back" :icon="arrowBack" :label="t('shell.back')" data-add-back @click="emit('close')" />
       <h1 class="heap__title">{{ props.title }}</h1>
-      <IconButton :icon="star" :label="t('saved.title')" data-saved-entry @click="emit('saved')" />
+      <IconButton v-if="!props.back" :icon="star" :label="t('saved.title')" data-saved-entry @click="emit('saved')" />
       <MyPicture v-if="props.me" class="heap__me" :me="props.me" @click="emit('me')" />
     </header>
     <slot name="notices" />
+    <div v-if="props.groups" class="heap__groups">
+      <button type="button" class="heap__button m3-interactive" data-sheet="gold" data-add-group="new" @click="emit('newGroup')">{{ t("groups.create.title") }}</button>
+      <button type="button" class="heap__button m3-interactive" data-sheet="gold" data-add-group="join" @click="emit('joinGroup')">{{ t("groups.join.title") }}</button>
+    </div>
     <div ref="root" class="heap__sheets">
       <section v-for="sheet in SHEETS" :key="sheet.id" data-pile-sheet :class="['heap__sheet', `heap__sheet--${sheet.id}`, { 'is-open': sheet.id === open }]" :data-sheet="sheet.ground">
         <h2 class="heap__name">
@@ -271,6 +289,7 @@ onBeforeUnmount(() => {
           </template>
 
           <template v-else-if="sheet.id === 'scan'">
+            <template v-if="!props.pasteLink">
             <p v-if="noCamera" class="heap__say" role="alert">{{ t("qr.problem.camera") }}</p>
             <div v-else class="heap__view">
               <video :ref="hold" muted playsinline :aria-label="t('qr.cameraView')"></video>
@@ -279,11 +298,13 @@ onBeforeUnmount(() => {
             <button type="button" :class="['heap__button', 'm3-interactive', { 'is-main': noCamera }]" @click="picture?.[0]?.click()">{{ t("qr.choosePicture") }}</button>
             <input ref="picture" type="file" accept="image/*" class="m3-visually-hidden" tabindex="-1" aria-hidden="true" data-qr-picture @change="onPicture" />
             <button v-if="noCamera && canScan" type="button" class="heap__button m3-interactive" @click="startCamera"><MaterialSymbol class="m3-icon" :icon="refresh" />{{ t("qr.useCamera") }}</button>
+            </template>
             <p v-if="problem || camera === 'noCode'" class="heap__problem" role="alert">{{ problem || t("qr.problem.noCode") }}</p>
             <form class="heap__field" @submit.prevent="join(pasted)">
               <MaterialSymbol class="m3-icon" :icon="linkIcon" />
               <input v-model="pasted" type="text" name="pile-link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" :placeholder="t('qxp2.invite.paste')" :aria-label="t('qxp2.invite.paste')" @paste="nextTick(() => join(pasted))" />
             </form>
+            <button v-if="pasted" type="button" :class="['heap__button', 'is-main', 'm3-interactive']" :disabled="joining" data-add-link @click="join(pasted)">{{ t("shell.add.title") }}</button>
           </template>
 
           <template v-else>
@@ -335,8 +356,21 @@ onBeforeUnmount(() => {
     container-type: inline-size;
   }
 
+  .heap__groups {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--u));
+    padding: calc(8 * var(--u)) calc(16 * var(--u));
+  }
+
+  .heap__groups > * {
+    flex: 1 1 10rem;
+  }
+
   .heap__head {
     display: flex;
+    gap: calc(8 * var(--u));
     flex: none;
     align-items: center;
     min-block-size: 64px;

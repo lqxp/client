@@ -578,6 +578,12 @@
       }
     },
     "safety": {
+      "together": "Jesteście razem",
+      "togetherBoth": "{name} skanuje twój kod, potem ty skanujesz kod z drugiego telefonu.",
+      "onThePhone": "Rozmawiacie przez telefon",
+      "readAloud": "Przeczytajcie te słowa na głos. Muszą być takie same po obu stronach.",
+      "same": "Te same słowa",
+      "different": "Inne słowa",
       "explain": "Porównaj te cyfry z kontaktem {name} osobiście lub podczas rozmowy albo zeskanujcie nawzajem swoje kody. Jeśli się zgadzają, nikt nie przechwytuje waszej rozmowy.",
       "isVerified": "Zweryfikowano: {name}.",
       "digitsLabel": "Numer bezpieczeństwa",

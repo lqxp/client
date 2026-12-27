@@ -15,7 +15,9 @@ import KeyChangedAgain from "@/features/verify/KeyChangedAgain.vue";
 import type { VerifyResult } from "@/features/verify/types";
 import { accentFor } from "@/features/chat/types";
 import { useI18n } from "@/composables/useI18n";
-import Sheet from "@/ui/m3/Sheet.vue";
+import IconButton from "@/ui/m3/IconButton.vue";
+import PageDialog from "@/ui/PageDialog.vue";
+import { arrowBack } from "@/ui/icons/symbols";
 import QrScanner from "@/ui/QrScanner.vue";
 import { conversations } from "@/qxp2/store/conversations";
 import { avatars } from "@/qxp2/store/avatars";
@@ -36,6 +38,7 @@ const scanning = ref(false);
 const comparison = ref<VerifyResult | null>(null);
 
 const name = computed(() => props.contact.displayName || t("qxp2.unnamed"));
+const title = computed(() => (changedAgain.value ? t("shell.safety.changedAgainTitle") : t("shell.safety.title", { name: name.value })));
 
 async function read(): Promise<void> {
   const id = props.contact.conversation;
@@ -100,7 +103,12 @@ async function onScanned(text: string): Promise<void> {
 </script>
 
 <template>
-  <Sheet :open="open" :title="changedAgain ? t('shell.safety.changedAgainTitle') : t('shell.safety.title', { name })" :detent="scanning ? 'full' : 'half'" @close="emit('close')">
+  <PageDialog v-if="open" :label="title" @close="emit('close')">
+    <header class="verify-head">
+      <IconButton :icon="arrowBack" :label="t('shell.back')" data-verify-back @click="emit('close')" />
+      <h1>{{ title }}</h1>
+    </header>
+    <div class="verify-page">
     <KeyChangedAgain v-if="changedAgain" :name="name" @show="read" />
     <VerifyPane
       v-else
@@ -108,6 +116,7 @@ async function onScanned(text: string): Promise<void> {
       :verified="contact.verified"
       :code="shown?.qr ?? ''"
       :colour="chatTint(avatars.of(contact.conversation), accentFor(contact.conversation))['--chat-dark']"
+      :tint="chatTint(avatars.of(contact.conversation), accentFor(contact.conversation))"
       :digits="shown?.digits ?? ''"
       :words="shown?.words ?? null"
       :result="comparison"
@@ -120,5 +129,32 @@ async function onScanned(text: string): Promise<void> {
     >
       <template #scanner><QrScanner v-if="scanning" @scanned="(text) => void onScanned(text)" /></template>
     </VerifyPane>
-  </Sheet>
+    </div>
+  </PageDialog>
 </template>
+
+<style>
+@layer components {
+  .verify-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--s-8);
+    padding: var(--s-8);
+  }
+
+  .verify-head h1 {
+    margin: 0;
+    font: var(--t-title-large);
+  }
+
+  .verify-page {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: 0 var(--s-8) var(--s-8);
+    overflow-y: auto;
+  }
+}
+</style>

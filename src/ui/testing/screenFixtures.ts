@@ -865,8 +865,14 @@ const PortalDocs = defineAsyncComponent(() => import("@/features/devportal/Porta
 const VaultShots = defineAsyncComponent(() => import("./VaultShots.vue"));
 const PASSKEY = { credentialId: new Uint8Array([1]), prfSalt: new Uint8Array(32) };
 const vault = (props: object) => (): VNode => h(VaultShots, { fixture: SETTINGS_PRIVACY, vault: {}, ...props });
-const InviteDialog = defineAsyncComponent(() => import("@/shell/InviteDialog.vue"));
-const AddSomeoneShowMock = defineAsyncComponent(() => import("./AddSomeoneShowMock.vue"));
+const AddSomeone = defineAsyncComponent(() => import("@/shell/AddSomeone.vue"));
+/** "Add someone" with no server: what it is asked to join is kept for the tests. */
+const ADD_ACTIONS = {
+  invite: () => Promise.resolve("https://chat.example/#/join?invite=Vb7Qm2xT9pLr4Zc8Hn5Ws3"),
+  makeCode: () => new Promise<never>(() => undefined),
+  useCode: () => Promise.resolve(),
+  join: (text: string) => (Reflect.set(window, "__joined", text), Promise.resolve("done" as const)),
+};
 const KerInviteMock = defineAsyncComponent(() => import("./ker/KerInviteMock.vue"));
 const KerHomeMock = defineAsyncComponent(() => import("./ker/KerHomeMock.vue"));
 const KerSettingsMock = defineAsyncComponent(() => import("./ker/KerSettingsMock.vue"));
@@ -1035,9 +1041,7 @@ export const SCREENS = {
   "devportal-docs": (): VNode => h(DevPortalMock, { page: "docs" }, () => h(PortalDocs, { issuer: ISSUER, clientId: "app_3NfX8kq2Wv", redirect: "https://notes.example/callback" })),
   // Kêr: fixtures in ker/kerFixtures.ts.
   // "Add someone", its first choice.
-  "add-someone": (): VNode => h("div", [h(ShellMock, { fixture: SHELL }), h(InviteDialog, { open: true, initialLink: "" })]),
-  // Its "Show my code" step: the sheet fits its link (checked in screens.browser.test.ts).
-  "add-someone-show": (): VNode => h("div", [h(ShellMock, { fixture: SHELL }), h(AddSomeoneShowMock)]),
+  "add-someone": (): VNode => h("div", [h(ShellMock, { fixture: SHELL }), h(AddSomeone, { actions: ADD_ACTIONS, initialLink: "" })]),
   "ker-invite": (): VNode => h(KerInviteMock),
   "ker-home": (): VNode => h(KerHomeMock),
   "ker-settings": (): VNode => h(KerSettingsMock),

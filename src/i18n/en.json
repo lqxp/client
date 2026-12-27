@@ -557,6 +557,12 @@
       }
     },
     "safety": {
+      "together": "You are together",
+      "togetherBoth": "{name} scans your code, then you scan theirs.",
+      "onThePhone": "You are on the phone",
+      "readAloud": "Read these words aloud. They must be the same on both sides.",
+      "same": "The same words",
+      "different": "Different words",
       "explain": "Compare these digits with {name}, in person or on a call, or scan each other's code. If they match, nobody is intercepting your conversation.",
       "isVerified": "You verified {name}.",
       "digitsLabel": "Safety number",

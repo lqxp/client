@@ -6,13 +6,14 @@
  * 60 digits stay under "Show as numbers", or show by default while the
  * core gives no words. Presentational: the container does the core calls.
  */
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "@/composables/useI18n";
 import Button from "@/ui/m3/Button.vue";
 import MaterialSymbol from "@/ui/icons/MaterialSymbol.vue";
 import QrCode from "@/ui/QrCode.vue";
 import { qrCodeScanner, verifiedUser } from "@/ui/icons/symbols";
 import { safetyGroups } from "@/ui/qr";
+import "@/styles/sheets.css";
 import type { VerifyResult } from "./types";
 
 const props = defineProps<{
@@ -22,6 +23,8 @@ const props = defineProps<{
   code: string;
   /** The friend's colour, for the code. */
   colour?: string | undefined;
+  /** The friend's two tints, for the sheet's ground. */
+  tint?: Record<string, string> | undefined;
   digits: string;
   /** The core's 8 words, or null when it has none. */
   words: readonly string[] | null;
@@ -39,39 +42,64 @@ const { t } = useI18n();
 const asNumbers = ref(false);
 const showDigits = computed(() => props.words === null || asNumbers.value);
 const groups = computed(() => safetyGroups(props.digits));
+
+/** On a phone one way is open and the other waits as a band; beside each other where there is room. */
+const media = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(width < 600px)") : null;
+const narrow = ref(media?.matches ?? false);
+const onWidth = (event: MediaQueryListEvent): void => {
+  narrow.value = event.matches;
+};
+media?.addEventListener("change", onWidth);
+onBeforeUnmount(() => media?.removeEventListener("change", onWidth));
+const chosen = ref<"together" | "phone">("together");
+const way = computed(() => (props.code ? chosen.value : "phone"));
+const shut = (id: "together" | "phone"): boolean => narrow.value && way.value !== id;
 </script>
 
 <template>
-  <div class="settings-block verify" data-verify>
+  <div class="verify" data-verify>
     <p v-if="verified" class="verify__state" role="status"><MaterialSymbol class="m3-icon" :icon="verifiedUser" filled />{{ t("shell.safety.isVerified", { name }) }}</p>
-    <p>{{ explain || (words ? t("shell.safety.explainWords", { name }) : t("shell.safety.explain", { name })) }}</p>
+    <div class="verify__ways">
+      <section v-if="code" :class="['verify__way', { 'is-shut': shut('together') }]" data-verify-way="together" data-sheet="chat" :style="tint">
+        <h2 class="verify__name">
+          <button v-if="shut('together')" type="button" class="verify__open m3-interactive" aria-expanded="false" data-verify-open="together" @click="chosen = 'together'">{{ t("shell.safety.together") }}</button>
+          <template v-else>{{ t("shell.safety.together") }}</template>
+        </h2>
+        <div v-if="!shut('together')" class="verify__body">
+          <p>{{ t("shell.safety.togetherBoth", { name }) }}</p>
+          <QrCode :value="code" :label="t('shell.safety.qr')" :size="320" :colour="colour" />
+          <Button v-if="!scanning" variant="tonal" :icon="qrCodeScanner" @click="emit('scan')">{{ t("shell.safety.scan") }}</Button>
+          <slot name="scanner" />
+        </div>
+      </section>
 
-    <div v-if="code" class="verify__qr">
-      <QrCode :value="code" :label="t('shell.safety.qr')" :size="200" :colour="colour" />
-      <div class="settings-block">
-        <p class="settings-block__hint">{{ t("shell.safety.letScan", { name }) }}</p>
-        <Button v-if="!scanning" class="settings-block__start" variant="tonal" :icon="qrCodeScanner" @click="emit('scan')">{{ t("shell.safety.scan") }}</Button>
-      </div>
+      <section :class="['verify__way', { 'is-shut': shut('phone') }]" data-verify-way="phone" :data-sheet="narrow ? 'blue' : 'chat'" :style="narrow ? undefined : tint">
+        <h2 class="verify__name">
+          <button v-if="shut('phone')" type="button" class="verify__open m3-interactive" aria-expanded="false" data-verify-open="phone" @click="chosen = 'phone'">{{ t("shell.safety.onThePhone") }}</button>
+          <template v-else>{{ t("shell.safety.onThePhone") }}</template>
+        </h2>
+        <!-- Kept in the page while shut: the words are not drawn until asked for. -->
+        <div v-show="!shut('phone')" class="verify__body">
+          <p>{{ explain || (showDigits ? t("shell.safety.explain", { name }) : t("shell.safety.readAloud")) }}</p>
+          <template v-if="digits || words">
+            <ol v-if="!showDigits && words" class="verify__grid verify__words" :aria-label="t('shell.safety.wordsLabel')" data-safety-words lang="en">
+              <li v-for="(word, i) in words" :key="i">{{ word }}</li>
+            </ol>
+            <p v-else class="verify__grid verify__digits" data-safety-digits :aria-label="t('shell.safety.digitsLabel')">
+              <code v-for="(g, i) in groups" :key="i">{{ g }}</code>
+            </p>
+            <div class="settings-block__pair">
+              <Button v-if="!verified" data-safety-confirm @click="emit('confirm')">{{ showDigits ? t("qxp2.safety.confirm") : t("shell.safety.same") }}</Button>
+              <!-- Of a verified contact too: a check that fails takes the mark away. -->
+              <Button :variant="verified ? 'tonal' : 'text'" data-safety-deny @click="emit('deny')">{{ showDigits ? t("shell.safety.deny") : t("shell.safety.different") }}</Button>
+              <Button v-if="verified" variant="text" @click="emit('unverify')">{{ t("qxp2.safety.unverify") }}</Button>
+            </div>
+            <Button v-if="words" class="settings-block__start" variant="text" @click="asNumbers = !asNumbers">{{ asNumbers ? t("shell.safety.showWords") : t("shell.safety.showNumbers") }}</Button>
+          </template>
+          <p>{{ t("shell.safety.signed") }}</p>
+        </div>
+      </section>
     </div>
-    <slot name="scanner" />
-
-    <template v-if="digits || words">
-      <span class="settings-block__label">{{ showDigits ? t("shell.safety.digitsLabel") : t("shell.safety.wordsLabel") }}</span>
-      <ol v-if="!showDigits && words" class="verify__grid verify__words" :aria-label="t('shell.safety.wordsLabel')" data-safety-words lang="en">
-        <li v-for="(word, i) in words" :key="i">{{ word }}</li>
-      </ol>
-      <p v-else class="verify__grid verify__digits" data-safety-digits :aria-label="t('shell.safety.digitsLabel')">
-        <code v-for="(g, i) in groups" :key="i">{{ g }}</code>
-      </p>
-      <Button v-if="words" class="settings-block__start" variant="text" @click="asNumbers = !asNumbers">{{ asNumbers ? t("shell.safety.showWords") : t("shell.safety.showNumbers") }}</Button>
-
-      <div class="settings-block__pair">
-        <Button v-if="!verified" data-safety-confirm @click="emit('confirm')">{{ t("qxp2.safety.confirm") }}</Button>
-        <!-- Of a verified contact too: a check that fails takes the mark away. -->
-        <Button :variant="verified ? 'tonal' : 'text'" data-safety-deny @click="emit('deny')">{{ t("shell.safety.deny") }}</Button>
-        <Button v-if="verified" variant="text" @click="emit('unverify')">{{ t("qxp2.safety.unverify") }}</Button>
-      </div>
-    </template>
 
     <p v-if="result === 'match'" class="settings-block__hint" role="status" data-safety-result="match">{{ t("shell.safety.match", { name }) }}</p>
     <p v-else-if="result === 'mismatch'" class="settings-block__error" role="alert" data-safety-result="mismatch">{{ t("shell.safety.mismatch") }}</p>
@@ -79,7 +107,6 @@ const groups = computed(() => safetyGroups(props.digits));
     <p v-else-if="result === 'notSafetyCode'" class="settings-block__error" role="alert">{{ t("shell.safety.notSafetyCode") }}</p>
     <p v-else-if="result === 'unsupported'" class="settings-block__error" role="alert">{{ t("shell.safety.unsupported") }}</p>
     <p v-if="error" class="settings-block__error" role="alert">{{ error }}</p>
-    <p class="settings-block__hint">{{ t("shell.safety.signed") }}</p>
   </div>
 </template>
 
@@ -94,22 +121,71 @@ const groups = computed(() => safetyGroups(props.digits));
     font: var(--t-label-large);
   }
 
-  .verify__qr {
+  .verify {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-16) var(--s-24);
-    padding: var(--s-16);
-    border: var(--card-outline) solid var(--c-outline-variant);
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--s-8);
+    min-block-size: 0;
+  }
+
+  .verify__ways {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .verify__way {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--s-12);
+    padding: var(--s-16) var(--s-12);
     border-radius: var(--r-large);
   }
 
-  .verify__qr .qr-code {
+  .verify__way.is-shut {
+    flex: none;
+  }
+
+  .verify__name {
+    margin: 0;
+    padding-inline: var(--s-8);
+    font: var(--t-title-large);
+  }
+
+  .verify__open {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  .verify__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-12);
+  }
+
+  .verify__body .qr-code {
+    align-self: center;
     margin: 0;
   }
 
-  .verify__qr > .settings-block {
-    flex: 1 1 12rem;
+  @media (width >= 600px) {
+    .verify__ways {
+      flex-direction: row;
+    }
+
+    .verify__way {
+      flex-basis: 0;
+    }
   }
 
   .verify__grid {

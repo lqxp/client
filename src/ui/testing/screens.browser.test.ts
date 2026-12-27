@@ -587,29 +587,6 @@ describe("development screens", () => {
   }, 1_800_000);
 
   // "Add someone", step "Show my code": the sheet is as tall as its link, not the window (phone and desktop).
-  test("the Add someone sheet fits its content, phone and desktop", async () => {
-    if (!browser) throw new Error("no browser");
-    const problems: string[] = [];
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-      const context = await browser.newContext({ reducedMotion: "reduce", viewport });
-      await context.addInitScript(() => localStorage.setItem("qxchat2:locale", "en"));
-      const page = await context.newPage();
-      await page.goto(`${origin}/#/screens/add-someone-show`);
-      await page.waitForSelector("input[data-invite-link]", { timeout: 60_000 });
-      await settleRequests(page);
-      await page.evaluate(() => document.fonts.ready);
-      // Empty band between the last thing in the sheet's body and the body's lower edge.
-      const spare = await page.evaluate(() => {
-        const body = document.querySelector<HTMLElement>(".m3-sheet__body");
-        const last = body?.querySelector<HTMLElement>(".settings-pane__body")?.lastElementChild?.getBoundingClientRect();
-        return body && last ? Math.round(body.getBoundingClientRect().bottom - last.bottom) : null;
-      });
-      if (spare === null || spare > 48) problems.push(`${viewport.width} px: ${spare === null ? "no sheet" : `${spare} px empty under the link`}`);
-      await context.close();
-    }
-    expect(problems).toEqual([]);
-  }, 120_000);
-
   // The run above keeps one document: styles a screen loaded stay for the
   // next. A poll opened first must not lean on styles another screen brought.
   test("the poll card on a fresh page, phone and desktop", async () => {
@@ -773,7 +750,7 @@ describe("development screens", () => {
       await page.click("[data-member-list-check-open]", { timeout: 10_000 });
       await page.waitForSelector("[data-member-list-words] li", { timeout: 10_000 });
     };
-    const verify = await everywhere("verify", "[data-safety-words] li", async () => undefined, (page) => page.evaluate(wordProblems));
+    const verify = await everywhere("verify", "[data-verify]", async (page) => { const shut = page.locator('[data-verify-open="phone"]'); if (await shut.count()) await shut.click(); }, (page) => page.evaluate(wordProblems));
     const members = await everywhere("member-list-check", "[data-member-list-check-open]", open, (page) => page.evaluate(wordProblems));
     expect([...verify, ...members.map((p) => `member list, ${p}`)]).toEqual([]);
   }, 300_000);
@@ -944,7 +921,7 @@ describe("development screens", () => {
       await page.evaluate(() => document.querySelectorAll(".poll__label").forEach((el) => el.firstChild && (el.firstChild.nodeValue = "Oui")));
     };
     const found: string[] = [];
-    for (const [screen, ready] of [["conversation", ".composer textarea"], ["group-poll", "[data-poll-option]"], ["call-one", ".call-room__bar"], ["call-group", ".call-room__bar"], ["call-speaker", ".call-room__bar"], ["call-incoming", ".call-incoming"], ["verify", "[data-safety-words]"]] as const) {
+    for (const [screen, ready] of [["conversation", ".composer textarea"], ["group-poll", "[data-poll-option]"], ["call-one", ".call-room__bar"], ["call-group", ".call-room__bar"], ["call-speaker", ".call-room__bar"], ["call-incoming", ".call-incoming"], ["verify", "[data-verify]"]] as const) {
       const run = (prepare: (page: Page) => Promise<void>) => everywhere(screen, ready, prepare, (page) => page.evaluate(wrapProblems), [360, 412, 1200], [100]);
       found.push(...(await run(short)).map((p) => `${screen}: ${p}`));
       if (screen === "conversation") found.push(...(await run((page) => page.fill(".composer textarea", "Ok"))).map((p) => `${screen}, typing: ${p}`));
