@@ -338,6 +338,7 @@ function snapshot(): Snapshot {
     ...recoveryNews(loggedIn ? client.recoveryChange() : undefined),
     backupNeedsWords: loggedIn && client.backupNeedsWords(),
     recoveryUnknown: loggedIn && client.recoveryUnknown(),
+    profileChoiceDue: loggedIn && client.profileChoiceDue(),
     configSeq: client.configSeq() ?? null,
     configOutdated: client.configOutdated(),
     feedSplitView: client.feedSplitView(),

@@ -39,6 +39,7 @@ import { dropSignupInvite, signupInvite } from "@/shell/signupInvite";
 import { errorText } from "@/shell/errors";
 import GateScreen from "@/shell/GateScreen.vue";
 import NoticeCard from "@/shell/NoticeCard.vue";
+import ProfileChoice from "@/shell/ProfileChoice.vue";
 import RecoveryNotice from "@/shell/RecoveryNotice.vue";
 import Button from "@/ui/m3/Button.vue";
 import { error, info, refresh } from "@/ui/icons/symbols";
@@ -226,6 +227,7 @@ watch(
       <LockScreen v-else-if="state.snapshot.vault.locked" :key="`lock-${state.snapshot.vault.account}`" />
       <OnboardingScreen v-else-if="!state.snapshot.loggedIn" />
       <RecoverySetup v-else-if="words" :key="`recovery-${state.snapshot.vault.account}`" />
+      <ProfileChoice v-else-if="state.snapshot.profileChoiceDue" :key="`profile-${state.snapshot.vault.account}`" />
       <div v-else-if="atNames && atDue" class="arrival-stack"><AtNamePage :names="atNames" @done="atDue = false" /></div>
       <ChatLayout v-else :key="`chats-${state.snapshot.vault.account}`" />
       <KeyQuestionSheet />

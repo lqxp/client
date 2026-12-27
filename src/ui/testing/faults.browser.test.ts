@@ -147,3 +147,23 @@ test("while the server has not said, Settings claims nothing about the recovery 
   await page.locator("[data-recovery-unknown]").waitFor({ timeout: 5_000 });
   await page.context().close();
 }, 60_000);
+
+test("the privacy profile to choose: each way applies its own", async () => {
+  const page = await open("profile-choice");
+  await page.locator("[data-profile-standard]").waitFor();
+  await page.evaluate(async () => {
+    const path = "/src/ui/testing/fakeWorker.ts";
+    const { useFakeWorker, settingsAnswers } = (await import(/* @vite-ignore */ path)) as typeof Fake;
+    const view: unknown = Reflect.apply(settingsAnswers()["settings.get"] as () => unknown, undefined, []);
+    const asked: unknown[] = [];
+    Reflect.set(window, "__asked", asked);
+    const store = "/src/qxp2/store/session.ts";
+    const { session } = (await import(/* @vite-ignore */ store)) as typeof Session;
+    useFakeWorker({ snapshot: JSON.parse(JSON.stringify(session.state.snapshot)) as unknown, "settings.applyProfile": (request: { profile: string }) => (asked.push(request.profile), view) });
+  });
+  await page.locator("[data-profile-maximum]").click();
+  await page.locator("[data-profile-standard]").click();
+  await page.waitForFunction(() => (Reflect.get(window, "__asked") as unknown[]).length === 2, undefined, { timeout: 5_000 });
+  expect(await page.evaluate(() => Reflect.get(window, "__asked") as string[])).toEqual(["maximum", "standard"]);
+  await page.context().close();
+}, 60_000);

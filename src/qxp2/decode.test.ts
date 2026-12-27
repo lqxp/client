@@ -140,6 +140,7 @@ describe("core values posted to the page", () => {
     const snapshots = [
       { ...SNAPSHOT, recoveryChange: "done" },
       { ...SNAPSHOT, recoveryUnknown: 1 },
+      { ...SNAPSHOT, profileChoiceDue: "no" },
       { ...SNAPSHOT, backupNeedsWords: "yes" },
       { ...SNAPSHOT, contacts: { length: 1 } },
       { ...SNAPSHOT, contacts: [{ ...CONTACT, conversation: "../../etc" }] },

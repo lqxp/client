@@ -397,6 +397,8 @@ export interface Snapshot {
   backupNeedsWords?: boolean;
   /** The server has not said whether the account has recovery words: never shown as set. */
   recoveryUnknown?: boolean;
+  /** The privacy profile is still to be chosen here: asked before any conversation. */
+  profileChoiceDue?: boolean;
   /** Sequence number of the signed configuration in use (`null`: unsigned configuration). */
   configSeq: number | null;
   /** A plane announced another configuration: reload to fetch it. */
