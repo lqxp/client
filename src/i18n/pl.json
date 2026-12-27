@@ -457,6 +457,7 @@
   },
   "shell": {
     "recoveryChange": {
+      "unknown": "Jeszcze nie wiadomo, czy słowa odzyskiwania są ustawione.",
       "asked": "Nowe słowa odzyskiwania zostały wysłane, ale nie przyszła odpowiedź. Na razie zachowaj obie listy.",
       "notApplied": "Ostatnie słowa odzyskiwania nie zostały przyjęte. To, co działało wcześniej, działa nadal.",
       "waiting": "Nowe słowa odzyskiwania zaczną działać za 72 godziny. Do tego czasu działają stare.",
@@ -2213,6 +2214,8 @@
       "noMatch": "Brak członka o tej nazwie."
     },
     "notice": {
+      "needsUpdate": "Nowsza wersja aplikacji zmieniła tę grupę w sposób, którego ta wersja nie odczyta. Zaktualizuj, aby kontynuować.",
+      "behind": "Nie wszystko jest aktualne: części wiadomości nie można jeszcze pokazać.",
       "refused": "Zmiana od {name} łamała zasady grupy, więc aplikacja każdego członka zostawiła grupę bez zmian. Nic więcej nie trzeba.",
       "ok": "OK"
     },

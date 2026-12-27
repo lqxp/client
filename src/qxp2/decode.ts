@@ -2383,6 +2383,7 @@ function snapshot(value: unknown, path: string): Snapshot {
     backupEnabled: bool(o, "backupEnabled", path),
     ...(o["recoveryChange"] === undefined ? {} : { recoveryChange: oneOf(o, "recoveryChange", RECOVERY_CHANGES, path) }),
     ...(o["backupNeedsWords"] === undefined ? {} : { backupNeedsWords: bool(o, "backupNeedsWords", path) }),
+    ...(o["recoveryUnknown"] === undefined ? {} : { recoveryUnknown: bool(o, "recoveryUnknown", path) }),
     configSeq: nullableInt(o, "configSeq", path),
     configOutdated: bool(o, "configOutdated", path),
     feedSplitView: bool(o, "feedSplitView", path),

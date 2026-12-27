@@ -457,6 +457,7 @@
   },
   "shell": {
     "recoveryChange": {
+      "unknown": "On ne sait pas encore si des mots de récupération sont définis.",
       "asked": "Tes nouveaux mots de récupération sont partis, mais aucune réponse n’est revenue. Garde les deux listes pour l’instant.",
       "notApplied": "Tes derniers mots de récupération n’ont pas été pris en compte. Ce qui marchait avant marche toujours.",
       "waiting": "Tes nouveaux mots de récupération seront actifs dans 72 heures. D’ici là, les anciens marchent.",
@@ -2191,6 +2192,8 @@
       "noMatch": "Aucun membre avec ce nom."
     },
     "notice": {
+      "needsUpdate": "Une version plus récente de l’appli a modifié ce groupe d’une façon que celle-ci ne sait pas lire. Mets à jour pour continuer.",
+      "behind": "Pas à jour : certains messages ne peuvent pas encore être affichés.",
       "refused": "Un changement de {name} enfreignait les règles du groupe : l’application de chaque membre a gardé le groupe tel quel. Rien d’autre à faire.",
       "ok": "OK"
     },

@@ -74,6 +74,7 @@ async function restore(): Promise<void> {
     <button type="button" class="huge-button is-main" :disabled="writing || !state.snapshot.backupEnabled" data-backup-now @click="backupNow">{{ t("prefs.x.backupNow") }}</button>
     <p class="huge__note" data-backup-status :data-enabled="state.snapshot.backupEnabled" role="status">
       <template v-if="writing">{{ t("prefs.x.lockWait") }}</template>
+      <span v-else-if="state.snapshot.recoveryUnknown" data-recovery-unknown>{{ t("shell.recoveryChange.unknown") }}</span>
       <span v-else-if="written !== null" data-backup-written :data-version="written">{{ t("prefs.x.saved") }}</span>
       <template v-else-if="!state.snapshot.backupEnabled">{{ t("prefs.x.backupOff") }}</template>
     </p>

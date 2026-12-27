@@ -139,6 +139,7 @@ describe("core values posted to the page", () => {
   test("hostile or malformed values are refused", () => {
     const snapshots = [
       { ...SNAPSHOT, recoveryChange: "done" },
+      { ...SNAPSHOT, recoveryUnknown: 1 },
       { ...SNAPSHOT, backupNeedsWords: "yes" },
       { ...SNAPSHOT, contacts: { length: 1 } },
       { ...SNAPSHOT, contacts: [{ ...CONTACT, conversation: "../../etc" }] },

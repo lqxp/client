@@ -1,5 +1,7 @@
 // Faults of the approved pages, each in a real browser at a phone's size.
 // Run: bun test src/ui/testing/faults.browser.test.ts
+import type * as Session from "@/qxp2/store/session";
+import type * as Fake from "./fakeWorker";
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { chromium, type Browser, type Page } from "playwright";
 import { createServer, type ViteDevServer } from "vite";
@@ -126,5 +128,22 @@ test("the invitation link's label stands clear of the code above it", async () =
   const bottom = await code.evaluate((el) => el.getBoundingClientRect().bottom);
   const top = await page.locator(".m3-field:has([data-invite-link]) .m3-field__label").evaluate((el) => el.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(bottom + 4);
+  await page.context().close();
+}, 60_000);
+
+test("while the server has not said, Settings claims nothing about the recovery words", async () => {
+  const page = await open("settings-backups");
+  const status = page.locator("[data-backup-status]");
+  await status.waitFor();
+  expect(await page.locator("[data-recovery-unknown]").count()).toBe(0);
+  // The worker's next answer says it does not know.
+  await page.evaluate(async () => {
+    const [store, fake] = ["/src/qxp2/store/session.ts", "/src/ui/testing/fakeWorker.ts"];
+    const { session } = (await import(/* @vite-ignore */ store)) as typeof Session;
+    const { useFakeWorker } = (await import(/* @vite-ignore */ fake)) as typeof Fake;
+    useFakeWorker({ snapshot: { ...JSON.parse(JSON.stringify(session.state.snapshot)), recoveryUnknown: true } });
+    await session.refresh();
+  });
+  await page.locator("[data-recovery-unknown]").waitFor({ timeout: 5_000 });
   await page.context().close();
 }, 60_000);

@@ -457,6 +457,7 @@
   },
   "shell": {
     "recoveryChange": {
+      "unknown": "Not known yet whether recovery words are set.",
       "asked": "Your new recovery words were sent, but no answer came back. Keep both lists for now.",
       "notApplied": "Your last recovery words did not take effect. What worked before still works.",
       "waiting": "Your new recovery words start in 72 hours. Until then the old ones work.",
@@ -2171,6 +2172,8 @@
       "noMatch": "No member with this name."
     },
     "notice": {
+      "needsUpdate": "A later version of the app changed this group in a way this one cannot read. Update to go on.",
+      "behind": "Not up to date: some messages cannot be shown yet.",
       "refused": "A change by {name} broke this group’s rules, so every member’s app kept the group as it was. Nothing else is needed.",
       "ok": "OK"
     },

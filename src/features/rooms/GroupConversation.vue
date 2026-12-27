@@ -33,6 +33,7 @@ import PinnedBar from "@/features/pin/PinnedBar.vue";
 import { jumpToPin } from "@/features/pin/jump";
 import { infoFor } from "@/features/receipts/intent";
 import NoticeCard from "@/shell/NoticeCard.vue";
+import GroupNotice from "@/features/rooms/GroupNotice.vue";
 import Sheet from "@/ui/m3/Sheet.vue";
 import SearchJump from "@/features/search/SearchJump.vue";
 import { openFind } from "@/features/search/find";
@@ -206,6 +207,7 @@ async function confirmDelete(): Promise<void> {
     <ConversationHeader :name="title" :avatar-src="id ? groups.imageOf(id) : ''" :accent="accentFor(id)" trust="unverified" square :bare="conversations.activeLoaded.value && !conversations.activeMessages.value.length" :mode="mode" :status="status" :waiting="waiting" :info-open="Boolean(infoOpen)" :calls="!group.removed" searchable data-group-header @search="openFind(id)" @voice="calls.request(id, false)" @video="calls.request(id, true)" @back="emit('back')" @profile="emit('page', waiting ? 'requests' : null)" @info="emit('page', null)" />
     <div class="conversation-notices">
       <NoticeCard v-if="sendError" tone="alarm" role="alert">{{ sendError }}</NoticeCard>
+      <GroupNotice :needs-update="group.needsUpdate" :behind="group.behind" />
     </div>
     <PinnedBar :conversation="id" @jump="jumpToPinned" />
     <MessageList

@@ -395,6 +395,8 @@ export interface Snapshot {
   recoveryChange?: RecoveryChange;
   /** The words changed elsewhere: this device's backup waits for the present ones. */
   backupNeedsWords?: boolean;
+  /** The server has not said whether the account has recovery words: never shown as set. */
+  recoveryUnknown?: boolean;
   /** Sequence number of the signed configuration in use (`null`: unsigned configuration). */
   configSeq: number | null;
   /** A plane announced another configuration: reload to fetch it. */

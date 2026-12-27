@@ -457,6 +457,7 @@
   },
   "shell": {
     "recoveryChange": {
+      "unknown": "Todavía no se sabe si hay palabras de recuperación.",
       "asked": "Tus nuevas palabras de recuperación se enviaron, pero no llegó respuesta. Guarda las dos listas por ahora.",
       "notApplied": "Tus últimas palabras de recuperación no se aplicaron. Lo que valía antes sigue valiendo.",
       "waiting": "Tus nuevas palabras de recuperación valdrán dentro de 72 horas. Hasta entonces valen las anteriores.",
@@ -2191,6 +2192,8 @@
       "noMatch": "Ningún miembro con este nombre."
     },
     "notice": {
+      "needsUpdate": "Una versión más reciente de la app cambió este grupo de una forma que esta no sabe leer. Actualiza para seguir.",
+      "behind": "No está al día: algunos mensajes aún no se pueden mostrar.",
       "refused": "Un cambio de {name} rompía las reglas del grupo, así que la app de cada miembro dejó el grupo como estaba. No hace falta nada más.",
       "ok": "Vale"
     },
